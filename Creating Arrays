@@ -1,29 +1,22 @@
-Arrays are used to store multiple variable for later use.
-- You can use specific array when operating inside Houdini.
-- You can add and remove as well as select any item inside array.
-All variable
-1. Integer.
-2. Float.
-3. Vector (2, 3 & 4).
-4. String.
+//Arrays are used to store multiple variable for later use.
+//- You can use specific array when operating inside Houdini.
+//- You can add and remove as well as select any item inside array.
+//All variable
+//  1. Integer.
+//  2. Float.
+//  3. Vector (2, 3 & 4).
+//  4. String.
  
----
 
-```
 float fArray[]  = {2.5, 12.5, 5.6, 1.4, 1.0, 1.6, 0.1};
 string  sArray[]  =  {"A", "B", "C", "D", "E"};
 vector vArray[]  =  {{0, 1, 2}, {3, 4, 5}, {6, 7, 8}};
 int iArray[]  =  {1, 2, 3, 4, 5, 6, 7, 8};
-```
-
----
 
  
-Using pre-defined variables you have to type like the following
+// Using pre-defined variables you have to type like the following
  
----
 
-```
 float fval = 2.5;
 string sval = "A";
 vector vval = {1, 2, 3};
@@ -33,32 +26,30 @@ float fArray []  =  array(fval, 12.5, 5.6, 1.4, 1.0, 1.6, 0.1);
 string sArray [] = array(sval, "B", "C", "D", "E");
 vector vArray [] = array(vval, {4,5,6});
    int iArray [] = array(ival,2,3,4,5,6,7,8);
-```
 
----
  
-Storing Arrays in Attributes.
-Type variable type (i/f/v/s)followed by [] followed by @Name
-    i.e 
-```
-variable[]@Name = PredefinedVariable;
+// Storing Arrays in Attributes.
+// Type variable type (i/f/v/s)followed by [] followed by @Name
+ //   i.e 
+
+// variable[]@Name = PredefinedVariable;
             f[]@Name = fArray;
           float fArray [] = {f1, f2, 4f3};
-i.e f[]@fvals = fArray;
+// i.e f[]@fvals = fArray;
 float fvVals[]  = {7.5, 3.6, 9.6}; 
 f[]@fvals = fArray;
-```
-Using predefined variables.
-You can use predefined variables within your vex code by using array function
-    i.e 
-```
+
+
+// Using predefined variables.
+// You can use predefined variables within your vex code by using array function
+//    i.e 
+
 f[]@Name  = array(predefinedVariable);
-```
-For Example 👇🏾
 
----
 
-```
+// For Example 👇🏾
+
+
 float fval = 2.5;
 string sval = "A";
 vector vval = {1, 2, 3};
@@ -69,53 +60,49 @@ string sArray [] = array(sval, "B", "C", "D", "E");
 vector vArray [] = array(vval, {4,5,6});
 int iArray [] = array(ival,2,3,4,5,6,7,8);
 f[]@fvals = fArray;
-```
- 
----
+
 
  
-Also you can use setdetailattrib function to set  details direct on detail level.
+// Also you can use setdetailattrib function to set  details direct on detail level.
+
 setdetailattrib(geohandle, "name", variableToRefer);
-thus 
 
----
 
-```
+//thus 
+
+
 setdetailattrib(0, "fvals", fArray);
 setdetailattrib(0, "svals", sArray);
 setdetailattrib(0, "vvals", vArray);
 setdetailattrib(0, "ivals", iArray);
----
- 
-```
-this option is useful in case you need to loop over times as you can do operation on multiple variable name like  "variableName" + itoa(0)
- 
-etdetailattrib(0, "fvals" + itoa(chi("ChannelName")),  fArray);
-Get Array Item.
-Getting array item is by indexing the item you need beginning 0 onwards
-so, you get array by wring like arrrayName[index]; 
 
----
+//this option is useful in case you need to loop over times as you can do operation on multiple variable name like  "variableName" + itoa(0)
+ 
+setdetailattrib(0, "fvals" + itoa(chi("ChannelName")),  fArray);
 
-```
+
+//Get Array Item.
+//Getting array item is by indexing the item you need beginning 0 onwards
+//so, you get array by wring like arrrayName[index]; 
+
+
 float values[] = {1, -2, 3, -4};
 int index = chi("indexVal");
 values[index];
-```
- 
----
-Adding Array Item to the list.
-You can use two function and choose the one you can remember
-	1. push
-	2. append
- 
-1. PUSH FUNCTION.
-When you have array values stores use push function as follows
-push(arrayName, valueToAdd);
-i.e     float values[];
----
 
-```
+//  Adding Array Item to the list.
+// You can use two function and choose the one you can remember
+//	1. push
+//	2. append
+ 
+//  1. PUSH FUNCTION.
+//When you have array values stores use push function as follows
+
+push(arrayName, valueToAdd);
+//i.e
+
+float values[];
+
 float values[]= {8.5, 3.6, 5.8, 6.9};
 float fval = 12.5;
 
@@ -123,19 +110,19 @@ push(values, 2.5);
 push(values, 6.9);
 push(values, fval);
 f[]@Val = values;
-```
 
----
 
-2. APPEND FUNCTION.
-You can use append function to add array to the list by using  setdeatailattrib/setpointattrib/setprimattrib
-i. e        setdetailattrib(geohandle, "ArrayName", VariableValue, "append");
+//  2. APPEND FUNCTION.
+//You can use append function to add array to the list by using  setdeatailattrib/setpointattrib/setprimattrib
+// i. e        
+
+setdetailattrib(geohandle, "ArrayName", VariableValue, "append");
  
-e.g     float values[] = {3.6, 6.9, 4.6};
- 
----
+// e.g
 
-```
+float values[] = {3.6, 6.9, 4.6};
+ 
+
 values[] = {3.6, 6.9, 4.6};
 f[]@Val = values;
 
@@ -143,12 +130,9 @@ float new = 5.16;
 setdetailattrib(0, "Val", 12.5, "append");
 
 setdetailattrib(0, "Val", new, "append");
-```
 
----
  
-3. Removing Array Item from the list.
- 
+//  3. Removing Array Item from the list.
  
  
  
@@ -166,7 +150,8 @@ setdetailattrib(0, "Val", new, "append");
  
  
  
- STORING  POINTS NUMBERS INTO ARRAY.
+ 
+ // STORING  POINTS NUMBERS INTO ARRAY.
 
 
 // start of wrong code
@@ -181,22 +166,26 @@ i[]@iArray = iArr;
 
 // End of wrong code
 
-First Method.
 
-```
+
+//  1. First Method.
+
+int pts[] = expandpointgroup(0, "");
+
+i[]@ptAr = pts;
+
+
+
+
+//  2. Second Method
+
 int pts[];
 for ( int i = 0; i< @numpt; i++)
 {
-	 push(pts, i);
+     push(pts, i);
 
 }
 
 i[]@pts = pts;
-```
-Second Method
 
-```
-int pts[] = expandpointgroup(0, "");
 
-i[]@ptAr = pts;
-```
