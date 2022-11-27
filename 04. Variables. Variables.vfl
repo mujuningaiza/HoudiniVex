@@ -31,7 +31,7 @@
 //String Casting.
 //Number on string channel are just string not numbers.
 //If you want to be identified to numbers you must cast it into number by using atof /atoi function for float/integer.
-                 e.g
+//                 e.g
 					string a = chs("a");
 
 					f@name A= atof(a);
