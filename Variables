@@ -1,0 +1,69 @@
+ Variable are something stored for specific uses in any programming language.
+You can convert any variable into another variable by casting.
+
+Variable Examples
+1. Integers
+2. Floats
+3. String
+4. Vector
+5. Matrix
+6. Arrays
+
+INTEGERS & FLOAT.
+Number Casting.
+For example you can't divide small integer # by large integer and get result without converting integer into floats.
+
+For Example 
+				int a = 4;
+				int b = 6;
+				
+				i@div = a/b; here you will get 0 always, therefore you must cast this ie
+				
+				float cast = (float)b;
+				float result = a/cast;
+				
+				you can convert int to float by writing like float d = b;
+				
+				Or do a cast direct inside an operation i.e f@div = a/((float)b);
+STRINGs.
+String Casting.
+Number on string channel are just string not numbers.
+If you want to be identified to numbers you must cast it into number by using atof /atoi function for float/integer.
+                 e.g
+					string a = chs("a");
+
+					f@name A= atof(a);
+					f@nameB = atoi(a);
+
+Casting number into string use function itoa/sprintf  function.
+itoa  is a straight, sprintf   is a bit trick as  sprintf ("dataType", valueToBePrinted);
+				sprintf  is for floats.
+
+			sprintf ("dataType", valueToBePrinted);
+			dataType will be written as "%f" if you need to know other datatypes you can put in there then visit help page for sprintf.
+			
+			float a = chf("A");
+			s@sVal = sprintf("%f", a);
+
+
+
+VECTORS.
+These can be 2, 3 or 4 vectors
+3 vector = xyz/rgb
+You can do mathematical operation on vectors using any vector, float and integers.
+
+DOT OPERATOR FOR VECTOR.
+When you want to access single value from vector you write the following to access X value.
+vector A = set("1, 2, 3");
+float x1 = A[0];
+f@val = x1;
+or
+float x2 = a.x;
+
+
+
+
+
+
+
+
