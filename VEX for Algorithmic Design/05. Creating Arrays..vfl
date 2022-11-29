@@ -165,9 +165,9 @@ setdetailattrib(geoHandle, ArrayName, {value1, value2, Value3, Value4}, "append"
 // To remove last item you’ll use pop function
 // e.g
 
+// **************** BEGIN OF myArray REMOVE FUNCTION*********************
       float myArray[] = {3.5, 5.9, 7.4, 4.8, 12.5};
                     pop(myArray);
-                    f[]@arrVals = myArray;
 
 
 // To remove by Value you’ll use removevalue function
@@ -182,7 +182,7 @@ removevalue(myArray, 7.4);
 
 
 removeindex(myArray, 3);
-
+f[]@arrVals = myArray;
 
 // Note that index will be updated after the first removal 
  
