@@ -185,6 +185,16 @@ removeindex(myArray, 3);
 f[]@arrVals = myArray;
 
 // Note that index will be updated after the first removal 
+
+
+//  *********************MISCELLANEOUS FUNCTIONS.
+//Sometimes you want to copy arrays from an array
+
+
+float myArray[] = {3.6, 6.8, 9.5, 7.5, 5.6, 6.9};
+float myArray2[] = myArray;
+f[]@myArr = myArray2;
+
  
  
 //***************ACCESING ARRAY ATTRIBUTE.*************************
