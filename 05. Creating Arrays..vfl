@@ -3,9 +3,21 @@
 //- You can add and remove as well as select any item inside array.
 //All variable
 //  1. Integer.
+
+int xiName[];
+
 //  2. Float.
+
+float xfName[];
+
 //  3. Vector (2, 3 & 4).
+
+vector xvName[];
+
 //  4. String.
+
+string xsName[];
+
  
 
 float fArray[]  = {2.5, 12.5, 5.6, 1.4, 1.0, 1.6, 0.1};
@@ -154,8 +166,8 @@ setdetailattrib(geoHandle, ArrayName, {value1, value2, Value3, Value4}, "append"
 // e.g
 
       float myArray[] = {3.5, 5.9, 7.4, 4.8, 12.5};
-          f[]@arrVals = myArray;
-           pop(myArray);
+                    pop(myArray);
+                    f[]@arrVals = myArray;
 
 
 // To remove by Value you’ll use removevalue function
