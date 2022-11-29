@@ -9,9 +9,9 @@
 //5. Matrix
 //6. Arrays
 
-//INTEGERS & FLOAT.
-//Number Casting.
-//For example you can't divide small integer # by large integer and get result without converting integer into floats.
+//***********************INTEGERS & FLOAT.*************************
+//********************Number Casting.**************************
+//For example you can't divide small integer number by large integer and get result without converting integer into floats.
 
 //For Example 
 				int a = 4;
@@ -19,19 +19,20 @@
 				
 				i@div = a/b;
 
-//				here you will get 0 always, therefore you must cast this ie
+// here you will get 0 always, therefore you must cast this
+// i.e
 				
 				float cast = (float)b;
 				float result = a/cast;
 				
-//				you can convert int to float by writing like float d = b;
+//you can convert int to float by writing like float d = b;
 				
-//				Or do a cast direct inside an operation i.e f@div = a/((float)b);
+//Or do a cast direct inside an operation i.e f@div = a/((float)b);
 //STRINGs.
 //String Casting.
 //Number on string channel are just string not numbers.
 //If you want to be identified to numbers you must cast it into number by using atof /atoi function for float/integer.
-//                 e.g
+//e.g
 					string a = chs("a");
 
 					f@name A= atof(a);
@@ -55,14 +56,17 @@
 //3 vector = xyz/rgb
 //You can do mathematical operation on vectors using any vector, float and integers.
 
-//DOT OPERATOR FOR VECTOR.
+//***********************************DOT OPERATOR FOR VECTOR.******************************
 //When you want to access single value from vector you write the following to access X value.
 
 
 vector A = set("1, 2, 3");
 float x1 = A[0];
 f@val = x1;
-or
+
+//or
+
+
 float x2 = a.x;
 
 
