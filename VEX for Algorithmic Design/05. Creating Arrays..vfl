@@ -195,6 +195,14 @@ float myArray[] = {3.6, 6.8, 9.5, 7.5, 5.6, 6.9};
 float myArray2[] = myArray;
 f[]@myArr = myArray2;
 
+
+//or use set function
+
+
+float myArray[] = {3.6, 6.8, 9.5, 7.5, 5.6, 6.9};
+float myArray2[] = myArray;
+f[]@myArr = set(myArray2);
+
  
  
 //***************ACCESING ARRAY ATTRIBUTE.*************************
