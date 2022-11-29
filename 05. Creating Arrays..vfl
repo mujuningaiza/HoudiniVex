@@ -90,12 +90,12 @@ float values[] = {1, -2, 3, -4};
 int index = chi("indexVal");
 values[index];
 
-//  Adding Array Item to the list.
+//  *****************************Adding Array Item to the list.
 // You can use two function and choose the one you can remember
 //	1. push
 //	2. append
  
-//  1. PUSH FUNCTION.
+//  ******************1. PUSH FUNCTION.***********************************
 //When you have array values stores use push function as follows
 
 push(arrayName, valueToAdd);
@@ -112,63 +112,107 @@ push(values, fval);
 f[]@Val = values;
 
 
-//  2. APPEND FUNCTION.
-//You can use append function to add array to the list by using  setdeatailattrib/setpointattrib/setprimattrib
-// i. e        
-
-setdetailattrib(geohandle, "ArrayName", VariableValue, "append");
+//  ************************2. APPEND FUNCTION.**********************************
+//You can use append function to add array to the list by using  setdetailattrib/setpointattrib/setprimattrib
+//i. e
+      setdetailattrib(geohandle, "ArrayName", VariableValue, "append");
  
+//e.g
+   float values[] = {3.6, 6.9, 4.6};
+ 
+
+ float values[] = {3.6, 6.9, 4.6}; 
+f[]@Val = values; 
+setdetailattrib(0, "Val", 12.5, "append"); 
+//You can use predefined values as well to append. 
+//Set float value first 
+float new = 5.16; 
+//Then Append the predefined values 
+setdetailattrib(0, "Val", new, "append"); 
+//Also you can append values from Channels like 
+float myNewVal = chf("FLTs"); 
+//Then Appen the Values you defined 
+setdetailattrib(0, "Val", myNewVal, "append");
+
+//You can append multiple items by using {} or set function
+setdetailattrib(geoHandle, ArrayName, set(value1, value2, Value3, Value4), "append");
+// or by {}
+setdetailattrib(geoHandle, ArrayName, {value1, value2, Value3, Value4}, "append");
+
+
+
+ 
+//  ********************3. Removing Array Item from the list.******************
+ 
+//You can remove item from array list using 3 methods.
+
+// 1. Remove the last item
+// 2. Remove specific value
+// 3. Remove item by index
+
+// To remove last item you’ll use pop function
 // e.g
 
-float values[] = {3.6, 6.9, 4.6};
- 
-
-values[] = {3.6, 6.9, 4.6};
-f[]@Val = values;
-
-float new = 5.16;
-setdetailattrib(0, "Val", 12.5, "append");
-
-setdetailattrib(0, "Val", new, "append");
-
- 
-//  3. Removing Array Item from the list.
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- // STORING  POINTS NUMBERS INTO ARRAY.
+      float myArray[] = {3.5, 5.9, 7.4, 4.8, 12.5};
+          f[]@arrVals = myArray;
+           pop(myArray);
 
 
-// start of wrong code
+// To remove by Value you’ll use removevalue function
 
-@P += point(0, "N", @ptnum);
 
-vector vval = set(2.5, chf("num"), 4.8);
+removevalue(myArray, 7.4);
 
-int iArr[] = array(@numpt);
 
-i[]@iArray = iArr;
+// With remove value function if you have two value then the first value in the index will be removed first.
 
-// End of wrong code
+// To remove by index you will use removeindex function
+
+
+removeindex(myArray, 3);
+
+
+// Note that index will be updated after the first removal 
+ 
+ 
+//***************ACCESING ARRAY ATTRIBUTE.*************************
+//Sometime you need to access  previous stored arrays from attribute for further operation.
+//You bring it by writing like below.
+
+
+//float name[] = f[]@prevName; 
+ 
+float test[] = f[]@fArr;
 
 
 
-//  1. First Method.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // *****************STORING  POINTS NUMBERS INTO ARRAY.
+
+ // Sometime you may want to use points ID as an array to manipulate data.
+
+
+//  ************************1. First Method.**********************
 
 int pts[] = expandpointgroup(0, "");
 
@@ -177,7 +221,7 @@ i[]@ptAr = pts;
 
 
 
-//  2. Second Method
+//  **********************************2. Second Method*****************************
 
 int pts[];
 for ( int i = 0; i< @numpt; i++)
