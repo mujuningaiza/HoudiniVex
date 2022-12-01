@@ -215,7 +215,7 @@ f[]@vtoArr = set(vval);
 
  
 
-// GETTING TOTAL NUMBER IN ARRAY.
+// ***********GETTING TOTAL NUMBER IN ARRAY.**************
 //use len function to get total number in array
 
 
