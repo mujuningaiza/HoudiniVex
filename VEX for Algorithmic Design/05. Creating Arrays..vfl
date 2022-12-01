@@ -224,6 +224,35 @@ int iArr = len(myArray);
 i@num = iArr;
 
 
+// *********MISCELLANEOUS FUNCTIONS.***************
+// Sometimes you want to copy arrays from an array
+
+
+float myArray[] = {3.6, 6.8, 9.5, 7.5, 5.6, 6.9};
+float myArray2[] = myArray;
+f[]@myArr = myArray2;
+
+
+
+// or use set function
+
+// Advantage of using set function is that you can convert predefined values  from vector/matrix to array.
+
+
+float myArray[] = {3.6, 6.8, 9.5, 7.5, 5.6, 6.9};
+float myArray2[] = myArray;
+f[]@myArr = set(myArray2);
+
+
+//  ********GETTING TOTAL NUMBER IN ARRAY.******************
+// use len function to get total number in array
+
+
+float myArray[] = {5.6, 9.6, 7.5, 3.25};
+int iArr = len(myArray);
+i@num = iArr;
+
+
  
 //***************ACCESING ARRAY ATTRIBUTE.*********************
 //Sometime you need to access  previous stored arrays
