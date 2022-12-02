@@ -254,13 +254,13 @@ i@num = iArr;
 
 
  
-//***************ACCESING ARRAY ATTRIBUTE.*********************
-//Sometime you need to access  previous stored arrays
-//from attribute for further operation.
-//You bring it by writing like below.
+// ***************ACCESING ARRAY ATTRIBUTE.*********************
+// Sometime you need to access  previous stored arrays
+// from attribute for further operation.
+// You bring it by writing like below.
 
 
-//float name[] = f[]@prevName; 
+float name[] = f[]@prevName; 
  
 float test[] = f[]@fArr;
 
