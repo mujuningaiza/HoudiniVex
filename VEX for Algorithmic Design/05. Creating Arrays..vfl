@@ -190,7 +190,7 @@ f[]@arrVals = myArray;
 // Note that index will be updated after the first removal 
 
 
-//  *********************MISCELLANEOUS FUNCTIONS.
+//  ********************MISCELLANEOUS FUNCTIONS.
 //Sometimes you want to copy arrays from an array
 
 
