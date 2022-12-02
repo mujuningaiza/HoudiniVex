@@ -216,7 +216,7 @@ f[]@vtoArr = set(vval);
  
 
 // ***********GETTING TOTAL NUMBER IN ARRAY.**************
-//use len function to get total number in array
+// use len function to get total number in array
 
 
 float myArray[] = {5.6, 9.6, 7.5, 3.25};
