@@ -44,7 +44,14 @@ for (int i = 0; i < numPt; i++)
 
 // **************WHILE LOOP************
 
+int numW = chi("numW");
+int i = 0;
 
+while (i<numW)
+{
+    int pts = addpoint(0, set(0,0,0));
+    i++;
+}
 
 
 
