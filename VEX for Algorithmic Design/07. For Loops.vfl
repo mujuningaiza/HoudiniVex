@@ -114,6 +114,16 @@ while (currentang < totalang)
 
 
 // ************** FOR EACH LOOP************
+// You can use foreach loop to access arrays to manipulate data inside Houdini.
+
+// First you create empty array
+//  i.e
+//      int pts[] = array();
+
+// Example is given Below.
+
+int pts[] = array();
+
 
 
 
