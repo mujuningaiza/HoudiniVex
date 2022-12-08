@@ -54,6 +54,23 @@ while (i<numWhile)
 }
 
 
+// ************** DO WHILE LOOP************
+
+// problem with this is that it will run a process and look for a condition after exiting {}
+// so even when number is set to 0 you'll always get single point.
+
+int numWhile = chi("numW");
+int i = 0;
+
+do 
+{
+    int pts = addpoint(0, set(0,0,0));
+    i++;
+}
+while (i<numWhile);
+
+
+
 
 
 
