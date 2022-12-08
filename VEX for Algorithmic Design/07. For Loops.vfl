@@ -75,12 +75,14 @@ while (i<numWhile);
 // **************EXERCISE 2 ***********************
 // **************CREATE HELIX SHAPE****************
 // **************Using while*********************
+// Sometimes you don't know how many points you need in order to create Helix shape
+// so you can use angle value to set how points will be created based on angle value.
 
 
 float PI = 3.1415926535897932384 ;
 
 
-float totalang = PI * chf("totalang") ;
+float totalang = $PI * chf("totalang") ;
 float angratio = chf("angratio") ;
 float heightratio = chf("heightratio") ;
 
@@ -97,7 +99,7 @@ while (currentang < totalang)
 
 
     currentheight += heightratio ;
-    currentang += PI * angratio ;
+    currentang += $PI * angratio ;
 }
 
 
