@@ -184,6 +184,7 @@ for(int i = 0; i < num; i++)
 	vector pos2[] = positions[i] + 1 ;
 	vector normal = pos1 - pos2 ;
 	int pts = addpoint(0, pos) ;
+	setpointattrib(0, "N", i) ;
 	
 
 }
