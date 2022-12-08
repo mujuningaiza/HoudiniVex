@@ -138,7 +138,7 @@ i[]@val = values;
 
 // Like the above example you will access by typing into another wrangle as follows.
 
-int val = i[]@val;
+int values[] = i[]@val;
 
 // Using for each loop the command is as folows
 // foreach(variable name; arrayName)
@@ -149,6 +149,13 @@ int val = i[]@val;
 // Please note that variable type inside the for each loop must be same as detail arrays you accessed from arrays attribute.
 
 
+int values[] = i[]@val;
+
+
+foreach(int val; values)
+{
+    addpoint(0, set(val,0,0)) ;
+}
 
 
 
