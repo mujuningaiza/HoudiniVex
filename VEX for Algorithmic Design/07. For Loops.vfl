@@ -77,7 +77,28 @@ while (i<numWhile);
 // **************Using while*********************
 
 
+float PI = 3.1415926535897932384 ;
 
+
+float totalang = PI * chf("totalang") ;
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
+
+float currentang = 0.0 ;
+float currentheight = 0.0 ;
+
+while (currentang < totalang)
+{
+    float x = cos(angratio) ;
+    float z = sin(angratio) ;
+    float y = currentheight ;
+    vector pos = set(x, y, z) ;
+    int pt3 = addpoint(0, pos) ;
+
+
+    currentheight += heightratio ;
+    currentang += PI * angratio ;
+}
 
 
 
