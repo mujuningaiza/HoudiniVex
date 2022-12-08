@@ -163,7 +163,19 @@ foreach(int val; values)
 
 
 int num = chi("num") ;
-float angratio = chf("angratio")
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
+
+vector positions[];
+for (int i = 0; i < num; i++)
+{
+    float x = cos(3.14 * angratio * i) ;
+    float z = sin(3.14 * angratio * i) ;
+    float y = i * heightratio ;
+    vector pos = set(x, y, z) ;
+
+    push(positions, pos) ;
+}
 
 
 
