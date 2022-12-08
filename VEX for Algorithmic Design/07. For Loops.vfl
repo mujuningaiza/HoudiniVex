@@ -158,6 +158,12 @@ foreach(int val; values)
 }
 
 
+// **************EXERCISE 3 ***********************
+// **************CREATE HELIX SHAPE WITH NORMAL VALUE PER POINT****************
+
+
+int num = chi("num") ;
+float angratio = chf("angratio")
 
 
 
