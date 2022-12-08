@@ -141,10 +141,13 @@ i[]@val = values;
 int val = i[]@val;
 
 // Using for each loop the command is as folows
-// foreach(variable name = arrayName)
+// foreach(variable name; arrayName)
 // {
 
 // }
+
+// Please note that variable type inside the for each loop must be same as detail arrays you accessed from arrays attribute.
+
 
 
 
