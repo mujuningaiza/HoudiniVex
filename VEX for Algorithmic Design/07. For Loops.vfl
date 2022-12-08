@@ -12,7 +12,8 @@ int pts[];
 int num = chi("Num");
 for (int i = 0; i < num; i++)
 {
-   addpoint(0, set(fit01((i*0.2), 0, 1), 0, 0)) ;
+   addpoint(0, set((i*0.2), 0, 0)) ;
+   
 }
 
 // SET COLORS
@@ -38,6 +39,11 @@ for (int i = 0; i < numPt; i++)
     int pt = addpoint(0, pos);
 
 }
+
+
+
+// **************WHILE LOOP************
+
 
 
 
