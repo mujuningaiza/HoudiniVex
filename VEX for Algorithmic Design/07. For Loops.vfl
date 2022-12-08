@@ -24,7 +24,9 @@ for (int i = 0; i < npoints(0); i++)
 }
 
 
+// **************EXERCISE 1 ***********************
 // **************CREATE HELIX SHAPE****************
+// **************Using for loop*********************
 
 int numPt = chi("NumPt");
 float rad = chf("Radius");
@@ -68,6 +70,14 @@ do
     i++;
 }
 while (i<numWhile);
+
+
+// **************EXERCISE 2 ***********************
+// **************CREATE HELIX SHAPE****************
+// **************Using while*********************
+
+
+
 
 
 
