@@ -1,4 +1,11 @@
-// CREATE POINTS
+// When creating for loop you set variable in array, set value to 0,
+// the value must be less than variable, increment the value by ++ and open/close with {}
+// then write operation to be perfomed inside {}
+// i.e for( i = 0; i < variable; i++){}
+
+
+// ************CREATE POINTS*************
+
 
 int pts[];
 
@@ -16,7 +23,7 @@ for (int i = 0; i < npoints(0); i++)
 }
 
 
-//CREATE HELIX SHAPE
+// **************CREATE HELIX SHAPE****************
 
 int numPt = chi("NumPt");
 float rad = chf("Radius");
