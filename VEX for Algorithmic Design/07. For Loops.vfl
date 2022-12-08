@@ -89,11 +89,11 @@ float currentheight = 0.0 ;
 
 while (currentang < totalang)
 {
-    float x = cos(angratio) ;
-    float z = sin(angratio) ;
+    float x = cos(currentang) ;
+    float z = sin(currentang) ;
     float y = currentheight ;
     vector pos = set(x, y, z) ;
-    int pt3 = addpoint(0, pos) ;
+    int pt = addpoint(0, pos) ;
 
 
     currentheight += heightratio ;
