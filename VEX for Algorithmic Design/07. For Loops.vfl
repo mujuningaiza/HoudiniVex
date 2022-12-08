@@ -1,0 +1,41 @@
+// CREATE POINTS
+
+int pts[];
+
+int num = chi("Num");
+for (int i = 0; i < num; i++)
+{
+   addpoint(0, set(fit01((i*0.2), 0, 1), 0, 0)) ;
+}
+
+// SET COLORS
+for (int i = 0; i < npoints(0); i++)
+{
+    vector col = rand(i);
+    setpointattrib(0, "Cd", i, col);
+}
+
+
+//CREATE HELIX SHAPE
+
+int numPt = chi("NumPt");
+float rad = chf("Radius");
+float angratio = chf("angratio");
+float heightration = chf("heightratio");
+
+for (int i = 0; i < numPt; i++)
+{
+    float x = cos(i * $PI * angratio ) * rad;
+    float z = sin(i * $PI * angratio ) * rad;
+    vector pos = set(x, i * heightration, z);
+    int pt = addpoint(0, pos);
+
+}
+
+
+
+
+
+
+
+ 
