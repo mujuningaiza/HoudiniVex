@@ -45,7 +45,17 @@ for (int i = 0; i < numPt; i++)
 
 
 // **************WHILE LOOP************
+// while loop is simple yet dangerous
+// You need to create starting variable outside the loop.
+//  i.e
+//      int i = 0 ;
+// then put increment below the syntax 
+// addpoint(0, set(0, 0, 0));
+//  i.e
+//      i++;
 
+// Below Example will demonstrate how to use it.
+//***** Note that when you forget to do increment, the loop will be infinity, thus resulting in app crash.
 int numWhile = chi("numW");
 int i = 0;
 
