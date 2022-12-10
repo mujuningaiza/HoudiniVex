@@ -207,7 +207,7 @@ for(int i = 0; i < len(positions)-1; i++)
 
 
 
-//  ************************NESTED LOOP **********************************************
+c
 
 // Sometimes you might want to run multiple fo loop at once to do comples geometry manipulations.
 // As as result you've child/childen which will run first then parent loop will finalize.
@@ -270,6 +270,9 @@ int varY = chi("varY") ;
 }
 
 
+
+// **************EXERCISE 3 ***********************
+// ****************FOR NESTED LOOP****************
 
 
 
