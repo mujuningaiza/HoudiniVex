@@ -205,4 +205,50 @@ for(int i = 0; i < len(positions)-1; i++)
 }
 
 
+
+
+//  ************************NESTED LOOP **********************************************
+
+// Sometimes you might want to run multiple fo loop at once to do comples geometry manipulations.
+// As as result you've child/childen which will run first then parent loop will finalize.
+
+//      For Example;
+
+//                  Creating a grid you need points in X & Z and sometimes in X, Y & Z.
+// Create integer variable for X and Z or even Y.
+
+// then do first loop(parent) followed by it's child.
+// not that the operation inside {} has to be within lowest loop
+//      i.e
+//          To create in X only
+            int varX = chi("varX") ;
+            int varZ = chi("varZ") ;
+            int varY = chi("varY") ;
+
+            for (int x = 0; x < varX; x++)
+{
+              int pts = addpoint(0, set(x, 0, 0))  
+}
+
+//          To create in X and Z,  you add z to z position (here Z will be performed 1st and X later.)
+            int varX = chi("varX") ;
+            int varZ = chi("varZ") ;
+            int varY = chi("varY") ;
+
+            for (int x = 0; x < varX; x++)
+{
+            for (int z = 0; z < varZ; z++)
+            {
+                
+            }
+            int pts = addpoint(0, set(x, 0, z))  
+}
+
+
+
+
+
+
+
+
  

@@ -173,13 +173,19 @@ for (int i = 0; i < len(positions)-1; i++)
 
 */
 
-int num = chi("Num") ;
+//          To create in X and Z,  you add z to z position (here Z will be performed 1st and X later.)
+            int varX = chi("varX") ;
+            int varZ = chi("varZ") ;
+            int varY = chi("varY") ;
 
-for (int i = 0; i < num; i++)
+            for (int x = 0; x < varX; x++)
 {
-    for (int n = 0; n < num; n++)
-
-    int pts = addpoint(0, set(i, 0, 0)) ;
+                for (int z = 0; z < varZ; z++)
+            {
+                    int pts = addpoint(0, set(x, 0, z))  
+            }
+              
+}
 
 
 
