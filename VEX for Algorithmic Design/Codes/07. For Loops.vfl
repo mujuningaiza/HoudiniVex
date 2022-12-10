@@ -185,6 +185,8 @@ foreach(int val; values)
 // Created Normal (N) Attribute on point using setpointattrib syntax
 // Thus setpointattrib(geohandle,"N", ptnum, normalvalue) ;
 
+
+
 int num = chi("num") ;
 float angratio = chf("angratio") ;
 float heightratio = chf("heightratio") ;
