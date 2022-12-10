@@ -1,4 +1,39 @@
-/*int num = chi("Num");
+// **************EXERCISE 2 ***********************
+// **************CREATE HELIX SHAPE****************
+// **************Using while*********************
+/*
+
+float PI = 3.1415926535897932384 ;
+
+
+float totalang = PI * chf("totalang") ;
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
+
+float currentang = 0.0 ;
+float currentheight = 0.0 ;
+
+while (currentang < totalang)
+{
+    float x = cos(currentang) ;
+    float z = sin(currentang) ;
+    float y = currentheight ;
+    vector pos = set(x, y, z) ;
+    int pt = addpoint(0, pos) ;
+
+
+    currentheight += heightratio ;
+    currentang += PI * angratio ;
+}
+
+
+*/
+
+
+
+
+/*
+int num = chi("Num");
 
 int values[] = array();
 for (int i = 0; i < num; i++)
