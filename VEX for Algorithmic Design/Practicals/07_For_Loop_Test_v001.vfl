@@ -223,7 +223,7 @@ for (int i = 0; i < len(positions)-1; i++)
               
 }
 
-// The result here will be x*z or x*y or z*y or
+// The result here will be x*z or x*y or z*y or x*y*z
 
 
 
