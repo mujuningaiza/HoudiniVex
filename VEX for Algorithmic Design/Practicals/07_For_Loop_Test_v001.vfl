@@ -268,7 +268,7 @@ float heightratio = chf("heightratio") ;
 // **************EXERCISE 3 ***********************
 // ****************FOR NESTED LOOP****************
 
-
+/*
 int num1 = chi("num1") ;
 int num2 = chi("num2") ;
 
@@ -291,6 +291,43 @@ for (int i = 0; i < num1; i++)
     
 }
 
+*/
+
+// ************************************LET'S ADD NORMAL **************************************
+
+int num1 = chi("num1") ;
+int num2 = chi("num2") ;
+
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
+
+vector positions[] ;
+
+for (int i = 0; i < num1; i++)
+{
+        for (int n = 0; n < num2; n++)
+    {
+            float ang = 3.14 * 2/num2 ;
+            float x = cos(3.14 * angratio * i + ang * n) ;
+            float z = sin(3.14 * angratio * i + ang * n) ;
+            float y = i * heightratio ;
+            vector pos = set(x, y, z) ;
+            
+            push(positions, pos);
+
+            for (int vts = 0; vts < len(positions) - 1; vts++)
+        {
+                vector pos1 = positions[i] ;
+                vector pos2 = positions[i + 1 ] ;
+                vector dir = pos2 - pos1 ;
+                int pts = addpoint(0, pos1) ;
+                setpointattrib(0, "id", pts, n) ;
+        }
+
+
+            
+    }
+}
 
 
 
