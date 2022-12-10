@@ -268,6 +268,7 @@ float heightratio = chf("heightratio") ;
 // **************EXERCISE 3 ***********************
 // ****************FOR NESTED LOOP****************
 
+
 int num1 = chi("num1") ;
 int num2 = chi("num2") ;
 
@@ -284,7 +285,8 @@ for (int i = 0; i < num1; i++)
             float y = i * heightratio ;
             vector pos = set(x, y, z) ;
 
-            int pts = addpoint(0, pos) ; 
+            int pts = addpoint(0, pos) ;
+            setpointattrib(0, "id", pts, n) ;
     }
     
 }
