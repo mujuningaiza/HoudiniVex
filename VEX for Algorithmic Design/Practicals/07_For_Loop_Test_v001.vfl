@@ -236,6 +236,8 @@ int varY = chi("varY") ;
 // Let's get fun with this test on Sin/Cos
 
 
+/*
+
 int varX = chi("varX") ;
 int varZ = chi("varZ") ;
 int varY = chi("varY") ;
@@ -260,6 +262,13 @@ float heightratio = chf("heightratio") ;
             }
               
 }
+
+*/
+
+// **************EXERCISE 3 ***********************
+// ****************FOR NESTED LOOP****************
+
+
 
 
 
