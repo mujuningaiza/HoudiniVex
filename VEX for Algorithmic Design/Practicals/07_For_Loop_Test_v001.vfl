@@ -206,9 +206,9 @@ for (int i = 0; i < len(positions)-1; i++)
 */
 
 //          To create 3D grid,  use varY as count and y variable in postion vector y (here the sequence will be, y, z then x.)
-            int varX = chi("varX") ;
-            int varZ = chi("varZ") ;
-            int varY = chi("varY") ;
+int varX = chi("varX") ;
+int varZ = chi("varZ") ;
+int varY = chi("varY") ;
 
             for (int x = 0; x < varX; x++)
 {
@@ -224,6 +224,30 @@ for (int i = 0; i < len(positions)-1; i++)
 }
 
 // The result here will be x*z or x*y or z*y or x*y*z
+
+// Let's get fun with this test on Sin/Cos
+
+
+int varX = chi("varX") ;
+int varZ = chi("varZ") ;
+int varY = chi("varY") ;
+
+
+            for (int x = 0; x < varX; x++)
+{
+                for (int z = 0; z < varZ; z++)
+            {
+                    for (int y = 0; y < varY; y++)
+                {
+                        float x = 
+                        int pts = addpoint(0, set(x, y, z)) ;
+                }
+                        
+            }
+              
+}
+
+
 
 
 
