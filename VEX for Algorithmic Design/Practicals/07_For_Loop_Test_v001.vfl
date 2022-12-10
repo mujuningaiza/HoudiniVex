@@ -173,7 +173,23 @@ for (int i = 0; i < len(positions)-1; i++)
 
 */
 
-//          To create in X and Z,  you add z to z position (here Z will be performed 1st and X later.)
+/*
+//          To create in X only, use varX as count and x variable in postion vector x
+
+
+            int varX = chi("varX") ;
+            int varZ = chi("varZ") ;
+            int varY = chi("varY") ;
+
+            for (int x = 0; x < varX; x++)
+{
+              int pts = addpoint(0, set(x, 0, 0)) ;
+}
+
+*/
+
+/*
+//          To create in X and Z,  use varZ as count and z variable in postion vector z (here Z will be performed 1st and X later.)
             int varX = chi("varX") ;
             int varZ = chi("varZ") ;
             int varY = chi("varY") ;
@@ -182,13 +198,30 @@ for (int i = 0; i < len(positions)-1; i++)
 {
                 for (int z = 0; z < varZ; z++)
             {
-                    int pts = addpoint(0, set(x, 0, z))  
+                    int pts = addpoint(0, set(x, 0, z)) ;
             }
               
 }
 
+*/
 
+//          To create 3D grid,  use varY as count and y variable in postion vector y (here the sequence will be, y, z then x.)
+            int varX = chi("varX") ;
+            int varZ = chi("varZ") ;
+            int varY = chi("varY") ;
 
+            for (int x = 0; x < varX; x++)
+{
+                for (int z = 0; z < varZ; z++)
+            {
+                    for (int y = 0; y < varY; y++)
+                {
+                        int pts = addpoint(0, set(x, y, z)) ;
+                }
+                        
+            }
+              
+}
 
 
 
