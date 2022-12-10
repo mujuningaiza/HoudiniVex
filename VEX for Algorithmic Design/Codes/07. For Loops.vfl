@@ -148,8 +148,22 @@ int values[] = i[]@val;
 
 // Please note that variable type inside the for each loop must be same as detail arrays you accessed from arrays attribute.
 
+int values[] = {1, 2, 3, 4, 5};
 
-int values[] = i[]@val;
+i[]@values = values;
+
+// The above example show that i[]@values = values;
+// Thus when you want to access this array you need to type i[]@values (same name stored) after = sign
+//  i.e
+//      int valuesA[] = i[]@values;
+//  or
+//      i[]@valuesA = i[]@values;
+
+
+int values[] = i[]@val ;
+
+i[]@values = values ;
+
 
 
 foreach(int val; values)
