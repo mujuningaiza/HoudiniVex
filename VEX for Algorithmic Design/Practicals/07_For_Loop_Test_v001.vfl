@@ -315,7 +315,7 @@ for (int i = 0; i < num1; i++)
             
             push(positions, pos);
 
-            for (int vts = 0; vts < len(positions) - 1; vts++)
+            for (int v = 0; v < len(positions) - 1; v++)
         {
                 vector pos1 = positions[i] ;
                 vector pos2 = positions[i + 1 ] ;
