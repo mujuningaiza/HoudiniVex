@@ -144,6 +144,8 @@ for (int i = 0; i < num; i++)
 
 */
 
+/*
+
 int numpt = chi("numpt") ;
 float angratio = chf("angratio") ;
 float heightratio = chf("heightratio") ;
@@ -168,6 +170,18 @@ for (int i = 0; i < len(positions)-1; i++)
     setpointattrib(0, "N", pts, dir) ;
     setpointattrib(0, "Up", pts, set(0, 1, 0)) ;
 }
+
+*/
+
+int num = chi("Num") ;
+
+for (int i = 0; i < num; i++)
+{
+    for (int n = 0; n < num; n++)
+
+    int pts = addpoint(0, set(i, 0, 0)) ;
+
+
 
 
 
