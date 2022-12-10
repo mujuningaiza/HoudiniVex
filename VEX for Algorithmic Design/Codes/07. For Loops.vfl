@@ -175,6 +175,15 @@ foreach(int val; values)
 // **************EXERCISE 3 ***********************
 // **************CREATE HELIX SHAPE WITH NORMAL VALUE PER POINT****************
 
+// Here you will create vector array for position per point which will be empty array at 1st
+// Then you'll add each point number position into array using push function
+// Then access vector position for each point as position1
+// Then access vector position for each point as position2
+// To get Normal substract position1 from position2
+//      i.e position2 - position1
+// Substracted result will be stored as Normal
+// Created Normal (N) Attribute on point using setpointattrib syntax
+// Thus setpointattrib(geohandle,"N", ptnum, normalvalue) ;
 
 int num = chi("num") ;
 float angratio = chf("angratio") ;
