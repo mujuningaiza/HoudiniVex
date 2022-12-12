@@ -11,7 +11,8 @@
 
 //***********************INTEGERS & FLOAT.*************************
 //********************Number Casting.**************************
-//For example you can't divide small integer number by large integer and get result without converting integer into floats.
+//For example you can't divide small integer number by large integer and get
+//result without converting integer into floats.
 
 //For Example 
 				int a = 4;
@@ -31,7 +32,8 @@
 //STRINGs.
 //String Casting.
 //Number on string channel are just string not numbers.
-//If you want to be identified to numbers you must cast it into number by using atof /atoi function for float/integer.
+//If you want to be identified to numbers you must cast it into number
+//by using atof /atoi function for float/integer.
 //e.g
 					string a = chs("a");
 
@@ -42,9 +44,12 @@
 //itoa  is a straight, sprintf   is a bit trick as  sprintf ("dataType", valueToBePrinted);
 //				sprintf  is for floats.
 
-			sprintf ("dataType", valueToBePrinted);
+			sprintf ("dataType", valueToBeConverted);
 
-//			dataType will be written as "%f" if you need to know other datatypes you can put in there then visit help page for sprintf.
+			// valueToBeConverted means value stored as variable or hard value ✅
+
+//			dataType will be written as "%f" if you need to know
+// 			other datatypes you can put in there then visit help page for sprintf.
 			
 			float a = chf("A");
 			s@sVal = sprintf("%f", a);
@@ -67,7 +72,7 @@ f@val = x1;
 //or
 
 
-float x2 = a.x;
+float x2 = A.x;
 
 
 
