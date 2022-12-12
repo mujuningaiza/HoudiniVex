@@ -7,15 +7,15 @@ float value = chf("value") ;
 
 if (value < 0.5)
 {
-    string text = "Less than 0.5" ;
+    s@text = "Less than 0.5" ;
 }
 
-else
-{
-   string n = "More than 0.5" ; 
-}
+    else
+    {
+        s@text = "More than 0.5" ; 
+    }
 
-s@text = text ;
+
 
 
 
