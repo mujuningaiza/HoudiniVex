@@ -3,6 +3,8 @@
 // Thus if first condition is met then do something
 // Then if the 1st is not met run the second operation.
 
+
+
 float value = chf("value") ;
 
 if (value < 0.5)
@@ -14,6 +16,19 @@ if (value < 0.5)
     {
         s@text = "More than 0.5" ; 
     }
+
+// To display text from detail attribute to the font type the following command
+/*
+`details("../nodeName", "attributeName")`
+
+// Let's say the node is named if_else_conditional01 and the attribute is named text
+// This is how you will write access the attribute into fonts
+
+`details("../if_else_conditional01", "text")`
+
+*/
+
+
 
 
 
