@@ -3,6 +3,33 @@
 // Thus if first condition is met then do something
 // Then if the 1st is not met run the second operation.
 
+// **** To display text from detail attribute to the font type the following command ******
+/*
+`details("../nodeName", "attributeName")`
+
+// Let's say the node is named if_else_conditional01 and the attribute is named text
+// This is how you will write access the attribute into fonts
+
+`details("../if_else_conditional01", "text")`
+
+*/
+
+//  Writing the condition is by using if statement then end with else statement
+// The command is written as follows
+
+/*
+if( write conditions here )
+{
+    write action to be performed here (this will be action 1st action
+    to be executed if the above statement is true)
+}
+    else( write conditions here ) 
+    {
+        write action to be performed here (this will be action 2nd action
+        to be executed if the above statement is true)
+    }
+
+*/
 
 
 float value = chf("value") ;
@@ -17,16 +44,50 @@ if (value < 0.5)
         s@text = "More than 0.5" ; 
     }
 
-// To display text from detail attribute to the font type the following command
+// When you want to do multiple conditions, use else if command
+// Which will be written after if operation, when you close with }
+// Thus will be as follows
+
 /*
-`details("../nodeName", "attributeName")`
 
-// Let's say the node is named if_else_conditional01 and the attribute is named text
-// This is how you will write access the attribute into fonts
+if ( 1st condition statement) ;
+{
+    write 1st operation here to be performed
+}
+    else if ( 2nd or 3rd or 4th etc condition statement )
+    {
+      write 2nd or 3rd or 4th etc operation here to be performed
+    }
 
-`details("../if_else_conditional01", "text")`
+else
+{
+   write last operation here to be performed as end result
+}
 
 */
+
+// Example is given below.
+
+float value = chf("value") ;
+float valueCompare = chf("value_Compare") ;
+string word = ftoa(valueCompare) ;
+
+
+if (value < valueCompare)
+{
+    s@text = "Less than" + word ;
+}
+
+    else
+    {
+        s@text = "More than" + word ;
+    }
+
+
+
+
+
+
 
 
 
