@@ -145,13 +145,20 @@ float new = 5.16;
 setdetailattrib(0, "Val", new, "append"); 
 //Also you can append values from Channels like 
 float myNewVal = chf("FLTs"); 
-//Then Appen the Values you defined 
+//Then Append the Values you defined 
 setdetailattrib(0, "Val", myNewVal, "append");
 
 //You can append multiple items by using {} or set function
 setdetailattrib(geoHandle, ArrayName, set(value1, value2, Value3, Value4), "append");
 // or by {}
 setdetailattrib(geoHandle, ArrayName, {value1, value2, Value3, Value4}, "append");
+
+// Also you can add an item to the array by using hardcore append like
+
+int val[] = {1, 2, 3, 4, 5} ;
+append(val, 12) ;
+append(val, 18) ;
+i[]@val = val ;
 
 
 
