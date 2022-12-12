@@ -96,12 +96,21 @@ setdetailattrib(0, "fvals" + itoa(chi("ChannelName")),  fArray);
 
 //Get Array Item.
 //Getting array item is by indexing the item you need beginning 0 onwards
-//so, you get array by wring like arrrayName[index]; 
+//so, you get array by writing like arrrayName[index]; 
 
 
-float values[] = {1, -2, 3, -4};
+int values[] = {1, -2, 3, -4};
 int index = chi("indexVal");
-values[index];
+values[index]; // index like 0 or 1 or 3 etc
+
+
+// *************Finding some value index***************
+// Sometimes you might want to get index of specific item
+// i.e 
+
+int values[] = {2, 7, 8, 15, 9, 5} ;
+int index_of_15 = find(values, 15);
+i@index_of_15 = index_of_15 ;
 
 //  *****************************Adding Array Item to the list.
 // You can use two function and choose the one you can remember
