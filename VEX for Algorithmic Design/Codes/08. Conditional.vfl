@@ -1,0 +1,21 @@
+// Conditions are used in comparison.
+// You are comparing two condition
+// Thus if first condition is met then do something
+// Then if the 1st is not met run the second operation.
+
+float value = chf("value") ;
+
+if (value < 0.5)
+{
+    string text = "Less than 0.5" ;
+}
+
+else
+{
+   string n = "More than 0.5" ; 
+}
+
+s@text = text ;
+
+
+
