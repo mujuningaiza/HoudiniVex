@@ -8,7 +8,7 @@
 `details("../nodeName", "attributeName")`
 
 // Let's say the node is named if_else_conditional01 and the attribute is named text
-// This is how you will write access the attribute into fonts
+// This is how you will write to access the attribute to font node
 
 `details("../if_else_conditional01", "text")`
 
