@@ -14,11 +14,11 @@
 
 */
 
-//  Writing the condition is by using if statement then end with else statement
+//  Writing the condition is by using if statement, then end with else statement
 // The command is written as follows
 
 /*
-if( write conditions here )
+if( write conditions here ) // This wiill be something to compare
 {
     write action to be performed here (this will be action 1st action
     to be executed if the above statement is true)
@@ -26,7 +26,7 @@ if( write conditions here )
     else 
     {
         write action to be performed here (this will be action 2nd action
-        to be executed if the above statement is true)
+        to be executed if the above statement is false)
     }
 
 */
