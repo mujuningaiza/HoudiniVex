@@ -70,14 +70,14 @@ else
 
 float value = chf("value") ;
 float valueCompare = chf("value_Compare") ;
-string word = ftoa(valueCompare) ;
+string word = sprintf("%f", valueCompare) ; // Convert floats to string
 
 
 if (value < valueCompare)
 {
     s@text = "Less than " + word ;
 }
-    else if (value == valueCompare) ;
+    else if (value == valueCompare)
     {
         s@text = "The number is same" ;
     }
@@ -87,6 +87,20 @@ if (value < valueCompare)
         s@text = "More than" + word ;
     }
 
+
+// ******************* One Line Condition ************************
+
+// You can use one line condition without {}
+// This method is useful when you're running 2 line only
+// While using {} is more useful when you've multiple line of condition/operation to be performed
+
+float value = chf("value") ;
+float valueCompare = chf("value_Compare") ;
+string word = sprintf("%f", valueCompare) ;
+
+
+if (value < valueCompare) s@text = "Less than " + word ;
+else s@text = "More than " + word ;
 
 
 
