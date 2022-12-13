@@ -88,7 +88,7 @@ if (value < valueCompare)
     }
 
 
-// ******************* One Line Condition ************************
+// ******************* Single Line If Conditional ************************
 
 // You can use one line condition without {}
 // This method is useful when you're running 2 line only
@@ -102,7 +102,7 @@ string word = sprintf("%f", valueCompare) ;
 if (value < valueCompare) s@text = "Less than " + word ;
 else s@text = "More than " + word ;
 
-
+// ************ Ternary Operator ****************************
 
 
 
