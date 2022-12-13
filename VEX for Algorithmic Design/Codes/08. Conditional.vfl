@@ -116,7 +116,30 @@ string word = sprintf("%f", valueCompare) ;
 
 s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + word ;
 
+// ************ COMPARISON OPERATOR ********************
 
+// There are multiple comparison operator which can be used in conditional statements.
+// You can campare by using
+// < (Less than), > (Greater than), <= (Less than or equal to), >= (Greater than or equal to), == (equal to), != (not equal to) 
+// So <, >, <=, >=, ==, !=
+
+// When you want to create new line on string (text) you must end the line with \n
+//  i.e
+
+float value = chf("value") ;
+float valueCompare = chf("value_Compare") ;
+string word = sprintf("%.3", valueCompare) ;
+string text = "" ;
+
+if (value < valueCompare)
+{
+   text += "Less than" + word \n; 
+}
+
+else
+{
+    text += "Greater than" + word \n;
+}
 
 
 
