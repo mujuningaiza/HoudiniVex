@@ -28,7 +28,20 @@ if( write conditions here ) // This wiill be something to compare
         write action to be performed here (this will be action 2nd action
         to be executed if the above statement is false)
     }
+// i.e
 
+int valueA = chi("value_a") ;
+int valueB = chi("value_b") ;
+
+if(valueA > valueB)
+{
+	s@text = "This is greater than B" ;
+}
+
+else
+{
+	s@text = "This is lower than B" ;
+}
 */
 
 
