@@ -103,6 +103,21 @@ if (value < valueCompare) s@text = "Less than " + word ;
 else s@text = "More than " + word ;
 
 // ************ Ternary Operator ****************************
+// This will keep single line into conditions
+// The comparison is written using  =, ? and : 
+// variable = comparison ? operation to run if true : operation to run if false
+// i.e
+//      variable = a > b ? yes operation : no operation
+
+float value = chf("value") ;
+float valueCompare = chf("value_Compare") ;
+string word = sprintf("%f", valueCompare) ;
+
+
+s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + word ; ;
+
+
+
 
 
 
