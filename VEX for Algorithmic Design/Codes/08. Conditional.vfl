@@ -23,7 +23,7 @@ if( write conditions here )
     write action to be performed here (this will be action 1st action
     to be executed if the above statement is true)
 }
-    else( write conditions here ) 
+    else 
     {
         write action to be performed here (this will be action 2nd action
         to be executed if the above statement is true)
@@ -75,8 +75,12 @@ string word = ftoa(valueCompare) ;
 
 if (value < valueCompare)
 {
-    s@text = "Less than" + word ;
+    s@text = "Less than " + word ;
 }
+    else if (value == valueCompare) ;
+    {
+        s@text = "The number is same" ;
+    }
 
     else
     {
