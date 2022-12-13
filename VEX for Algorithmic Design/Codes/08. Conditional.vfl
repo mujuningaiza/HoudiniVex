@@ -114,7 +114,7 @@ float valueCompare = chf("value_Compare") ;
 string word = sprintf("%f", valueCompare) ;
 
 
-s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + word ; ;
+s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + word ;
 
 
 
