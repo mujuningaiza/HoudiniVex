@@ -162,7 +162,7 @@ s@text = outtext ;
 
 /*
 string text = "ABfD" ;
-string textComp = "AB?D" ;
+string textComp = "AB?D" ; // This can applied even for 2 characters thus "A??D"
 string outtext = "" ;
 
 if(text == textComp)
