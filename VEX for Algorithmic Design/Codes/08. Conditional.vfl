@@ -129,17 +129,73 @@ s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + wo
 float value = chf("value") ;
 float valueCompare = chf("value_Compare") ;
 string word = sprintf("%.3", valueCompare) ;
-string text = "" ;
+string text = "" ; // This doesn't work on comparison
 
 if (value < valueCompare)
 {
-   text += "Less than" + word \n; 
+   s@text = "Less than" + word \n; 
 }
 
 else
 {
-    text += "Greater than" + word \n;
+    s@text = "Greater than" + word \n;
 }
+
+// ****************** STRING MATCH OPERATOR****************
+
+string text = chs("text") ;
+string textComp = chs("text_compare") ;
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+
+
+s@text = outtext ;
+
+// When you need to match some specific character like match third character 
+// Like text ABCD can have any third character like ABfD
+// You can write using ~= then the result will be true
+
+/*
+string text = "ABfD" ;
+string textComp = "AB?D" ;
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
+
+*/
+
+string text = chs("text") ;
+string textComp = chs("text_compare") ;
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+s@text = outtext ;
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
 
 
 
