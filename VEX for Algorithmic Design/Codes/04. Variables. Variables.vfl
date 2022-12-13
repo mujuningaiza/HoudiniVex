@@ -56,6 +56,21 @@
 
 
 
+//	********* Trim Decimal places*************
+
+// When you want to trim decimal places like 1, 2 or 3
+
+// You'll write like sprintf("%.2f", floatValue) ;
+
+// So if you want to trim 0.256143 to 3 decimal places
+// You'll write like 
+
+sprintf("%.3f", 0.256143) ; //or 
+sprintf("%0.3f", 0.256143) ;
+
+// Result will be 0.256
+
+
 //VECTORS.
 //These can be 2, 3 or 4 vectors
 //3 vector = xyz/rgb
