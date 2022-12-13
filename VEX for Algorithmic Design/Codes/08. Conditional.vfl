@@ -3,7 +3,7 @@
 // Thus if first condition is met then do something
 // Then if the 1st is not met run the second operation.
 
-// **** To display text from detail attribute to the font type the following command ******
+// **** To display text from detail attribute to the font, type the following command ******
 /*
 `details("../nodeName", "attributeName")`
 
