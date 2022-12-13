@@ -48,7 +48,7 @@
 
 			// valueToBeConverted means value stored as variable or hard value ✅
 
-//			dataType will be written as "%f" if you need to know
+//			dataType will be written as "%f", if you need to know
 // 			other datatypes you can put in there then visit help page for sprintf.
 			
 			float a = chf("A");
@@ -63,6 +63,7 @@
 
 //***********************************DOT OPERATOR FOR VECTOR.******************************
 //When you want to access single value from vector you write the following to access X value.
+// Value can be accessed by val.x or val.r (This means you consider xyz or rgb)
 
 
 vector A = set("1, 2, 3");
