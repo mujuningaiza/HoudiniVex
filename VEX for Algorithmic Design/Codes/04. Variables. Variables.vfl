@@ -44,7 +44,7 @@
 //itoa  is a straight, sprintf   is a bit trick as  sprintf ("dataType", valueToBePrinted);
 //				sprintf  is for floats.
 
-			sprintf ("dataType", valueToBeConverted);
+			sprintf ("%dataType", valueToBeConverted);
 
 			// valueToBeConverted means value stored as variable or hard value ✅
 
