@@ -192,6 +192,58 @@ s@text = outtext ;
 
 */
 
+// Please note that ? can be used for limited character like 1, 2, 3 etc.
+// When you want to match unlimited numbers of characters you will use *
+
+
+string text = chs("text") ;
+string textComp = chs("text_compare") ;
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+s@text = outtext ;
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
+
+//  ***************** Using * for Match Operator *****************
+
+/*
+string text = "ABfD" ; // You can match characters AB and D on  "ABfdshyD" using * like "AB*D" ;
+string textComp = "AB*D" ; // This can applied for unlimited characters btn A & D
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
+
+*/
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
+
+*/
+
 string text = chs("text") ;
 string textComp = chs("text_compare") ;
 string outtext = "" ;
