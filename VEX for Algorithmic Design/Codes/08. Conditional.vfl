@@ -313,11 +313,95 @@ s@text = outtext ;
 //  *************** OPERATOR LOGICAL SET ******************
 
 // Sometimes you want to perform several operation when certain condition is met while other condition is met at the same time.
-// E.g do this if a < 0.5 and when a > 0.25 at the same time.
+// E.g do this if a > 0.25 and when a < 0.75 at the same time.
+// You will use && to concate conditions.
+// Please note that && is used for inbetween not for outside tha range
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if(value > 0.25 && value < 0.75) // Perform action when > 0.25 while < 0.75
+{
+    outtext += "This is true" ;
+}
 
 
+else
+{
+    outtext += "This is not true" ;
+}
+
+s@text = outtext ;
 
 
+// Sometimes you want to perform several operation when certain condition is met while other condition is met at the same time.
+// E.g do this if a < 0.25 and when a > 0.75 at the same time.
+// You can't use ** for this kind of comaprison because that condition never exist
+// You will use || for or conditions.
+// Please note that && is used for inbetween not for outside tha range
+
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if(value < 0.25 || value > 0.75) // Perform action when > 0.25 while < 0.75
+{
+    outtext += "This is true" ;
+}
+
+
+else
+{
+    outtext += "This is not true" ;
+}
+
+s@text = outtext ;
+
+
+// Let's combine these 2 logical sets
+
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if(value > 0.25 && value < 0.75) // Perform action when > 0.25 while < 0.75
+{
+    outtext += "Value is more than 0.25 and less than 0.75 \n" ;
+}
+
+
+if(value < 0.25 || value > 0.75) // Perform action when > 0.25 while < 0.75
+{
+    outtext += "Value is less than 0.25 or more than 0.75 \n" ;
+}
+
+s@text = outtext ;
+
+// From the above operation you can even more complex operation like
+// When the value is even between specific numbers using () to concate two operation as one opertion
+
+// Lets do COMPLEX operation by modifying the above operation
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if(value > 0.25 && value < 0.75) 
+{
+    outtext += "Value is more than 0.25 and less than 0.75 \n" ;
+}
+
+
+if(value < 0.25 || value > 0.75)
+{
+    outtext += "Value is less than 0.25 or more than 0.75 \n" ;
+}
+
+if((value < 0.2 || value > 0.8) || (value > 0.4 && value < 0.6))
+{
+    outtext += "Value is less than 0.2 or more than 0.4 and the value is more than 0.4 and less than 0.8 \n" ;
+}
+
+s@text = outtext ;
 
 
 
