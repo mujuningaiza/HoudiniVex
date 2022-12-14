@@ -137,6 +137,8 @@ s@text = value < valueCompare ? "Less than " + word : s@text = "More than " + wo
 // So <, >, <=, >=, ==, !=
 
 // When you want to create new line on string (text) you must end the line with \n
+// Remember it's not necessary for new line to be at the end it can even in the middle of the text
+// s@text = "I love coding in Vex \n inside Houdini \n" ;
 //  i.e
 
 float value = chf("value") ;
@@ -402,6 +404,43 @@ if((value < 0.2 || value > 0.8) || (value > 0.4 && value < 0.6))
 }
 
 s@text = outtext ;
+
+// ***************** END PROCESS WITH RETURN ************************
+// As you know condional can be used to change operation based on expression or to stop the process.
+// *End the process using retun syntax
+
+// When you want to performoperation based on first code and ignore other codes
+// That's when you want to use retun
+// Take a look at the following example
+
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if (value > 0.5)
+{
+    s@text = "Returned \n" ;
+}
+
+s@text += "Not Returned \n" ;
+
+// The above example will execute first code when 1st code is met
+// Then continue with second codes to execute.
+// You need to place return; after 1st codes
+
+float value = chf("value") ;
+string outtext = "" ;
+
+if (value > 0.5)
+{
+    s@text = "Returned \n" ;
+    return ;
+}
+
+s@text += "Not Returned \n" ;
+
+
+// ***************** END LOOP PROCESS WITH BREAK ************************
 
 
 
