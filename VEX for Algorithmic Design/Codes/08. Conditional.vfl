@@ -441,6 +441,8 @@ s@text += "Not Returned \n" ;
 
 
 // ***************** END LOOP PROCESS WITH BREAK ************************
+// Sometimes you want to end the loop when specific condition is met
+// There's syntax called break which will end the loop process
 
 int number = chi("Number") ;
 float value = chf("value") ;
@@ -458,6 +460,15 @@ for (int i = 0; i < number; i++) // Create a loop
 }
 
 s@text += text ;
+
+
+// ***************** END LOOP ITERATION WITH CONTINUE ************************
+// There's syntax which don't end the loop but can end the current iteration
+// And go to the next iteration
+
+
+
+
 
 
 
