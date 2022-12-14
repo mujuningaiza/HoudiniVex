@@ -185,7 +185,7 @@ if(text == textComp)
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
@@ -208,7 +208,7 @@ if(text == textComp)
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
@@ -227,7 +227,7 @@ if(text == textComp)
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
@@ -236,7 +236,7 @@ s@text = outtext ;
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
@@ -255,7 +255,7 @@ if(text == textComp)
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
@@ -279,7 +279,7 @@ if(text ~= textComp)
 
 else
 {
-    outtext += "this is not true" ;
+    outtext += "This is not true" ;
 }
 
 s@text = outtext ;
