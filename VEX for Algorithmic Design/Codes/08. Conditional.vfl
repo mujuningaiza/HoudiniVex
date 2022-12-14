@@ -312,8 +312,8 @@ s@text = outtext ;
 
 //  *************** OPERATOR LOGICAL SET ******************
 
-// Sometimes you want to perform several operation when certain condition is met while other condition is met
-// E.g do this if a < 0.5 and when a < > 0.5 at the same time.
+// Sometimes you want to perform several operation when certain condition is met while other condition is met at the same time.
+// E.g do this if a < 0.5 and when a > 0.25 at the same time.
 
 
 
