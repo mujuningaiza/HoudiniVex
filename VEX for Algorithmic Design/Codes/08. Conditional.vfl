@@ -442,6 +442,23 @@ s@text += "Not Returned \n" ;
 
 // ***************** END LOOP PROCESS WITH BREAK ************************
 
+int number = chi("Number") ;
+float value = chf("value") ;
+string text = "" ;
+
+for (int i = 0; i < number; i++) // Create a loop
+{
+    text += itoa(i) + "\n" ; // Convert int to strings
+    
+        if (i >= value * number) // When i is greater than or equal to (value * number) we want to end the process
+        {
+            break ; // End the process when looped number become greater or equal to value
+        }
+    
+}
+
+s@text += text ;
+
 
 
 
