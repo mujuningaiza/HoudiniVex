@@ -218,7 +218,6 @@ for(int i = 0; i < len(positions)-1; i++)
 
 
 
-c
 
 // Sometimes you might want to run multiple fo loop at once to do comples geometry manipulations.
 // As as result you've child/childen which will run first then parent loop will finalize.
@@ -285,7 +284,26 @@ int varY = chi("varY") ;
 // **************EXERCISE 3 ***********************
 // ****************FOR NESTED LOOP****************
 
+int ptNum = chi("pt_num") ;
+int numD = chi("numD") ;
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
 
+
+for (int i = 0; i < ptNum; i++)
+{
+
+  for(int n = 0; n < numD; n++)
+  {
+    float ang = $PI*2/numD ;
+    float x = cos($PI * angratio * i + ang*n) ;
+    float z = sin($PI * angratio * i + ang*n) ;
+    float y = i * heightratio ;
+    vector pos = set( x, y, z);
+    int pts = addpoint(0, pos) ;
+    setpointattrib(0, "id", pts, n)  ;
+  }
+}
 
 
 
