@@ -205,7 +205,6 @@ if(text == textComp)
     outtext += "This is true" ;
 }
 
-s@text = outtext ;
 
 else
 {
@@ -253,7 +252,6 @@ if(text == textComp)
     outtext += "This is true" ;
 }
 
-s@text = outtext ;
 
 else
 {
@@ -273,12 +271,11 @@ string text = chs("text") ;
 string textComp = chs("text_compare") ;
 string outtext = "" ;
 
-if(text == textComp)
+if(text ~= textComp)
 {
     outtext += "This is true" ;
 }
 
-s@text = outtext ;
 
 else
 {
@@ -286,6 +283,7 @@ else
 }
 
 s@text = outtext ;
+
 
 
 
