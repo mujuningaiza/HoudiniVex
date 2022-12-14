@@ -260,9 +260,9 @@ else
 
 s@text = outtext ;
 
-//  ******************* MATCHING ANY CHARACTER *****************
+//  ******************* MATCHING ANY CHARACTER CASE *****************
 //  Sometime you might want to match any character either it's uppercase or lower case
-//  You'll write character inside square brackets like array []
+//  You'll write character case inside square brackets like array []
 //      i.e
 //          "AB[cC]D"
 //  Your codes will look like
