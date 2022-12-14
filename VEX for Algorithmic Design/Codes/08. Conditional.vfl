@@ -290,13 +290,14 @@ s@text = outtext ;
 // Sometimes you don't want to match some case/aphabet
 
 //  This is performed by concaneting operation using , and ^
+// Excluded 
 // i.e 
 
 string text = chs("text") ;
 string textComp = chs("text_compare") ;
 string outtext = "" ;
 
-if(text ~= textComp)
+if(text ~= "ABCD, ^AB[cC]D")
 {
     outtext += "This is true" ;
 }
