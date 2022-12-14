@@ -297,7 +297,7 @@ string text = chs("text") ;
 string textComp = chs("text_compare") ;
 string outtext = "" ;
 
-if(text ~= "ABCD, ^AB[cC]D")
+if(text ~= "AB*D, ^AB[cC]D") // This means Ignore third letter if it either C or c
 {
     outtext += "This is true" ;
 }
@@ -310,7 +310,10 @@ else
 
 s@text = outtext ;
 
+//  *************** OPERATOR LOGICAL SET ******************
 
+// Sometimes you want to perform several operation when certain condition is met while other condition is met
+// E.g do this if a < 0.5 and when a < > 0.5 at the same time.
 
 
 
