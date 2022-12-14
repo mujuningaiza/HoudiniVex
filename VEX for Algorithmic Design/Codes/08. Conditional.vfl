@@ -466,11 +466,53 @@ s@text += text ;
 // There's syntax which don't end the loop but can end the current iteration
 // And go to the next iteration
 
+// If looped number is great than or equal to multiplied number
+// We don't want to insert number to text
+// And if the looped number is less than added is number * loop count
+// then don't add the number to the loop
+
+float value = chf("value") ;
+float value2 = chf("value2") ;
+string text = "" ;
+
+for (int i = 0; i < 10; i++) // Do loops up to number less than 10
+{
+    if (i >= value * 10 && i < (value + value2) *10)  
+    {
+        continue ;
+    }
+    text += itoa(i) + "\n" ; 
+}
+
+s@text += text ;
 
 
+// ***************** EXERCISE - Conditional With Attributes ************************
 
+vector pos = set(@Time, 0, 0) ;
+int pt = addpoint(0, pos) ;
+float scale = 1.0 ;
 
+if (pos.x >2)
+{
+   scale = 2 ;
+}
 
+setpointattrib(0, "pscale", 0, scale) ;
+
+// E.g you might want to do some interesting effect base on time
+// We want the reminder to be not more than 1.0, if is true scale to 2 otherwise leave it as it is
+
+vector pos = set(@Time, 0, 0) ;
+int pt = addpoint(0, pos) ;
+float scale = 1.0 ;
+
+if (pos.x % 2.0 > 1.0)
+{
+   scale = 2 ;
+}
+
+setpointattrib(0, "pscale", 0, scale) ;
 
 
 
