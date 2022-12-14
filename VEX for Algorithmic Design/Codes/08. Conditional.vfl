@@ -283,7 +283,32 @@ else
 }
 
 s@text = outtext ;
-+
+
+
+//  ********************* EXCLUDING ALPHABET or CASE **************
+
+// Sometimes you don't want to match some case/aphabet
+
+//  This is performed by concaneting operation using , and ^
+// i.e 
+
+string text = chs("text") ;
+string textComp = chs("text_compare") ;
+string outtext = "" ;
+
+if(text ~= textComp)
+{
+    outtext += "This is true" ;
+}
+
+
+else
+{
+    outtext += "This is not true" ;
+}
+
+s@text = outtext ;
+
 
 
 

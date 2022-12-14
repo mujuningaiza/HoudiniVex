@@ -281,7 +281,7 @@ int varY = chi("varY") ;
 
 
 
-// **************EXERCISE 3 ***********************
+// **************EXERCISE 4 ***********************
 // ****************FOR NESTED LOOP****************
 
 int ptNum = chi("pt_num") ;
@@ -299,11 +299,15 @@ for (int i = 0; i < ptNum; i++)
     float x = cos($PI * angratio * i + ang*n) ;
     float z = sin($PI * angratio * i + ang*n) ;
     float y = i * heightratio ;
-    vector pos = set( x, y, z);
+    vector pos = set( x, y, z) ;
     int pts = addpoint(0, pos) ;
     setpointattrib(0, "id", pts, n)  ;
   }
 }
+
+
+
+
 
 
 
