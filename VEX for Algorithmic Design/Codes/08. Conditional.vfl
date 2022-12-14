@@ -262,6 +262,33 @@ else
 
 s@text = outtext ;
 
+//  ******************* MATCHING ANY CHARACTER *****************
+//  Sometime you might want to match any character either it's uppercase or lower case
+//  You'll write character inside square brackets like array []
+//      i.e
+//          "AB[cC]D"
+//  Your codes will look like
+
+string text = chs("text") ;
+string textComp = chs("text_compare") ;
+string outtext = "" ;
+
+if(text == textComp)
+{
+    outtext += "This is true" ;
+}
+
+s@text = outtext ;
+
+else
+{
+    outtext += "this is not true" ;
+}
+
+s@text = outtext ;
+
+
+
 
 
 
