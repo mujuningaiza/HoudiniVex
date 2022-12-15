@@ -515,5 +515,8 @@ if (pos.x % 2.0 > 1.0)
 setpointattrib(0, "pscale", 0, scale) ;
 
 
+// ***************** EXERCISE - Conditional With Groups ************************
+// 
+
 
 
