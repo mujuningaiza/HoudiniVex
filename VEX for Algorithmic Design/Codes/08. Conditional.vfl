@@ -534,13 +534,19 @@ if (inpointgroup(0, "grp_01", @ptnum) == 1)
 
 if (inpointgroup(0, "grp_02", @ptnum) == 1)
 {
+    @P.y += @Time ;
+}
+
+if (inpointgroup(0, "grp_03", @ptnum) == 1)
+{
     @P.z += @Time ;
 }
 
-if (inpointgroup(0, "grp_02", @ptnum) == 1)
-{
-    @P.y += @Time ;
-}
+
+// ***************** EXERCISE - Conditional With Arrays ************************
+
+
+
 
 
 
