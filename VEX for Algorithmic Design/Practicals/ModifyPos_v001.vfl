@@ -1,0 +1,23 @@
+float tr = f@tr ;
+vector positions[] = array();
+float modX = chf("modX") ;
+float modY = chf("modY") ;
+float modZ = chf("modZ") ;
+float posModX = chf("pos_modX") ;
+float posModY = chf("pos_modY") ;
+float posModZ = chf("pos_modZ") ;
+
+
+if(tr > 3){
+    vector posEx = @P ;
+    float x = posEx.x ;
+    float y = posEx.y ;
+    float z = posEx.z ;
+    vector pos = set(x, y, z) ;
+    vector posMult = set(posModX, posModY, posModZ) ;
+    @P = posEx * posMult;
+    else
+     {
+        vector posEx = @P ; 
+     } 
+}
