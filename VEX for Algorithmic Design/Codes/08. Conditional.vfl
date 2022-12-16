@@ -516,7 +516,31 @@ setpointattrib(0, "pscale", 0, scale) ;
 
 
 // ***************** EXERCISE - Conditional With Groups ************************
-// 
+// Sometimes you can create group to be modified using VEX
+// To access point group you can access using inpointgroup(geometry, "groupname", pointnum) ;
+
+// Let's scatter points on sphere then do wrangling
+// Create 3 different groups using position expression
+//
+//i.e 
+//      @P.x>0
+//      @P.y>0
+//      @P.z>0
+
+if (inpointgroup(0, "grp_01", @ptnum) == 1)
+{
+    @P += set(@Time, 0, 0) ;
+}
+
+if (inpointgroup(0, "grp_02", @ptnum) == 1)
+{
+    @P += set(0, 0, @Time) ;
+}
+
+if (inpointgroup(0, "grp_02", @ptnum) == 1)
+{
+    @P += set(0, @Time, 0) ;
+}
 
 
 
