@@ -6,6 +6,7 @@ float modZ = chf("modZ") ;
 float posModX = chf("pos_modX") ;
 float posModY = chf("pos_modY") ;
 float posModZ = chf("pos_modZ") ;
+@pscale =1 ;
 
 
 if(tr > 3){
@@ -16,8 +17,20 @@ if(tr > 3){
     vector pos = set(x, y, z) ;
     vector posMult = set(posModX, posModY, posModZ) ;
     @P = posEx * posMult;
+    setpointattrib(0, "pscale", @ptnum, 2) ;
+    setpointattrib(0, "Cd", @ptnum, set(1, 0, 0)) ;
+}
     else
      {
-        vector posEx = @P ; 
-     } 
-}
+         vector posEx = @P ;
+         float x = posEx.x ;
+         float y = posEx.y ;
+         float z = posEx.z ;
+         vector pos = set(x, y, z) ;
+         vector posMult = set(posModX, posModY, posModZ) ;
+         @P = posEx * (posMult* 1.25);
+         setpointattrib(0, "pscale", @ptnum, 1.5) ;
+         setpointattrib(0, "Cd", @ptnum, set(0, 0, 1)) ;
+     }
+
+
