@@ -65,8 +65,8 @@
 // So if you want to trim 0.256143 to 3 decimal places
 // You'll write like 
 
-sprintf("%.3f", 0.256143) ; //or 
-sprintf("%0.3f", 0.256143) ;
+string test = sprintf("%.3f", 0.256143) ; //or 
+string test = sprintf("%0.3f", 0.256143) ;
 
 // Result will be 0.256
 
