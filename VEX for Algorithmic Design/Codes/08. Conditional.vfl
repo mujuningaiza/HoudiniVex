@@ -529,17 +529,17 @@ setpointattrib(0, "pscale", 0, scale) ;
 
 if (inpointgroup(0, "grp_01", @ptnum) == 1)
 {
-    @P += set(@Time, 0, 0) ;
+    @P.x += @Time ;
 }
 
 if (inpointgroup(0, "grp_02", @ptnum) == 1)
 {
-    @P += set(0, 0, @Time) ;
+    @P.z += @Time ;
 }
 
 if (inpointgroup(0, "grp_02", @ptnum) == 1)
 {
-    @P += set(0, @Time, 0) ;
+    @P.y += @Time ;
 }
 
 
