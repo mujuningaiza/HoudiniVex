@@ -544,7 +544,7 @@ if (inpointgroup(0, "grp_03", @ptnum) == 1)
 
 
 // ***************** EXERCISE - Conditional With Arrays ************************
-
+// 
 
 
 
