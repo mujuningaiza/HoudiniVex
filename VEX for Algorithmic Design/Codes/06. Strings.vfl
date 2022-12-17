@@ -41,6 +41,9 @@ s@text = text ;
 string text = '"text"';
 s@text = text ;
 
+// You can view escape characters by visiting the following link
+// https://www.w3schools.com/python/gloss_python_escape_characters.asp
+
 
 
 
