@@ -71,10 +71,17 @@ s@sVals = sVals ;
 // You can add even __ or ? 0r /
 // You can add even escape key to create new line
 // i.e
-string sVals = sprintf("%.2f\n%f %.1f %s",\nfval, ival, vval, sval) ;
+string sVals = sprintf("%.2f\n%f\n%.1f\n%s",fval, ival, vval, sval) ;
 
 s@sVals = sVals ;
 
+// ************* STRING OPERATIONS ******************
+
+// You can combine multiple strings using + operation
+
+// ************* STRING ACCESS *****************
+
+// Sometimes you might want to access character as index inside string.
 
 
 
