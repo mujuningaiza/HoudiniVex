@@ -246,6 +246,9 @@ for (int i = 0; i < chi("point_number"); i++)
     int pt = addpoint(0, npos) ;
 }
 
+// Custom string are useful when you use same functions over and over
+// It's much simpler re-using function by calling them with
+// #include than re-writing function each time you want the function.
 
 
 
