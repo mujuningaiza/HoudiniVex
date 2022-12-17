@@ -104,6 +104,12 @@ string joinval =join(val, "") ;
 
 s@val1 = joinval ;
 
+// ************** Getting character index
+
+// You'll get character index using find(haystack<variableNameInString>, char<string>)
+
+find(val1, "B") ; // String character must be enclosed inside ""
+
 
 
 
