@@ -135,6 +135,7 @@ string arrText[] = split(joinval, ",")  ;
 
 s[]@arrText = arrText ;
 
+// You can get string length using len function as used before from array
 
 
 
