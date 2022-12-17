@@ -96,6 +96,19 @@ i@pos = pos;
 // {
 //    type what to be performed inside these brackets
 // }
+
+// The folowing shows how you type
+
+/*
+void functionName()
+{
+    operation_to_be ;
+    performed ;
+    here ;
+}
+
+*/
+
 // When declaring same variable can be separated by , after declaring variable type
 // then separated by ; when you want to declare another varibale type
 // i.e
