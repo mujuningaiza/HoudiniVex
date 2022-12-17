@@ -131,8 +131,11 @@ string val[] = {"A", "B", "C", "D", "E"} ;
 
 string joinval =join(val, ",") ;
 
-string arrText[] = split(joival, ",")  ;
+string arrText[] = split(joinval, ",")  ;
 
 s[]@arrText = arrText ;
+
+
+
 
 
