@@ -17,9 +17,8 @@
 // This means that the value will be updated
 //  i.e
 //      void append(&array<string>, value<string>)
-//      void append(&array<type>, value<type>)
-//      void append(&array[]<string>, value<string>)
-//      void append(&array[]<string>, value[]<string>)
+//      void append(&array[]<type>, value<type>)
+//      void append(&array[]<type>, value[]<type>)
 
 
 
