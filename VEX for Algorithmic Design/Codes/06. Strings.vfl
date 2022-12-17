@@ -95,7 +95,7 @@ s@val2 = val2 ;
 // ****************** STRING AND ARRAY FUNCTIONS ************************
 
 string val[] = {"A", "B", "C", "D", "E"} ;
-int sval = len(val) ;
+
 
 
 
