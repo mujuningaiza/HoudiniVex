@@ -14,7 +14,7 @@
 // void will be available behinf the function
 // meaning that that function will do what it's supposed to do
 // behind list of item to be filled inside function you might find &
-// This means that the value will be updated
+// This means that the value will be updated as output value
 //  i.e
 //      void append(&array<string>, value<string>)
 //      void append(&array[]<type>, value<type>)
