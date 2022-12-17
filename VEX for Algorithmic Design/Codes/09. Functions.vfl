@@ -45,7 +45,7 @@ int id = nearpoint(0, pos) ; // Get ID from Geometry 0 (1st)
 i@id = id ;
 setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
 
-
+// ******************* EXERCISE 2 - FUNCTIONS ************************
 
 
 
