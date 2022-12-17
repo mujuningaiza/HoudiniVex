@@ -51,6 +51,31 @@ s@text = text ;
 // Removing decimal places use sprintf("%0.3f", value<int>) or sprintf("%.3f", value<int>)
 // The above will trim decimals into 3 decimal places
 
+// You can combine multiple data types into single strings
+// By using sprintf("%f %f %s", floatValue, vectorValue, stringValue)
+// i.e
+
+string sval = "Hour" ;
+int ival = 40 ;
+float fval = 20.57 ;
+vector vval = set(2, 5, 7) ;
+
+string sVals = sprintf("%.2f %f %.1f %s", fval, ival, vval, sval) ;
+s@sVals = sVals ;
+
+// To tisualize the above printed value into font texts
+
+`details("../nodeName", sVals)`
+// as %type is separated by space, space will be considered
+// You don't need space or comma, intead when you insert , this will be visualized inside text
+// You can add even __ or ? 0r /
+// You can add even escape key to create new line
+// i.e
+string sVals = sprintf("%.2f\n%f %.1f %s",\nfval, ival, vval, sval) ;
+
+s@sVals = sVals ;
+
+
 
 
 
