@@ -44,6 +44,13 @@ s@text = text ;
 // You can view escape characters by visiting the following link
 // https://www.w3schools.com/python/gloss_python_escape_characters.asp
 
+// ******************** CONVERTING INTEGERS OR FLOATS INTO STRINGS DATA TYPE *********************
+
+// Use itoa to convert integers into strings
+// Use sprintf("%f", value<int>) to convert float into strings
+// Removing decimal places use sprintf("%0.3f", value<int>) or sprintf("%.3f", value<int>)
+// The above will trim decimals into 3 decimal places
+
 
 
 
