@@ -91,7 +91,33 @@ i@pos = pos;
 
 // ******************* USER DEFINED FUNCTIONS ************************
 
+// Creating user defined void functions you start with void followed by function name
+// Then (type what it does inside brackets)
+// {
+//    type what to be performed inside these brackets
+// }
+// When declaring same variable can be separated by , after declaring variable type
+// then separated by ; when you want to declare another varibale type
+// i.e
+//      float a, b;
+//      vector a, b;
+//      int a, b;
+// So you can write like
 
+//      void function(float a, b; int c; vector d)
+
+void spiralPos(float ang, rad; vector pos)
+{
+    vector newpos = pos + set(cos(3.14 * ang), 0, sin(3.14 * ang)) * rad ;
+    int pt = addpoint(0, newpos) ;
+}
+
+vector pos = point(1, "P", 0);
+
+for (int i = 0; i < chi("point_number"); i++)
+{
+    spiralPos(3.14 * chf("ang") * i, i * chf("rad"), pos) ;
+}
 
 
 
