@@ -37,7 +37,7 @@
 // Meaning that you can use function itselft to return some values
 
 
-// ******************* EXERCISE 1 - FUNCTIONS ************************
+// ******************* EXERCISE 1 - FUNCTIONS (LEN) ************************
 
 vector pos = point(1, "P", 0) ; // Get vectors positions from Geometry 1 (2nd) input
 int id = nearpoint(0, pos) ; // Get point ID from Geometry 0 (1st)
@@ -47,7 +47,7 @@ setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
 
 // Note that if no point is returned, -1 will be returned as result
 
-// ******************* EXERCISE 2 - FUNCTIONS ************************
+// ******************* EXERCISE 2 - FUNCTIONS (NEARPOINT) ************************
 
 vector pos = point(1, "P", 0) ; // Get vectors positions from Geometry 1 (2nd) input
 int id = nearpoint(0, "halfx", pos, chf("max_dist")) ;
@@ -60,6 +60,28 @@ int id = nearpoint(0, "halfx", pos, chf("max_dist")) ;
 
 i@id = id ;
 setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
+
+// ******************* EXERCISE 3 - FUNCTIONS (INTERSECT) ************************
+
+vector p;
+float u, v;
+
+int pos = intersect(1, @P, set(0,-10, 0), p, u, v);
+// result will be int
+// the instersect function ia a bit more complex function to use
+// as it return values while still output values
+// The function is written as
+// int intersect(Geometry, origin<vector>, dir<vector>, &p<vector>,&u<float>, &v<float> )
+// This means that 
+// (
+// geometry to intersect with (1/2/3), 
+// origin position which we need to intersect from as vector,
+// position direction which we need to intersect to as vector,
+// position to be updated as vector
+)
+
+
+@P = p ;
 
 
 
