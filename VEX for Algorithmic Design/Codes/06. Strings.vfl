@@ -97,6 +97,10 @@ s@val2 = val2 ;
 string val[] = {"A", "B", "C", "D", "E"} ;
 
 string joinval =join(val, "") ;
+// The above function is join(array[], spacer)
+// Spacer is something to separate after joining like ,/./space
+//  i.e
+// string joinval =join(val, ",") ;
 
 s@val1 = joinval ;
 
