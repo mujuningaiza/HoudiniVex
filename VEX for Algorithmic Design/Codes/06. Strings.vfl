@@ -120,8 +120,19 @@ int val2index = find(val, "B") ;
 
 i@val2index = val2index ;
 
+// You can convert string into array using split function
+// i.e
 
+split(arrayVal, separator) ;
 
+// Example is given below
 
+string val[] = {"A", "B", "C", "D", "E"} ;
+
+string joinval =join(val, ",") ;
+
+string arrText[] = split(joival, ",")  ;
+
+s[]@arrText = arrText ;
 
 
