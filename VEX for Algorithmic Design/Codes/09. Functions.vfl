@@ -235,8 +235,16 @@ for (int i = 0; i < chi("point_number"); i++)
 adjustPrimLength(0, @primnum, @perimeter, min(@perimeter, chf("length")) ;
 
 
+// You can use your custom function from .hip path folder by writing
+ #include "fileName.h"
 
+vector pos = point(1, "P", 0);
 
+for (int i = 0; i < chi("point_number"); i++)
+{
+    vector npos = spiralPos($PI * chf("ang") * i, i * chf("rad"), pos) ;
+    int pt = addpoint(0, npos) ;
+}
 
 
 
