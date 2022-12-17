@@ -82,8 +82,20 @@ s@sVals = sVals ;
 // ************* STRING ACCESS *****************
 
 // Sometimes you might want to access character as index inside string.
+// You need to write variable name followed by [] and type index number inside square brackets.
 
 
+string val = "Hello Houdini" ;
+string val1 = val[3] ;
+string val2 = val[3:6] ; // Here you will get index from 3 to 6
+
+s@val1 = val1 ;
+s@val2 = val2 ;
+
+// ****************** STRING AND ARRAY FUNCTIONS ************************
+
+string val[] = {"A", "B", "C", "D", "E"} ;
+int sval = len(val) ;
 
 
 
