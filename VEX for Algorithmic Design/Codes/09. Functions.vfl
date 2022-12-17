@@ -34,7 +34,12 @@
 //      int len(array[]<type>) this means that the integer will be returned as result from
 
 // Most of the VEX functions are built as return
-// Meaning that you can use function to perform a process
+// Meaning that you can use function itselft to return some values
+
+
+// ******************* EXERCISE 1 - FUNCTIONS ************************
+
+
 
 
 
