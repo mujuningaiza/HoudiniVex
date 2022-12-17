@@ -127,7 +127,7 @@ void functionName()
 
 void spiralPos(float ang, rad; vector pos)
 {
-    vector newpos = pos + set(cos(ang), 0, sin(3.14 * ang)) * rad ;
+    vector newpos = pos + set(cos(ang), 0, sin(ang)) * rad ;
     int pt = addpoint(0, newpos) ;
 }
 
@@ -202,6 +202,38 @@ for (int i = 0; i < chi("point_number"); i++)
 
 
 // *************** DECLARE OUTPUT PARAMETER  ****************
+
+void spiralPos(float ang, rad; vector pos; export vector spos)
+{
+    vector newpos = pos + set(cos(ang), 0, sin(ang)) * rad ;
+    //int pt = addpoint(0, newpos) ;
+    spos = newpos ;
+}
+
+vector pos = point(1, "P", 0);
+
+for (int i = 0; i < chi("point_number"); i++)
+{
+    vector spos ;
+    spiralPos(3.14 * chf("ang") * i, i * chf("rad"), pos, spos) ;
+}
+
+
+// *************** IMPORT PRE-INSTALLED FUNCTIONS  ****************
+
+// Predefined function are available under
+// C:\Program Files\Side Effects Software\HoudiniVersion\houdini\vex\include
+// i.e
+//      C:\Program Files\Side Effects Software\Houdini 19.5.435\houdini\vex\include
+
+// You can use any of the available function from include folder by writing
+ #include "fileName.h"
+
+ // e.g
+
+#include "groom.h"
+adjustPrimLength(0, @primnum, @perimeter, min(@perimeter, chf("length")) ;
+
 
 
 
