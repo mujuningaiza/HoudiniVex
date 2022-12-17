@@ -63,26 +63,33 @@ setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
 
 // ******************* EXERCISE 3 - FUNCTIONS (INTERSECT) ************************
 
-vector p;
-float u, v;
 
-int pos = intersect(1, @P, set(0,-10, 0), p, u, v);
 // result will be int
 // the instersect function ia a bit more complex function to use
 // as it return values while still output values
 // The function is written as
 // int intersect(Geometry, origin<vector>, dir<vector>, &p<vector>,&u<float>, &v<float> )
 // This means that 
-// (
-// geometry to intersect with (1/2/3), 
-// origin position which we need to intersect from as vector,
-// position direction which we need to intersect to as vector,
-// position to be updated as vector
-)
 
+//  (
+//  geometry to intersect with (1/2/3), 
+//  origin position which we need to intersect from as vector,
+//  position direction which we need to intersect to as vector,
+//  position to be updated/overwritten as vector
+//  &u, &v,If the ray intersects a primitive, this/these variable(s) 
+//  is/are overwritten with the parametric intersection position on the primitive.
+// )
+
+vector p; // Create empty p variable to be used on intersect function
+float u, v; // Create empty u & v variable to be used on intersect function
+
+int pos = intersect(1, @P, set(0,-10, 0), p, u, v);
 
 @P = p ;
+i@pos = pos;
 
+
+// ******************* USER DEFINED FUNCTIONS ************************
 
 
 
