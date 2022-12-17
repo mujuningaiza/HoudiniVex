@@ -236,7 +236,7 @@ adjustPrimLength(0, @primnum, @perimeter, min(@perimeter, chf("length")) ;
 
 
 // You can use your custom function from .hip path folder by writing
- #include "fileName.h"
+ #include "$HIP/folder/fileName.h"
 
 vector pos = point(1, "P", 0);
 
