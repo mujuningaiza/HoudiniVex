@@ -2,6 +2,24 @@
 //that can be used to perform a single action or process
 //and this is common concept used in programming language, same as for VEX.
 
+// ******************* FUNCTIONS TYPES ************************
+
+// There's main two types of function inside Houdini
+//  1. Void
+//  2. Return
+
+// ******************* VOID FUNCTIONS ************************
+
+// Void functions do not return any value itself, it does what it does. 😎
+// void will be available behinf the function
+// meaning that that function will do what it's supposed to do
+// behind list of item to be filled inside function you might find &
+// This means that the value will be updated
+//  i.e
+//      void append(&array<string>, value<string>)
+//      void append(&array<type>, value<type>)
+//      void append(&array[]<string>, value<string>)
+//      void append(&array[]<string>, value[]<string>)
 
 
 
