@@ -175,6 +175,36 @@ for (int i = 0; i < chi("point_number"); i++)
     int pts = addpoint(0, npos) ;
 }
 
+// *************** RETURNING MULTIPLE VALUES USING USER DEFINED FUNCTIONS  ****************
+
+function vector spiralPos(float ang,rad; vector pos)
+{
+    float val = ang % ($PI * 2.0 ) ;
+    if(val < $PI)
+    {
+        vector newpos = pos + set(cos(ang), 0, sin(ang)) * rad ;
+        return newpos ;
+    }
+    else
+    {
+        vector newpos = pos + set(cos(-ang), 0, sin(-ang)) * rad ;
+        return newpos ;  
+    }
+}
+
+vector pos = point(1, "P", chi("pt_select"));
+
+for (int i = 0; i < chi("point_number"); i++)
+{
+    vector npos = spiralPos($PI * chf("ang") * i, i * chf("rad"), pos) ;
+    int pts = addpoint(0, npos) ;
+}
+
+
+// *************** DECLARE OUTPUT PARAMETER  ****************
+
+
+
 
 
 
