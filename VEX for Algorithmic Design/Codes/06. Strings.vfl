@@ -7,6 +7,35 @@ string text1 = "abc" ;
 string text2 = 'def' ;
 
 s@text1 = text1 ;
+s@text2 = text2 ;
+
+// To visualize string texts inside fonts, use expression functions inside font field
+// You can view available function in Houdini documentation pages under expression functions
+// details("../nodeName", attributeName) will return string attribute into font
+// but the above expression must be inside ``
+//      i.e
+            `details("../nodeName", attributeName)`
+
+
+// ******************** USING SPECIAL CHARACTERS ***************************
+
+// You can create new line inside any string by introducing \n inside ""
+
+// i.e
+
+string texts = "Hello \nHoudini" ; // This can be even inside ''
+s@texts = texts ;
+
+// You can't use "" or '' because they're preserved inside VEX
+// When you wan't "" or '' to be included inside text
+// Use "\"text\"" ;
+// i.e
+
+string text = "\"text\"";
+s@text = text ;
+
+
+
 
 
 
