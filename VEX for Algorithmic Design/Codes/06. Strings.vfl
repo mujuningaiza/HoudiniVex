@@ -137,6 +137,10 @@ s[]@arrText = arrText ;
 
 // You can get string length using len function as used before from array
 
+tring val[] = {"A", "B", "C", "D", "E"} ;
 
+string joinval =join(val, ",") ;
+
+int sLen = len(joinval) ;
 
 
