@@ -91,6 +91,12 @@ i@pos = pos;
 
 // ******************* USER DEFINED FUNCTIONS ************************
 
+// There're mainly two types of functions.
+//      1. void user function
+//      2. return user function.
+
+// ******************* USER DEFINED FUNCTIONS - void ************************
+
 // Creating user defined void functions you start with void followed by function name
 // Then (type what it does inside brackets)
 // {
@@ -121,7 +127,7 @@ void functionName()
 
 void spiralPos(float ang, rad; vector pos)
 {
-    vector newpos = pos + set(cos(3.14 * ang), 0, sin(3.14 * ang)) * rad ;
+    vector newpos = pos + set(cos(ang), 0, sin(3.14 * ang)) * rad ;
     int pt = addpoint(0, newpos) ;
 }
 
@@ -131,6 +137,44 @@ for (int i = 0; i < chi("point_number"); i++)
 {
     spiralPos(3.14 * chf("ang") * i, i * chf("rad"), pos) ;
 }
+
+// ******************* USER DEFINED FUNCTIONS - return ************************
+
+// This is declared by starting with function keyword to avoid ambiguity
+// because this will retun any variable, written as
+
+/*
+function variableType(action to be perfomed)
+{
+    declare vaiable name as value = process to be run here ;
+    return value;
+}
+
+*/
+
+/*
+function variableType(int a; vector pos)
+{
+    int values = a * pos ;
+    return value;
+}
+
+*/
+
+function vector spiralPos(float ang,rad; vector pos)
+{
+    vector newpos = pos + set(cos(ang), 0, sin(ang)) * rad ;
+    return newpos ;
+}
+
+vector pos = point(1, "P", chi("pt_select"));
+
+for (int i = 0; i < chi("point_number"); i++)
+{
+    vector npos = spiralPos($PI * chf("ang") * i, i * chf("rad"), pos) ;
+    int pts = addpoint(0, npos) ;
+}
+
 
 
 
