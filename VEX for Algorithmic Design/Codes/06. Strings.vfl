@@ -145,4 +145,6 @@ int sLen = len(joinval) ;
 
 i@sLen = sLen ;
 
+i@val = len(val) ;
+
 
