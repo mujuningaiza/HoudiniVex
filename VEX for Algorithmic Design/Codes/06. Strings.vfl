@@ -28,12 +28,17 @@ s@texts = texts ;
 
 // You can't use "" or '' because they're preserved inside VEX
 // When you wan't "" or '' to be included inside text
-// Use "\"text\"" ;
+// Use "\"text\"" ; i.e "\"******\"" or '"******"' or "'******'"
+
 // i.e
 
 string text = "\"text\"";
 s@text = text ;
 
+// Or
+
+string text = '"text"';
+s@text = text ;
 
 
 
