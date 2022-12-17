@@ -110,6 +110,16 @@ s@val1 = joinval ;
 
 find(val1, "B") ; // String character must be enclosed inside ""
 
+// When you type unavailable character inside strings you'll get negative value
+
+
+find(arrayVal, target) ;
+
+string val[] = {"A", "B", "C", "D", "E"} ;
+int val2index = find(val, "B") ;
+
+i@val2index = val2index ;
+
 
 
 
