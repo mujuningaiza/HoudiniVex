@@ -45,13 +45,25 @@ int id = nearpoint(0, pos) ; // Get point ID from Geometry 0 (1st)
 i@id = id ;
 setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
 
+// Note that if no point is returned, -1 will be returned as result
+
 // ******************* EXERCISE 2 - FUNCTIONS ************************
 
 vector pos = point(1, "P", 0) ; // Get vectors positions from Geometry 1 (2nd) input
 int id = nearpoint(0, "halfx", pos, chf("max_dist")) ;
+// halfx is point group create by using @P.x>0.0 expression
+// Without predefined group youu can als enter "@P.x>0.0" on point field
+//  i.e
+//      int id = nearpoint(0, "@P.x>0.0", pos, chf("max_dist")) ;
+
 // Get point ID from Geometry 0 (1st) from group and limit distance.
 
 i@id = id ;
 setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
+
+
+
+
+
 
 
