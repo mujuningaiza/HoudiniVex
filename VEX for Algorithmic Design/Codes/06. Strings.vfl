@@ -1,6 +1,13 @@
-string myS;
+// String is declared by string name = "stringtext" ;
+// Therefore you stringText must be inside "" or '' ;
+// Codes are written as follows
+//  i.e
 
-string myString = abc;
+string text1 = "abc" ;
+string text2 = 'def' ;
+
+s@text1 = text1 ;
+
 
 
 
