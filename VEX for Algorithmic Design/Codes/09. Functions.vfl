@@ -20,6 +20,18 @@
 //      void append(&array[]<type>, value<type>)
 //      void append(&array[]<type>, value[]<type>)
 
+// If there's no &, it means that
+// those values won't be updated and will be kept as constant.
+
+
+
+// ******************* RETURN FUNCTIONS ************************
+
+// Return function show you the type of values which will be returned from the function
+// instead of void as we've seen in prev example
+// You will have int/float/vector/matrix before the function
+//  i.e
+//      int len(array[]<type>) this means that the integer will be returned as result from
 
 
 
