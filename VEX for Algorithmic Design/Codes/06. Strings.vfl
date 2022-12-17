@@ -28,6 +28,7 @@ s@texts = texts ;
 
 // You can't use "" or '' because they're preserved inside VEX
 // When you wan't "" or '' to be included inside text
+// you can use \ (escape key) followed by "
 // Use "\"text\"" ; i.e "\"******\"" or '"******"' or "'******'"
 
 // i.e
