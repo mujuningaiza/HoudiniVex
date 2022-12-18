@@ -25,6 +25,8 @@
 
 
 // Uniform sampling will chnage pixel/voxels resolution on volume node
+// You can store float(scalar) or vector or matrix value under rank paramaeter
 
+// 
 
 
