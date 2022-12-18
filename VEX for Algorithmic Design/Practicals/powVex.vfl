@@ -1,0 +1,7 @@
+int exp = chi("exp") ;
+float pow = chf("pow") ;
+
+for(int i = 0; i < @numpt; i++)
+{
+    @P.z += pow(@ptnum, exp) * pow ;
+}

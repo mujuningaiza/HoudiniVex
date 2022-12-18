@@ -1,0 +1,17 @@
+// Volumes are more powerful for geometrical modification
+// When you know how to use volumes you can do more
+// complex geometrical operations
+// which will be interesting and cool
+
+
+// **************** VOLUME TYPES **************************
+// There's mainly 2 types of Volumes
+//  1. FOG
+//  2. SDF
+
+// We'll deal with FOG type first and
+// SDF in later chapters as it's more advanced
+
+
+
+
