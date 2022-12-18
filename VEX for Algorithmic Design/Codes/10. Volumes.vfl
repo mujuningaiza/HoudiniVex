@@ -20,7 +20,21 @@
 // Volumes can be created from existing geometries or
 // be created from scratch using volume node.
 
+// voxel can be accessed either from 
+// point/primitive/vertex as all of them are considered as volume
 
+float pscale = chf("") ;
+float scale = 1.0;
+
+if (@ptnum % 2 > 1)
+{
+    @pscale = 2.0 ;
+}
+
+else
+{
+    scale = 1;
+}
 
 
 
