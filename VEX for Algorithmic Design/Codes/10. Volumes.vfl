@@ -17,7 +17,8 @@
 
 // *************** VISUALIZE AND MODIFY SCALAR VOLUME ***************
 
-
+// Volumes can be created from existing geometries or
+// be created from scratch using volume node.
 
 
 
