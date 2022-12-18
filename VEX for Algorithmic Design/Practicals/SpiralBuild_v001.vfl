@@ -12,3 +12,5 @@ for(int i = 0; i < chi("point_number"); i++)
     
     int pt = addpoint(0, npos) ;
 }
+
+
