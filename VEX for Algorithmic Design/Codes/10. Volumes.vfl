@@ -36,11 +36,11 @@
 
 f@density = 1.0 ;
 
-// vector volume can be accessed by writing v@name e.g name = velocity will be
+// vector volume can be accessed in volume wrangle by writing v@name e.g name = velocity will be
 
 v@velocity = set(1.0, 0.0, 0.5) ;
 
-// You can channel as well
+// You can use channel as well
 //  i.e
 
 v@velocity = set(ch("x"), ch("y"), ch("z")) ;
