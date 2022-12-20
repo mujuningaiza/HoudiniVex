@@ -52,6 +52,7 @@ v@velocity = set(noise(@P.x) * chf("scale"), noise(@P.y) * chf("scale"),noise(@P
 
 // You can create volume from closed shape using "iso offset" node
 
+// When you use offset node you can create scalar volume only, no option for vector/matrix
 
 
 
