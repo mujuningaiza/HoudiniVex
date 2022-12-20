@@ -20,7 +20,7 @@
 /*
 if( write conditions here ) // This wiill be something to compare
 {
-    write action to be performed here (this will be action 1st action
+    write action to be performed here (this will be 1st action
     to be executed if the above statement is true)
 }
     else 
