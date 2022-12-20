@@ -30,6 +30,25 @@
 // When you're dealing with scalar values, naming density is most popular way
 // Always remember to name volume, it's very important when you want it access from VEX
 
+// When you want to write VEX codes you'll use volume wrangle
+
+// scalar volume can be accessed by writing f@name e.g name = density will be
+
+f@density = 1.0 ;
+
+// vector volume can be accessed by writing v@name e.g name = velocity will be
+
+v@velocity = set(1.0, 0.0, 0.5) ;
+
+// You can channel as well
+//  i.e
+
+v@velocity = set(ch("x"), ch("y"), ch("z")) ;
+
+// Velocity/vector volume can be visualize using volumeTrail node to see clear direction
+// Also you can use noise to set direction per position
+
+v@velocity = set(noise(@P.x) * chf("scale"), noise(@P.y) * chf("scale"),noise(@P.x) * chf("scale_z")) ;
 
 
 
