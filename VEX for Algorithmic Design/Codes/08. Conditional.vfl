@@ -25,7 +25,7 @@ if( write conditions here ) // This wiill be something to compare
 }
     else 
     {
-        write action to be performed here (this will be action 2nd action
+        write action to be performed here (this will be 2nd action
         to be executed if the above statement is false)
     }
 // i.e
