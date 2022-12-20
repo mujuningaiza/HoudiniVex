@@ -1,0 +1,27 @@
+int num = chi("points_number") ;
+int numD = chi("numD") ;
+float angratio = chf("angratio") ;
+float heightratio = chf("heightratio") ;
+float scale = chf("scale") ;
+
+if(@Time % 2 > 1)
+{
+    angratio += -0.005;
+}
+
+vector npos = point(1, "P", 0) ;
+for (int i = 0; i < num; i++)
+{
+    for(int n = 0; n < numD; n++)
+    {
+        float ang = ($PI *2)/numD ;
+        float x = cos(3.14 * angratio * i + ang * n) * i * scale ;
+        float y = i * heightratio ;
+        float z = sin(3.14 * angratio * i + ang * n) * i * scale ;
+        vector spos = set(x, y, z) ;
+        vector pos = npos + spos ;
+    
+        int pt = addpoint(0, pos) ;
+        setpointattrib(0, "id", pt, n) ;
+    }
+}
