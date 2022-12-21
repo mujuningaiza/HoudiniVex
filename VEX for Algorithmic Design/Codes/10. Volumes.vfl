@@ -128,6 +128,23 @@ float dist = distance(@P, pos) ;
 
 float d = volumesample(0, "density", pos) ;
 
+From the above function when you update point position that's connected to input2 voxel sample will be updated
+
+you can do even mathematical operation with condition to sample
+e.g
+vector pos = point(1, "P", 0) ;
+float dist = distance(@P, pos) ;
+
+float d = volumesample(0, "density", pos) ;
+if(dist < d * 0.5)
+{
+    f@density = d ;
+}
+else
+{
+    f@density = 0 ;
+}
+
 
 2.  Create point wrangles and use volume functions
 
