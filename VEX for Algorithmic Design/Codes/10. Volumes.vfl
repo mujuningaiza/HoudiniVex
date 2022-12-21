@@ -67,9 +67,41 @@ d *= noise(@P * chf("mult")) ;
 
 f@density = d ;
 
-// Rise float mult to 5 and adjust color visulizer to see the color changing
+// Rise float mult to 5 and adjust color visulizer to see the color changing according to position
 
 
+// *************** PRESERVED ATTRIBUTES FOR VOLUMES ***************
+
+// These are attributes that can be accessed using volume wrangles
+
+/*
+
+1.  Position is accessed by @P (center position of each voxels)
+You can use position x/y/z to change density values
+
+e.g f@density = @P.x ;
+
+Since the volume is 1*1*1 size, it means that it occupies 0.5 by -0.5 in all directions xyz
+You can fit it by adding 0.5 so you raise from negative values as volume visulizer fits value 0-1 range
+
+f@density = @P.x + 0.5 ;
+
+2.  Index of each voxel in xyz using i@ix, i@iy, i@iz
+The index will always be integer and is related resolution values you set on volume/isoffset node
+So you can change density values using math oeration like
+
+f@density = i@ix * 0.02 ;
+
+3.  Resolution value of voxel accessed by i@resx, i@resy, i@resz
+You when you want range between 0-1 you can divide voxel number to total number of voxel in that direction
+
+f@density = i@ix / i@resx ;
+Because dividing integer to integer the result will always be integer,
+you've to convert any integer to float by inserting float outside the brackets
+
+f@density = i@ix / float(i@resx) ;
+
+*/
 
 
 
