@@ -219,6 +219,8 @@ float d = f@density ;
 int pt = addpoint(0, @P) ;
 setpointattrib(0, "density", pt, d) ;
 
+// Then you can use color from attribute to colorize points
+
 
 
 
