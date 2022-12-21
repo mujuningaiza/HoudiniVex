@@ -221,7 +221,9 @@ setpointattrib(0, "density", pt, d) ;
 
 // Then you can use color from attribute to colorize points
 
-
+// You can do fun things using volumes, this is an introduction.
+// You can do much stuffs when it comes to simulations like fluids, smokes, fires
+/// That will be another lesson in another episode (Probably SDF)
 
 
 
