@@ -48,11 +48,26 @@ v@velocity = set(ch("x"), ch("y"), ch("z")) ;
 // Velocity/vector volume can be visualize using volumeTrail node to see clear direction
 // Also you can use noise to set direction per position
 
-v@velocity = set(noise(@P.x) * chf("scale"), noise(@P.y) * chf("scale"),noise(@P.x) * chf("scale_z")) ;
+v@velocity = set(noise(@P.x) * chf("scale_x"), noise(@P.y) * chf("scale_y"),noise(@P.x) * chf("scale_z")) ;
 
 // You can create volume from closed shape using "iso offset" node
 
 // When you use offset node you can create scalar volume only, no option for vector/matrix
+
+// Create sphere mesh and insert Isoffset node, name the volume as density
+// Using volume wrangle you can access previous density value from volume node using
+
+f@density;
+
+// So if you want to perform calculations you can the following
+
+float d = f@density ;
+
+d *= noise(@P * chf("mult")) ;
+
+f@density = d ;
+
+// Rise float mult to 5 and adjust color visulizer to see the color changing
 
 
 
