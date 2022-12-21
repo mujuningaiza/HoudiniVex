@@ -213,10 +213,11 @@ vector vpos = volumeindextopos(1, "density", v@index) ;
 // Because you can't access any value on each voxel
 // you can create point on each voxel and store density attribute on each point
 // depending on each volume type you will create variable to stored per point
+// Then finally store th varible to point attribute
 
 float d = f@density ;
 int pt = addpoint(0, @P) ;
-
+setpointattrib(0, "density", pt, d) ;
 
 
 
