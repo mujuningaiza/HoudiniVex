@@ -185,6 +185,20 @@ volumepostoindex is the function which will retrieve volume index to the nearby 
 the resulting vector will be index of each voxel, so the're still integers
 so the result will be of index on corresponding axis according to the resolution of the volume
 
+// vector index = volumepostoindex(geoHandleToRetrieve, "volumeName", positionOfTheVoxel) ;
+i.e
+    vector index = volumepostoindex(1, "density", @P) ;
+// You will find that some points share same index values when you have geometry which is high poly
+// this means that you're getting values for the center of the voxel which is near
+// Then you can use retrieved index as position
+
+connect pointwrangle to input1 and volume to input2
+Then retieve voxel index as position value from previouse point wrangle node
+
+volumeindextopos(geoInput, "volumeName", vectorIndexAsPosition) ;
+vector vpos = volumeindextopos(1, "density", v@index) ;
+@P = vpos ; // Update points positions
+
 
 */
 
