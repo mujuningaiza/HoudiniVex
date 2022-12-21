@@ -148,9 +148,7 @@ else
 */
 
 /*
-2.  Create point wrangles and use volume functions
 
-*************** FUNCTION 1 *****************
 You can modify vector positions using noise
 
 v@velocity = noise(@P * chf("scale")) ;
@@ -160,6 +158,7 @@ you can substract 0.5 in eache direction so that the trail be in every direction
 
 v@velocity = noise(@P * chf("scale")) - set(0.5, 0.5, 0.5) ;
 
+*************** FUNCTION 2 *****************
 Also you can modify geometry points positions by sampling voxel positions using voulumesamplev
 i.e voulumesamplev(geoInput, volumeName, position) ;
 
@@ -167,8 +166,27 @@ i.e voulumesamplev(geoInput, volumeName, position) ;
 vector v = volumesamplev(1, "velocity", @P) ;
 @P += v * chf("mult") ;
 
+Merge sampled volume trail and deformed geometry to see the effect
+You can add @Time on modified velocity to see real time deformations
+
+v@velocity = noise(@P * chf("scale") + @Time) - set(0.5, 0.5, 0.5) ;
+
+
 */
 
+/*
+
+*************** FUNCTION 3 *****************
+
+You can retrieve volume positions using geometry inside volume
+
+volumepostoindex is the function which will retrieve volume index to the nearby points
+
+the resulting vector will be index of each voxel, so the're still integers
+so the result will be of index on corresponding axis according to the resolution of the volume
+
+
+*/
 
 
 
