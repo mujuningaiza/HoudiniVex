@@ -103,8 +103,29 @@ f@density = i@ix / float(i@resx) ;
 
 */
 
+// *************** VOLUME FUNCTIONS ***************
+
+/*
+
+You can't modify velocity/density values using other wrangles like point/prim/vertex/
+But you can access these value to manipulate geometry using other wrangles
+
+You can visit Houdini Documentation to view available Volume functions in Vex
+
+*************** Example 1 *****************
+1.  Create Volume density and set it's attributes
+
+f@density = noise(@P * 2) ;
 
 
+2.  Create point wrangles and use volume functions
+
+
+
+
+
+
+*/
 
 
 
