@@ -117,6 +117,10 @@ You can visit Houdini Documentation to view available Volume functions in Vex
 
 f@density = noise(@P * 2) ;
 
+You can use another point position to sample voxel closest tot that point position
+vector pos = point(1, "P", 0) ; //point(1stGeo, Position, pointnumber) ;
+float dist = distance(@P, pos) ; // Calculate distance from each voxel to the point
+
 
 2.  Create point wrangles and use volume functions
 
