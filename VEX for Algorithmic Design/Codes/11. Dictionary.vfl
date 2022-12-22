@@ -19,22 +19,36 @@
 // i.e
 
 dict dictval = {} ;
-d@dictval = dictval;
+d@dictval = dictval ;
 
 dict dictval1 = set("A", 12) ;
 d@dictval1 = dictval1 ;
 
-dict dictval2 = chdict("dictval2");
+dict dictval2 = chdict("dictval2") ;
 d@dictval2 = dictval2 ;
 
 // When you use set function set("IndexKey", value)
 // Value can be anything like int/float/vector/array/dictionary
 
-dict dictval = set("a", 12.5, "b", 25);
+dict dictval = set("a", 12.5, "b", 25) ;
 dict val1 = set("mytest", dictval) ;
 
 //  ************************ SET ITEM TO DICTIONARY ************************
-// Adding item to existing dictionary is PreDefinedDictionaryName["key"] = value
+// Adding item to existing dictionary is PreDefinedDictionaryName["key"] = value ;
+// i.e
+dict dictval = {} ;
+dictval["a"] = 3 ;
+
+// Always remember that in VEX a dictionary key must always be a string
+// But a Key value can be anything int/float/vector/string/array/dictionary
+// i.e
+
+dict dictval = {} ;
+dictval["a"] = 3 ;
+dictval["b"] = 2.5 ;
+dictval["c"] = set(4.5, 7.5, 5.4) ;
+dictval["d"] = {0, 1, 2, 3, 4, 5} ;
+
 
 
 
