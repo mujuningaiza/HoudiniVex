@@ -27,4 +27,14 @@ d@dictval1 = dictval1 ;
 dict dictval2 = chdict("dictval2");
 d@dictval2 = dictval2 ;
 
+// When you use set function set("IndexKey", value)
+// Value can be anything like int/float/vector/array/dictionary
+
+dict dictval = set("a", 12.5, "b", 25);
+dict val1 = set("mytest", dictval) ;
+
+//  ************************ SET ITEM TO DICTIONARY ************************
+// Adding item to existing dictionary is PreDefinedDictionaryName["key"] = value
+
+
 
