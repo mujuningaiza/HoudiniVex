@@ -48,9 +48,14 @@ dictval["a"] = 3 ;
 dictval["b"] = 2.5 ;
 dictval["c"] = set(4.5, 7.5, 5.4) ;
 dictval["d"] = {0, 1, 2, 3, 4, 5} ;
-dictval["e"] = set("aa", 16, "bb", 14.10, "cc", text) ;
+dictval["e"] = set("aa", 16, "bb", 14.10, "cc", "text") ;
+dictval["f"] = "Ok" ;
 
 d@dictval = dictval ;
+
+
+//  ************************ REMOVE ITEM FROM DICTIONARY ************************
+
 
 
 
