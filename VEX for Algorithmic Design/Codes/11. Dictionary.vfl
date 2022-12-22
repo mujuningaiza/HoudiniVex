@@ -21,5 +21,9 @@ dict dictval = {} ;
 
 d@dictval = dictval;
 
+dict dictval1 = set("A", 12) ;
+
+d@dictval1 = dictval1 ;
+
 
 
