@@ -15,15 +15,16 @@
 // It's declared using dict name = {}; , this will create empty dictionary.
 // It's declared using dict name = set(); , use set() function when you want to set data types.
 // and d@ for it's attribute
+// and for channel input will be chdict("channelName");
 // i.e
 
 dict dictval = {} ;
-
 d@dictval = dictval;
 
 dict dictval1 = set("A", 12) ;
-
 d@dictval1 = dictval1 ;
 
+dict dictval2 = chdict("dictval2");
+d@dictval2 = dictval2 ;
 
 
