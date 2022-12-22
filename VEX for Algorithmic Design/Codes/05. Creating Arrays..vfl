@@ -184,11 +184,13 @@ i[]@val = val ;
 // e.g
 
 // **************** BEGIN OF myArray REMOVE FUNCTION*************
+// pop(arrayName); will remove last item
       float myArray[] = {3.5, 5.9, 7.4, 4.8, 12.5};
                     pop(myArray);
 
 
 // To remove by Value you’ll use removevalue function
+// removevalue(arrayName, value);
 
 
 removevalue(myArray, 7.4);
@@ -198,6 +200,7 @@ removevalue(myArray, 7.4);
 //first value in the index will be removed first.
 
 // To remove by index you will use removeindex function
+// removeindex(arrayname, indexValue);
 
 
 removeindex(myArray, 3);
@@ -231,7 +234,7 @@ f[]@vtoArr = set(vval);
 
  
 
-// ***********GETTING TOTAL NUMBER IN ARRAY.**************
+// ***********GETTING TOTAL NUMBER OF ITEMS IN ARRAY.**************
 // use len function to get total number in array
 
 

@@ -55,6 +55,18 @@ d@dictval = dictval ;
 
 
 //  ************************ REMOVE ITEM FROM DICTIONARY ************************
+// First access the dictionary value from previous node by d@PreviousDictionaryName
+// i.e
+dict val = d@dictionaryName ;
+
+// From previous example
+
+dict dictval =  d@dictval ;
+
+// Function for removing is removeindex(dictionaryName, keyIndex);
+// i.e
+dict dictval =  d@dictval ;
+removeindex(dictval, "a") ;
 
 
 
