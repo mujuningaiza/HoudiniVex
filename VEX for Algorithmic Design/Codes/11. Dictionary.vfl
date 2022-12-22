@@ -1,2 +1,25 @@
+//    ************************ DICTIONARY INTRO ************************
+
 // Dictionary was introduced in Houdini 18.5
 // Dictionary provide more room handling data that was not possible to do using arrays alone.
+// Instead of using index as number
+// dictionary uses string as index and the index is known as "key"
+// The key data can be different variable
+// you're not committed single data type, it can be float/int/vector/string/matrix
+// When you're dealing with complex data structure Dictionary becomes useful
+// Dictionary can be used in modeling, animation etc
+
+
+//  ************************ DECLARALING DICTIONARY ************************
+
+// It's declared using dict name = {}; , this will create empty dictionary.
+// It's declared using dict name = set(); , use set() function when you want to set data types.
+// and d@ for it's attribute
+// i.e
+
+dict dictval = {} ;
+
+d@dictval = dictval;
+
+
+
