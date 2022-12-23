@@ -208,7 +208,8 @@ float s = dictval["s"] ;
 
 
 //  ************************ EXERCISE 2 ************************
-
+// In this we want to create 2D/3D Grid from Dictionary values
+// Create Grid values and create array of dictionary
 
 
 
