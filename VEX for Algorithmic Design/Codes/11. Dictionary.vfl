@@ -145,9 +145,38 @@ d@dictval1 = dictval1 ;
 // json_dumps(); is the function to convert dictionary to json
 // json_dumps(dictioanryName, value); value can be 0/1/2/3
 // 0 for single line
-// 1 for multline
-// 2 for compacted
-// 3 for 
+// 1 for multiple line
+// 2 for single line without showing index type for some variable
+// 3 for multiple line without showing index type for some variable
+// Using 0 or 1 is safer as it shows variable type
+// i.e 
+
+dict dictval = {} ;
+dictval["a"] = 3 ;
+dictval["b"] = 2.5 ;
+dictval["c"] = set(4.5, 7.5, 5.4) ;
+dictval["d"] = {0, 1, 2, 3, 4, 5} ;
+dictval["e"] = set("aa", 16, "bb", 14.10, "cc", "text") ;
+dictval["f"] = "Ok" ;
+
+string json = json_dumps(dictval, 1) ;
+s@json = json ;
+
+// You can convert json file back to dictionary using json_loads();
+// json_loads(jsonName, flags);
+// Flag can be 0/1/2 0 for auto and 1 for typed
+// Most of the case use 0 or 1, but 0 is safer
+//i.e
+
+string json = s@json ;
+
+dict dictval = json_loads(json, 0);
+
+
+//  ************************ EXERCISE 1 ************************
+
+
+
 
 
 
