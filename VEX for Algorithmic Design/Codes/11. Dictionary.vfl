@@ -91,10 +91,13 @@ i@check = check ;
 // i.e
 dict dictval = set("a", 2.0, "b", 9, "c", "text") ;
 float fval = dictval["a"] ;
+string sval = dictval["c"] ;
 
 d@dictval = dictval ;
 f@fval = fval ;
+s@sval = sval ;
 
+// When the item is not available then you will get default value of 0/0.0 and empty string
 
 
 
