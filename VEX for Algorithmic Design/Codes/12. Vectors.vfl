@@ -1,3 +1,10 @@
-// Useful for direction
+// Vector is information which has direction and length
+// can be xy or xyz
+// Vector operation means
+// Transforming direction & it's length to another
+// There're several benefits using this information
+// Like moving object from one point to another
+// Inside houdini vectors can also be used as color (rgb)
+
 
 
