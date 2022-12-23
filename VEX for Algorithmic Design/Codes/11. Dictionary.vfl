@@ -92,12 +92,52 @@ i@check = check ;
 dict dictval = set("a", 2.0, "b", 9, "c", "text") ;
 float fval = dictval["a"] ;
 string sval = dictval["c"] ;
+string d = dictval["d"] ;
+float d = dictval["d"] ;
+vector d = dictval["d"] ;
+int d = dictval["d"] ;
+int d[] = dictval["d"] ;
+float d[] = dictval["d"] ;
+vector d[] = dictval["d"] ;
+string d[] = dictval["d"] ;
+
+
 
 d@dictval = dictval ;
 f@fval = fval ;
 s@sval = sval ;
 
-// When the item is not available then you will get default value of 0/0.0 and empty string
+s@d = d;
+f@d = d;
+v@d = d;
+i@d = d;
+i[]@d = d;
+f[]@d = d;
+v[]@d = d;
+s[]@d = d;
+
+
+// When the item is not available then you will get default value of 0/0.0 for #s and empty string
+
+// There're some chances that you want to return default values when the key is not available
+// getcomp() is the function to find a key and set default value when it's not found.
+// getcomp(dictionaryName, "index", defvalue);
+// i.e
+dict dictval = set("a", 2.0, "b", 9, "c", "text") ;
+float fval2 = dictval["a"] ;
+float fval2 = getcomp(dictval, "g", -100.00) ;
+
+f@fval2 = fval2 ;
+
+//  ************************ COMBINE DICTIONARY ************************
+// Dictionary can be combined using insert(); function
+// insert(dictinaryToBeUpdated, DictionaryToBeAdded);
+// i.e
+dict dictval1 = set("a", 1, "b", 2) ;
+dict dictval2 = set("c", 3, "d", 4) ;
+
+insert(dictval1, dictval2) ;
+d@dictval1 = dictval1 ;
 
 
 
