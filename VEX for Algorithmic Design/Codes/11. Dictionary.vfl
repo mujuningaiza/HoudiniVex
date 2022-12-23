@@ -196,7 +196,7 @@ float s = dictval["s"] ;
 @Cd = col ;
 @P *= s ;
 
-//  ********************* Set pscale and do copyToPoints using dictionary values from scattered points ***************
+//  *************** Set pscale and do copyToPoints using dictionary values from scattered points ***************
 
 dict dictval = point(1, "dictval", @ptnum) ;
 //d@dictval = dictval ;
