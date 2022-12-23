@@ -174,7 +174,10 @@ dict dictval = json_loads(json, 0);
 
 
 //  ************************ EXERCISE 1 ************************
-
+// In this Example we want to scatter points inside volume
+// Store values to points using dictionary and use dictionary values to manipulate geometry
+// In order to maintain total points number from geometry to scatter node use 
+// Expression npoints("../NameOfTheNode") this will result to accurate number
 
 
 
