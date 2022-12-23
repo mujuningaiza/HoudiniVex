@@ -141,7 +141,13 @@ d@dictval1 = dictval1 ;
 
 
 //  ************************ DICTIONARY TO JSON ************************
-
+// You might want to use text files from external files to dictionary or export dictionary to json
+// json_dumps(); is the function to convert dictionary to json
+// json_dumps(dictioanryName, value); value can be 0/1/2/3
+// 0 for single line
+// 1 for multline
+// 2 for compacted
+// 3 for 
 
 
 
