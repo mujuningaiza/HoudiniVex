@@ -180,6 +180,37 @@ dict dictval = json_loads(json, 0);
 // Expression npoints("../NameOfTheNode") this will result to accurate number
 
 
+//  ************************ Set Initial Values on Scattered Points ************************
+vector cd = noise(@P) ;
+float s = noise(@P) ;
+
+dict dictval = set("col", cd, "s", s) ;
+d@dictval = dictval ;
+
+dict dictval = point(1, "dictval", @ptnum) ;
+d@dictval = dictval ;
+
+//  ********************* Deform Sphere using dictionary values from scattered points ***************
+vector col = dictval["col"] ;
+float s = dictval["s"] ;
+@Cd = col ;
+@P *= s ;
+
+//  ********************* Set pscale and do copyToPoints using dictionary values from scattered points ***************
+
+dict dictval = point(1, "dictval", @ptnum) ;
+//d@dictval = dictval ;
+
+vector col = dictval["col"] ;
+float s = dictval["s"] ;
+@Cd = col ;
+@pscale = s ;
+
+
+//  ************************ EXERCISE 2 ************************
+
+
+
 
 
 
