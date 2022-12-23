@@ -212,31 +212,31 @@ float s = dictval["s"] ;
 // Create Grid values and create array of dictionary
 
 // Now let's create initial values
-int ptnum = chi("points_count") ;
-int lines = chi("line_numbers") ;
-float div = chf("divider") ;
-float xmul = chf("x_multplier") ;
-float zmul = chf("z_multplier") ;
+int ptnum = chi("points_count") ; // Create number of Points to be created
+int lines = chi("line_numbers") ; // Create line do be duplicated
+float div = chf("divider") ; // Reduce or scale pscale
+float xmul = chf("x_multplier") ; // Set Translate in x
+float zmul = chf("z_multplier") ; // Set Translate in z
 
 
-dict dictvals[] = array() ;
+dict dictvals[] = array() ; // Create empty array
 
-for (int i = 0; i < ptnum; i++)
+for (int i = 0; i < ptnum; i++) // Create loop for number of points
 {
-    for (int n = 0; n < lines; n++)
+    for (int n = 0; n < lines; n++) // Create loop for number of lines duplicate
     {
-        dict dictval = {} ;
-        dictval["x"] = float(i) * xmul ;
-        dictval["z"] = float(n) * zmul ;
-        dictval["s"] = (i + n) * div ;
-        dictval["col"] = set(i/10.0, n/10.0, 1) ;
+        dict dictval = {} ; // Create empty dictionary
+        dictval["x"] = float(i) * xmul ; // Create dictionary position x
+        dictval["z"] = float(n) * zmul ; // Create dictionary position z
+        dictval["s"] = (i + n) * div ; // Create dictionary pscale
+        dictval["col"] = set(i/10.0, n/10.0, 1) ; // Create dictionary color
         
-        append(dictvals, dictval) ;
+        append(dictvals, dictval) ; // Add values to array
     }
 
 }
 
-d[]@dictvals = dictvals ;
+d[]@dictvals = dictvals ; // Create array attribute to be used later
 
 // Now use above values to create grid
 
