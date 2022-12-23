@@ -6,7 +6,7 @@
 // Like moving object from one point to another
 // So we can say vector is used mainly for direction and size.
 // Inside houdini vectors can also be used as color (rgb)
-// 
+//
 
 
 
