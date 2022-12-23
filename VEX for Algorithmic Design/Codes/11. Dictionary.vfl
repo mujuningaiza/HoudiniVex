@@ -64,9 +64,30 @@ dict val = d@dictionaryName ;
 dict dictval =  d@dictval ;
 
 // Function for removing is removeindex(dictionaryName, keyIndex);
+// When operation is successful you'll get return value of 1 for success and 0 for failure
 // i.e
 dict dictval =  d@dictval ;
-removeindex(dictval, "a") ;
+int removed = removeindex(dictval, "a") ;
+
+i@removed = removed ;
+d@dictval = dictval ;
+
+
+//  ************************ CHECK KEY IN DICTIONARY ************************
+// Sometime it's useful to check if the key is available within the dictionary.
+// isvalidindex(DictionaryName, IndexKey);
+// There's return value, 1 for success & 0 for failure;
+// i.e
+dict dictval =  d@dictval ;
+int check = isvalidindex(dictval, "a") ;
+
+i@check = check ;
+
+
+//  ************************ ACCESS ITEM IN DICTIONARY ************************
+// When you create dictinary values, you need to access them in order to do operations.
+// In order to access you need to know keyIndex and corresponding value type (float/int/vector/string)
+
 
 
 
