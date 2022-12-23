@@ -211,6 +211,30 @@ float s = dictval["s"] ;
 // In this we want to create 2D/3D Grid from Dictionary values
 // Create Grid values and create array of dictionary
 
+int ptnum = chi("points_count") ;
+int lines = chi("line_numbers") ;
+float div = chf("divider") ;
+
+
+dict dictvals[] = array() ;
+
+for (int i = 0; i < ptnum; i++)
+{
+    for (int n = 0; n < lines; n++)
+    {
+        dict dictval = {} ;
+        dictval["x"] = i ;
+        dictval["y"] = n ;
+        dictval["s"] = (i + n) * div ;
+        dictval["col"] = set(i/10.0, n/10.0, 1) ;
+
+        append(dictvals, dictval) ;
+    }
+
+}
+
+d[]@dictvals = dictvals ;
+
 
 
 
