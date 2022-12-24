@@ -66,11 +66,27 @@ vector v3 = v1 - size ;
 
 v@v3 = v3 ;
 
+
+// ************************ VECTOR EXERCISE 2 ************************
 // Wherever vecor start from is always (0, 0, 0)
 // Vector doesn't show it's origin that's why where it's located will be (0, 0, 0)
 // For instance you move point from A to B
 // To calculate vector the eqution is
 // vector = B - A
+// i.e
+vector npos = point(1, "P", 0) ;
+vector dir = npos - @P ;
+
+v@v1 = dir ;
+
+// If we want to create line
+// we need to create another point using direction value
+// using another wrangle
+
+vector newpos = @P + v@v1 ;
+
+int npt = addpoint(0, newpos) ;
+int line = addprim(0, "polyline", 0, npt) ;
 
 
 
