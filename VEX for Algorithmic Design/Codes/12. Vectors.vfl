@@ -135,7 +135,7 @@ float scale = chf("scale") ;
 // thus producing either scaling back to origin or far away
 
 // So we have 3 process to scale the object properly
-// 1. Move object back to orogin
+// 1. Move object back to origin
 // 2. Do scaling
 // 3. Move back the object to previous position
 
@@ -146,6 +146,22 @@ vector cen = point(1, "P", 0) ;
 
 @P *= scale ;
 @P += cen ;
+
+// The concept of moving oject back to origin is important in vectors
+// when you're comes to translation, rotation and scaling
+// In advanced session this is important lesson to remember
+
+
+// ************************ NORMALIZATION AND MAGNITUDE ************************
+// When talking about normalized vector it means that
+// vector is used as direction only and not size
+// this means that size is always 1 when you're using normalized vector
+
+// When we want to get normalized vector from any vector
+// such that direction stay the same and size is always 1
+// you can use a normalize function
+// normalize("vectorValues")
+// When you need only direction value try to normalize as much as possible
 
 
 
