@@ -66,6 +66,10 @@ vector v3 = v1 - size ;
 
 v@v3 = v3 ;
 
+// Wherever vecor start from is always (0, 0, 0)
+// Vector doesn't show it's origin that's why where it's located will be (0, 0, 0)
+
+
 
 
 
