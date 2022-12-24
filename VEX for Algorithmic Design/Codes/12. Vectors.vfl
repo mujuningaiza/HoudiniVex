@@ -26,6 +26,45 @@ vector v3 = v1 + v2 ;
 
 v@v3 = v3 ;
 
+// ************************ VECTOR SUBTRACTION ************************
+
+vector v1 = set(1.0, 0.5, 0.0) ;
+vector v2 = set(0.0, 1.0, 0.5) ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+vector v3 = v1 - v2 ;
+
+v@v3 = v3 ;
+
+// ************************ VECTOR EXERCISE 1 ************************
+// Create sphere and use point wrangle to change positions
+
+vector v1 = chv("translate") ;
+
+v@v1 = v1 ;
+
+// Then move with another point wrangle using
+
+@P += v@v1 ;
+
+// Deform point position using another wrangle
+// First create initial positions using noise functions
+// Subtract max(xyz) from generated noise vector
+// Because noise will give result from 0 - 1
+
+vector v1 = noise(@P) ;
+vector v2 = set(0.5, 0.5, 0.5) ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+vector v3 = v1 - v2 ;
+
+v@v3 = v3 ;
+
+
 
 
 
