@@ -190,7 +190,7 @@ d@dictval = dictval ;
 dict dictval = point(1, "dictval", @ptnum) ;
 d@dictval = dictval ;
 
-//  ********************* Deform Sphere using dictionary values from scattered points ***************
+//  ************ Deform Sphere using dictionary values from scattered points **********
 vector col = dictval["col"] ;
 float s = dictval["s"] ;
 @Cd = col ;
