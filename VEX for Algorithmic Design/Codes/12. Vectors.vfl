@@ -91,19 +91,31 @@ int line = addprim(0, "polyline", 0, npt) ;
 // ************************ VECTOR EXERCISE 3 ************************
 // We can create points using markers vectors and show vector direction
 // using loop
-// Create single point and retieve it's position
+// Create single point and retrieve it's position
 
 vector pos = @P ;
 int pt = @ptnum ;
 
 for(int i = 0; i < 100; i++)
 {
-    vector newpos = set(0, chf("height"), 0) ;
-    pt = addpoint(0, (pos +  newpos)) ;
-    pos = newpos + pos ;
+    float ang = chf("ang") * $PI * i ;
+    vector dir = set(cos(ang), chf("height"), sin(ang)) ;
+    setpointattrib(0, "v1", pt, dir) ;
+    
+    vector newpos = pos + dir ;
+    
+    pt = addpoint(0, newpos) ;
+    pos = newpos ;
 }
 
+// ************************ VECTOR MULTIPLICATION & DIVISION ************************
+// Multiplication/division is simple as vector decrease or increase in size
+// depending on values being operated
+// i.e
 
+vector v1 = set(1.0, 0.5, 0) ;
+
+v@v1 = v1 * chf("mult") ;
 
 
 
