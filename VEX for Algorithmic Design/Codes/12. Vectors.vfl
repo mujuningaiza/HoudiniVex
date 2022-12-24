@@ -6,7 +6,26 @@
 // Like moving object from one point to another
 // So we can say vector is used mainly for direction and size.
 // Inside houdini vectors can also be used as color (rgb)
-// h
+// The beginning of vector is always 0,0,0 or 0,0
+// In some vectors you don't need direction or size values
+// For example points on geometry you don't need direction or size value
+// Information you need is only position of each point (xyz) that's all.
+// Bute when you want to get direction value of that point
+// always you'll get arrow pointing from 0,0,0
+
+
+// ************************ VECTOR ADDITION ************************
+// Add single point and use wrangle to create vetor
+vector v1 = set(1.0, 0.5, 0.0) ;
+vector v2 = set(0.0, 1.0, 0.5) ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+vector v3 = v1 + v2 ;
+
+v@v3 = v3 ;
+
 
 
 
