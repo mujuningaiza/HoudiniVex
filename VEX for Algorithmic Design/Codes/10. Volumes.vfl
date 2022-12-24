@@ -112,6 +112,7 @@ f@density = i@ix / float(i@resx) ;
 // But you can access these value to manipulate geometry using other wrangles
 
 // You can visit Houdini Documentation to view available Volume functions in Vex
+// Few common function in daily use will be demonstrated below
 
 // *************** FUNCTION 1 *****************
 // 1.  Create Volume density and set it's attributes
