@@ -68,7 +68,9 @@ v@v3 = v3 ;
 
 // Wherever vecor start from is always (0, 0, 0)
 // Vector doesn't show it's origin that's why where it's located will be (0, 0, 0)
-
+// For instance you move point from A to B
+// To calculate vector the eqution is
+// vector = B - A
 
 
 
