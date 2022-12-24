@@ -117,5 +117,37 @@ vector v1 = set(1.0, 0.5, 0) ;
 
 v@v1 = v1 * chf("mult") ;
 
+// For example we can use floats value to scale the geometry
+// i.e
+
+float scale = chf("scale") ;
+
+@P *= scale ;
+
+
+// ************************ VECTOR EXERCISE 3 ************************
+// This is a bit more complex
+// But if you can imagine you can understand it
+// For example when you move the geometry from it's origin position,
+// scale using @ *= chf("scale") ; won't produce expected result
+// thus scaling from center of the object
+// but the object will be scale from origin
+// thus producing either scaling back to origin or far away
+
+// So we have 3 process to scale the object properly
+// 1. Move object back to orogin
+// 2. Do scaling
+// 3. Move back the object to previous position
+
+float scale = chf("scale") ;
+vector cen = point(1, "P", 0) ;
+
+@P -= cen ;
+
+@P *= scale ;
+@P += cen ;
+
+
+
 
 
