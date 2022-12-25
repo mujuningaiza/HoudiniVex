@@ -298,6 +298,18 @@ else
 }
 
 
+// ************************ CROSS PRODUCT ************************
+//
+vector v1 = set(1.0, 0.0, 0.0) ;
+vector v2 = set(0.0, 1.0,chf("z"));
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+vector val = cross(v1, v2) ;
+
+v@v3 = val ;
+
 
 
 
