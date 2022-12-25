@@ -28,6 +28,11 @@
 // Degrees on circle is presented from 0 - 360
 // In Radians when we want to express 360 will be π * 2
 // 180 will be π and 90 will be π/2
+// In most computational languages you use radians in order to express angle
+// There're some languages which use degrees but most languages uses radians
+// to express angles and use it together with other tigonometry functions
+// In Houdini VEX also use radians to express angles but in HScript you use degrees
+// 
 
 
 
