@@ -45,7 +45,24 @@ float radians = chf("radians") * $PI  * 2.0 ;
 f@degrees = degrees(radians) ;
 
 // ************************ CALCULATE PIE (π) ************************
-//  
+//  Create OpenArc Circle with enough resolution
+// Use measure node to measure perimeter of the primitive
+// Create chf named which will be used to calculate uniform scale of the circle
+// within circle uniform scale do * 0.5
+// Then you'll get exact pie
+// Incase you don't have enough resolution
+// you might not closer value to pie which is 3.14159
+// When resolution is enough then you might get exact value e.g 1000 points
+
+float diameter = chf("diameter") ;
+float pie = f@perimeter / diameter ;
+
+f@pie = pie ;
+f@pie2 = $PI ;
+
+// ************************ SINE, COSINE & TANGENT ************************
+
+//
 
 
 
