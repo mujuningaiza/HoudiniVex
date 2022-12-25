@@ -222,8 +222,17 @@ if(chi(use_normalize) == 1)
 @P += v * chf("multplier") ;
 
 // ************************ DOT PRODUCT ************************
+// Dot product is calculation of two vector
+// In mathematical do product btn Vector A & B is written as A.B
+// The result of dot product is always float value
+// Result in the projected length of two vectors
+
+// Well explained diagram of projection can be viewed here
+// https://www.evernote.com/shard/s673/sh/ae356682-ed2f-b19e-db22-aa1ed86f0952/
 
 //
+
+
 
 
 
