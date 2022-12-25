@@ -159,6 +159,8 @@ vector cen = point(1, "P", 0) ;
 // ************************ NORMALIZATION AND MAGNITUDE ************************
 // Sometime you need to retrieve some information from vector
 // normalized direction and magnitude of the vector
+
+// ************************ NORMALIZATION ************************
 // When talking about normalized vector it means that
 // vector is used as direction only and not size
 // this means that size is always 1 when you're using normalized vector
@@ -182,6 +184,29 @@ v@v2 = normalize(v1) ;
 
 // When you keep using direction without normalizing,
 // You will get some weird result forexample in cross product/dot product
+
+
+// ************************ MAGNITUDE ************************
+// There's also a way to retrieve current size of vector
+// We might call it magnitude, but there's many way to call the size of the vector
+// Sometime is referred to as length/size/magnitude all this mean the same thing.
+// When we want to know this we can use length() function to get calculated magnitude
+// length(vectorName); the result here will be float
+// From above do the following
+
+vector v1 = set(2.5, 1.5, 3.4) ;
+
+v@v1 = v1 ;
+v@v2 = normalize(v1) ;
+
+f@mag1 = length(v@v1) ;
+f@mag2 = length(v@v2) ;
+
+//
+
+
+
+
 
 
 
