@@ -139,6 +139,10 @@ float scale = chf("scale") ;
 // 2. Do scaling
 // 3. Move back the object to previous position
 
+// In this example we'll copy the sphere to moved point thus origin of point will always be (0, 0, 0)
+// So if we substract point position the object will be back at (0, 0, 0) as point
+// We scale it by * the add point position back
+
 float scale = chf("scale") ;
 vector cen = point(1, "P", 0) ;
 
@@ -153,6 +157,8 @@ vector cen = point(1, "P", 0) ;
 
 
 // ************************ NORMALIZATION AND MAGNITUDE ************************
+// Sometime you need to retrieve some information from vector
+// normalized direction and magnitude of the vector
 // When talking about normalized vector it means that
 // vector is used as direction only and not size
 // this means that size is always 1 when you're using normalized vector
@@ -162,6 +168,20 @@ vector cen = point(1, "P", 0) ;
 // you can use a normalize function
 // normalize("vectorValues")
 // When you need only direction value try to normalize as much as possible
+// When position of xyz is greater than 1, the size of the vector is greater than 1 as well
+// When you want to retrieve direction value out of vector
+// the good idea is to retrieve normalized vector
+// So that the length is always 1
+// But direction will always stay the same as direction
+// For instance, create single point and do the following
+
+vector v1 = set(2.5, 1.5, 3.4) ;
+
+v@v1 = v1 ;
+v@v2 = normalize(v1) ;
+
+// When you keep using direction without normalizing,
+// You will get some weird result forexample in cross product/dot product
 
 
 
