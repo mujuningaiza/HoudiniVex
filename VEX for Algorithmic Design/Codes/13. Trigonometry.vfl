@@ -1,5 +1,7 @@
+// *********************************************************************
 // ************************ TRIGONOMETRY BASICS ************************
 // In this we'll explore basics of trigonometry
+// Difference between angles which is radians and degrees
 // We'll learn basic trigonometry function which is
 //  1. Sin
 //  2. Cosine
@@ -9,6 +11,17 @@
 //  1. coscent
 //  2. scent
 //  3. cotangents
+
+// In last part we'll take a look at another trigonometry functions
+// which is inverse of trigonometry functions
+// that can be used to estimate angle from cosine, sine and tangents values 
+// With some exercise as well.
+
+// Trigonometry is a field in mathematics
+// which explain relationship btn edge length and the angle of triangle
+
+// ************************ ANGLE/DEGREE & RADIANS ************************
+
 
 
 
