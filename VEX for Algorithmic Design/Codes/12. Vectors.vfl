@@ -230,9 +230,72 @@ if(chi(use_normalize) == 1)
 // Well explained diagram of projection can be viewed here
 // https://www.evernote.com/shard/s673/sh/ae356682-ed2f-b19e-db22-aa1ed86f0952/
 
-//
+// When the projected length B is in negative  direction then the dot product will be negative value
+// when the length B is longer than A then dot product will be equal to A
+// When vector is pointing in +ve value and B in -ve value then dot product will be -length
+// When point A & B is perpendicular (i.e 90 degrees), then dot product is always 0
+// You can use dot product to check if angle is 90/perpendicular, same direction, negative/positive
+
+// Mathematical formula for dot product
+// Point A = <2,3> B = <-1, 4>
+// Will be (X1 * X2) + (Y1 * Y2) = scalar
+// So (2 * -1) + (3 * 4) = 10.0
+
+// For instance add single point and use wrangle to create vectors
+
+vector v1 = set(1.0, 0.0, 0.0) ;
+vector v2 = set(chf("x"), 1, 0) ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+float dot = dot(v1, v2) ;
+
+f@dot = dot ;
+
+// We can use trigonometry functions to do more operations here
+
+float ang = chf("ang") * $PI * 2.0 ;
+vector v1 = set(1.0, 0.0, 0.0) ;
+vector v2 = set(cos(ang), sin(ang), 0) ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+
+float dot = dot(v1, v2) ;
+
+f@dot = dot ;
+
+// Dot product information become useful when comes to define several things
+// Like whether a point is inside geometry or two vector are pointing at same direction or not
+// This is useful feature, remember it for future usage
 
 
+// ************************ VECTOR EXERCISE 6 ************************ 
+// In this exercise we want to see if the point is inside the geometry of not
+// Create a point inside geometry and do wrangling
+
+int npt = nearpoint(1, @P)  ;
+vector npos = point(1, "P", npt) ;
+vector nnorm = point(1, "N", npt) ;
+
+vector dir = npos - @P ;
+
+v@v1 = dir ;
+v@v2 = nnorm ;
+
+float dot = dot(dir, nnorm) ;
+
+f@dot = dot ;
+
+if (dot > 0)
+{
+    @Cd = set(1,0,0);
+}
+else
+{
+    @Cd = set(0, 0, 1) ;
+}
 
 
 
