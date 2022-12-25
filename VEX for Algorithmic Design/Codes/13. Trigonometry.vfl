@@ -21,7 +21,13 @@
 // which explain relationship btn edge length and the angle of triangle
 
 // ************************ ANGLE/DEGREE & RADIANS ************************
+// Angle can be expressed in two ways
+//  1. Radians
+//  2. Degrees
 
+// Degrees on circle is presented from 0 - 360
+// In Radians when we want to express 360 will be π * 2
+// 180 will be π and 90 will be π/2
 
 
 
