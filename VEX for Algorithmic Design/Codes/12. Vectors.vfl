@@ -125,7 +125,7 @@ float scale = chf("scale") ;
 @P *= scale ;
 
 
-// ************************ VECTOR EXERCISE 3 ************************
+// ************************ VECTOR EXERCISE 4 ************************
 // This is a bit more complex
 // But if you can imagine you can understand it
 // For example when you move the geometry from it's origin position,
@@ -202,7 +202,30 @@ v@v2 = normalize(v1) ;
 f@mag1 = length(v@v1) ;
 f@mag2 = length(v@v2) ;
 
+// ************************ VECTOR EXERCISE 5 ************************
+// We can use vectors to move points in direction of each vector
+// i.e
+
+// Set initial vectors
+float rnd = rand(@P) ;
+
+v@v1 = @P * rnd ;
+
+// In another wrangle use the following
+vector v = v@v1 ;
+
+if(chi(use_normalize) == 1)
+{
+    v = normalize(v) ;
+}
+
+@P += v * chf("multplier") ;
+
+// ************************ DOT PRODUCT ************************
+
 //
+
+
 
 
 
