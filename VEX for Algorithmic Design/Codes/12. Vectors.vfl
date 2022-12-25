@@ -299,7 +299,11 @@ else
 
 
 // ************************ CROSS PRODUCT ************************
-//
+// Cross product is always perdendicular to both vectors
+// Cross product is always a vector value
+// Cross Product for A vs B
+// Cross product btn A & B will be perpendicular to both A & B
+
 vector v1 = set(1.0, 0.0, 0.0) ;
 vector v2 = set(0.0, 1.0,chf("z"));
 
