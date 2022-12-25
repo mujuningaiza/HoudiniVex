@@ -317,6 +317,23 @@ v@v3 = val ;
 // Cross product become more useful when comes to orientation/rotation
 
 // ************************ VECTOR EXERCISE 7 ************************
+// Create sphere and set Normal to points
+// Retrieve normal values from points
+// Create default up vector
+// Get cross product
+// Store cross product as up vector
+
+vector up = set(0,1,0) ;
+vector v2 = @N ;
+
+vector cross = cross(up, v2) ;
+
+v@v1 = up ;
+v@v2 = v2 ;
+v@v3 = cross ;
+
+v@up = cross;
+
 
 
 

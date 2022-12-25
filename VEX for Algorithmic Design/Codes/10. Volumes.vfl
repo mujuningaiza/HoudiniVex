@@ -119,7 +119,7 @@ f@density = i@ix / float(i@resx) ;
 
 f@density = noise(@P * 2) ;
 
-//You can use another point position to sample voxel closest tot that point position
+//You can use another point position to sample voxel closest to that point position
 vector pos = point(1, "P", 0) ; //point(1stGeo, Position, pointnumber) ;
 float dist = distance(@P, pos) ; // Calculate distance from each voxel to the point
 
@@ -157,6 +157,7 @@ v@velocity = noise(@P * chf("scale")) ;
 // you can substract 0.5 in eache direction so that the trail be in every direction
 
 v@velocity = noise(@P * chf("scale")) - set(0.5, 0.5, 0.5) ;
+
 
 // *************** FUNCTION 2 *****************
 // Also you can modify geometry points positions by sampling voxel positions using voulumesamplev
