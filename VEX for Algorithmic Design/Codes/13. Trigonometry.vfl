@@ -162,29 +162,27 @@ vector pos = set(x,y,0) ;
 int num = chi("num") ;
 int switch = chi("switch") ;
 
-float wavenum = chf("wave_num") ;
-
 for (int i = 0; i < num; i++)
 {
-    float ang = $PI * 2.0 * i / num  * wavenum ;
+    float ang = $PI * 2 * i / num * chf("wave_num") ;
 
     float x = ang ;
     float y = 0.0 ;
 
     if (switch == 0)
     {
-        float y = sin(ang) ;
+        y = sin(ang) ;
     }
-        else if(switch == 1)
-        {
-            float y = cos(ang) ;
-        }
-            else if(switch == 2)
-            {
-                float y = tan(ang) ;
-            }
+    else if(switch == 1)
+    {
+        y = cos(ang) ;
+    }
+    else if(switch == 2)
+    {
+        y = tan(ang);
+    }
 
-    vector pos = set(x,y,0.0) ;
+    vector pos = set(x, y, 0.0) ;
     int pt = addpoint(0, pos) ;
 }
 
