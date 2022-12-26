@@ -111,6 +111,7 @@ f@tanval2 = tan(ang) ;
 f@b2 = sin(ang) * a ;
 f@c2 = cos(ang) * a ;
 
+
 // ************************ EXERCISE 1 - DRAW CIRCLE ************************
 int num = chi("num") ;
 float rad = chf("rad") ;
@@ -124,6 +125,7 @@ for (int i = 0; i < num; i++)
 
     int pt = addpoint(0, pos) ;
 }
+
 
 // ************************ EXERCISE 2 - CIRCULAR ANIMATION ************************
 
@@ -154,7 +156,21 @@ vector pos = set(x,y,0) ;
 // $FF/$FEND * 360 * n (n = multiplier) - when converting degrees to radians
 // $FF/$FEND * n (n = multiplier) - when using $PI
 
-//
+
+// ************************ EXERCISE 3 - DRAW WAVE ************************
+
+int num = chi("num") ;
+float dist = chf("dist") ;
+float ang = $PI * 2 ;
+
+for (int i = 0; i < num; i++)
+{
+    float x = i * dist ;
+    float y = sin(ang) ;
+    vector pos = set(x, y, 0) ;
+
+    int pt = addpoint(0, pos) ;
+}
 
 
 
