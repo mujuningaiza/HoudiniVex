@@ -85,6 +85,23 @@ if(@ptnum == 0)
     setdetailattrib(0, "b", npos.y);
 }
 
+// ************** To calculate sin/cos/tan values
+// You must convert degrees to radins using radians(degrees_value); function
+float rad = radians(chf("rad")) ;
+float ang = chf("ang") ;
+
+float a = f@a ;
+float b = f@b ;
+float c = f@c ;
+
+f@sinval = b / a ;
+f@cosnval = c / a ;
+f@tanval = b / c ;
+
+f@sinval2 = sin(ang) ;
+f@cosval2 = cos(ang) ;
+f@tanval2 = tan(ang) ;
+
 //
 
 
