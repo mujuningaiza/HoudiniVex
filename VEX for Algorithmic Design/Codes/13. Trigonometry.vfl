@@ -65,8 +65,11 @@ f@pie2 = $PI ;
 // Lot of explanations available in videos, I need to sort this out how thing work 😁🤷‍♂️
 
 // ************************ VISULAIZING TRIGONOMETRY ************************
-// Create line and insert transform node
+// Create line in X only and insert transform node for rotation in Z
 // Create Two point attributes to generate more line for height and width so that you can have triangle
+// Create a open arc circle, use line length to control circle radius
+// Create a link on wrangle for radius (in this case wil be line length to circle)
+// and ang value ranging 0-360 for transform node (rotate z) 
 
 // Create width line (horizontal)
 if(@ptnum == 1)
@@ -87,20 +90,69 @@ if(@ptnum == 0)
 
 // ************** To calculate sin/cos/tan values
 // You must convert degrees to radins using radians(degrees_value); function
-float rad = radians(chf("rad")) ;
-float ang = chf("ang") ;
+float ang = radians(chf("ang")) ;
+float rad = chf("rad") ;
 
 float a = f@a ;
 float b = f@b ;
 float c = f@c ;
 
 f@sinval = b / a ;
-f@cosnval = c / a ;
+f@cosval = c / a ;
 f@tanval = b / c ;
 
+// Let's verify if the above calculation is true using sin/cos/tan
 f@sinval2 = sin(ang) ;
 f@cosval2 = cos(ang) ;
 f@tanval2 = tan(ang) ;
+
+//When you have angle angle (a) and radius only you can use sine function
+// to estimate b value and cosine function to estimate c value
+f@b2 = sin(ang) * a ;
+f@c2 = cos(ang) * a ;
+
+// ************************ EXERCISE 1 - DRAW CIRCLE ************************
+int num = chi("num") ;
+float rad = chf("rad") ;
+
+for (int i = 0; i < num; i++)
+{
+    float ang = $PI * 2.0 / num * i ;
+    float x = cos(ang) * rad ;
+    float y = sin(ang) * rad ;
+    vector pos = set(x, y, 0) ;
+
+    int pt = addpoint(0, pos) ;
+}
+
+// ************************ EXERCISE 2 - CIRCULAR ANIMATION ************************
+
+float rad = chf("rad") ;
+float ang = radians(chf("ang")) ;
+
+float x = sin(ang) * rad ;
+float y = cos(ang) * rad;
+
+vector pos = set(x,y,0) ;
+
+@P = pos ;
+
+// Or we can use pie (π) to get radians without converting
+float rad = chf("rad") ;
+
+float scale = chf("scale") ;
+float ang = ($PI * 2) * scale ;
+
+float x = sin(ang) * rad ;
+float y = cos(ang) * rad;
+
+vector pos = set(x,y,0) ;
+
+@P = pos ;
+
+// All animation we will expression
+// $FF/$FEND * 360 * n (n = multiplier) - when converting degrees to radians
+// $FF/$FEND * n (n = multiplier) - when using $PI
 
 //
 
