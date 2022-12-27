@@ -201,5 +201,10 @@ vector pos = set(x,y) ;
 // Then use $FF/FEND * 360 * n (n = multiplier for faster animation)
 
 
+// ************************ RANGE OF SINE AND COSINE ************************
+// Sine start from 0 to 1 to 0 to -1 then back to 0
+// Cosine start from 1 to 0 to -1 then back to 1
+
+
 
 
