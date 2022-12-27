@@ -391,6 +391,11 @@ for (int i = 0; i < num; i++)
     int tpt = addpoint(0, tpos) ;
 }
 
+// If you can use cos/sin to do a shape like this, then you're good to go
+// If not then try to revise and get comfortable at trigonometry
+// Know how cosine & sine function work
+// Knowing this you'll create more shapes
+
 
 
 
