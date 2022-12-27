@@ -276,6 +276,26 @@ f@cotangent = 1/tan(ang) ;
 // cos = c/a
 // tan = b/c
 
+// Forexample from explanation on line #91 we can use those data to estimate angle
+float rad = chf("rad") ;
+float ang = radians(chf("ang")) ;
+
+float a = f@a ;
+float b = f@b ;
+float c = f@c ;
+
+f@sinval = b / a ;
+f@cosval = c / a ;
+f@tanval = b / c ;
+
+f@sinang = degrees(asin(f@sinval)) ;
+f@cosang = degrees(acos(f@sinval)) ;
+f@tanang = degrees(atan(f@sinval)) ;
+
+f@totalang = f@sinang + f@cosang + f@tanang ;
+
+// Although using these functions, you'll get limited information not the correct angle value
+
 
 
 
