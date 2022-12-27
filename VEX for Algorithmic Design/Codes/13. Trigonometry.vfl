@@ -314,15 +314,15 @@ f@tanang2 = degrees(atan2(b, c)) ;
 // Then access each points position
 // Get vector length by subtracting 1st point from 2nd point
 // i.e point0 - point1
-// we need to normalize the length by using normalize(vectorValue); function
-// normalize(point0 - point1);
+// Get length from point a to b by normalizing direction of 1st prim
+// float dot = dot(normalize(dir1), dir2) ;
 // There4
 int pts1[] = primpoints(0, 0) ;
 int pt11 = pts1[0] ;
 int pt12 = pts1[1] ;
 vector pos11 = point(0, "P", pt11) ;
 vector pos12 = point(0, "P", pt12) ;
-vector dir1 = normalize(pos12 - pos11) ;
+vector dir1 = pos12 - pos11 ;
 
 
 int pts2[] = primpoints(0, 1) ;
@@ -330,9 +330,18 @@ int pt21 = pts2[0] ;
 int pt22 = pts2[1] ;
 vector pos21 = point(0, "P", pt21) ;
 vector pos22 = point(0, "P", pt22) ;
-vector dir2 = normalize(pos22 - pos21) ;
+vector dir2 = pos22 - pos21 ;
 
-vector dot = dot(dir1, dir2) ;
+float dot = dot(normalize(dir1), dir2) ;
+float vlen = length(dir2) ;
+float h = sqrt(pow(vlen, 2) - pow(dot, 2)) ;
+
+float ang = atan2(h, dot) ;
+
+f@ang = degrees(ang) ;
+
+
+//
 
 
 
