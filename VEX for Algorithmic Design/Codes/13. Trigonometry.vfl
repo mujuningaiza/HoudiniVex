@@ -207,7 +207,26 @@ vector pos = set(x,y) ;
 // So the range is 1 to -1
 
 // ************************ EXERCISE 5 - SCALING ANIMATION ************************
+//Method 1
+float mult = chf("multplier") ;
+float scale = sin(($PI * 2 * @Time / $FEND)) ;
+scale = fit(scale, -1, 1, 0.1, 1.0) ;
 
+@P *= scale ;
+
+
+//Method 2
+float ang = radians(chf("ang")) ;
+
+float scale = sin(ang) ;
+
+@P *= fit(scale, -1, 1, 0.1, 1) ;
+
+// Then use expression on ang channel
+$FF/$FEND * 360 * n // Where n = multiplier for faster animation
+
+
+//Method 3
 float ang = radians(chf("ang")) ;
 
 float scale = sin(ang) ;
