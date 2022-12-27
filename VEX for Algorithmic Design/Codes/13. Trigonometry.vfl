@@ -262,7 +262,19 @@ f@cotangent = 1/tan(ang) ;
 
 
 // ************************ INVERSE TRIGONOMETRY (To get angle) ************************
-// These are inverse of trigonometry
+// There're some chances that you know the edge length
+// but you don't know what the angle is
+// In that case there's function to retrive angle values from edge length of the triangle
+// The function that are used are called inverse trigonometry
+// Having values for sin/cos/tan you'll be able to retrieve (estimate) angle value
+// You must calculate sin/cos/tan values using abc formula
+// a = radius
+// b = depth
+// c = height
+
+// sin = b/a
+// cos = c/a
+// tan = b/c
 
 
 
