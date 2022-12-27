@@ -1,4 +1,26 @@
-//
+// *********************************************************************
+// ************************ QUATERNION BASICS ************************
+// Quaternion is expressed as 4 number (xyzw)
+// In Houdini is expressed as vector4
+// THis is referred as rotation & transformation in 3D space
+// Which contains 2 information
+//  1. Rotation axis
+//  2. Rotation angle
+// When you want to express this in mathematical equation for axis rotation angle
+// Let's say n = axis which carry xyz and deconstruct it
+// nx, ny & nz
+// Therefore will be (sin(ang/2)*nx, sin(ang/2)*ny, sin(ang/2)*nz, cos(ang/2))
+// here we'll get (x,y,z,w)
+// When you're using vex function the above equation is hidden inside a function
+// You're not required to remember the above equation.
+// You can rotate vector value from one point to another point using an axis
+// and rotation angle
+// Vector can sometimes be direction value and sometimes be position value
+// You can rotate both of the values with this quaternion
+
+
+// ************************ DECLARE QUATERNION ************************
+
 
 
 
