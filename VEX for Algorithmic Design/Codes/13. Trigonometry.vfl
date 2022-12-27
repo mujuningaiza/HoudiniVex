@@ -209,7 +209,9 @@ vector pos = set(x,y) ;
 // ************************ EXERCISE 5 - SCALING ANIMATION ************************
 //Method 1
 float mult = chf("multplier") ;
-float scale = sin(($PI * 2 * @Time / $FEND)) ;
+
+float scale = sin($PI * 2.0 * @Frame / $FEND * mult) ;
+
 scale = fit(scale, -1, 1, 0.1, 1.0) ;
 
 @P *= scale ;
