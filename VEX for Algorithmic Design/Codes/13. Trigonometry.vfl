@@ -309,6 +309,31 @@ f@tanang2 = degrees(atan2(b, c)) ;
 // ************************ EXERCISE 6 - ANGLE BTN TWO 3D VECTORS ************************
 // 
 
+// We need to get points position per prim and store them into array
+// By using primpoints(geometry, primnum) function
+// Then access each points position
+// Get vector length by subtracting 1st point from 2nd point
+// i.e point0 - point1
+// we need to normalize the length by using normalize(vectorValue); function
+// normalize(point0 - point1);
+// There4
+int pts1[] = primpoints(0, 0) ;
+int pt11 = pts1[0] ;
+int pt12 = pts1[1] ;
+vector pos11 = point(0, "P", pt11) ;
+vector pos12 = point(0, "P", pt12) ;
+vector dir1 = normalize(pos12 - pos11) ;
+
+
+int pts2[] = primpoints(0, 1) ;
+int pt21 = pts2[0] ;
+int pt22 = pts2[1] ;
+vector pos21 = point(0, "P", pt21) ;
+vector pos22 = point(0, "P", pt22) ;
+vector dir2 = normalize(pos22 - pos21) ;
+
+vector dot = dot(dir1, dir2) ;
+
 
 
 
