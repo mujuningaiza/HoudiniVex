@@ -365,7 +365,7 @@ float dot = dot(normalize(dir1), dir2) ;
 float vlen = length(dir2) ;
 float h = sqrt(pow(vlen, 2) -pow(dot, 2)) ;
 
-float ang = -atan2(h, dot) ;
+float ang = atan2(h, dot) ;
 
 f@ang = degrees(ang) ;
 
@@ -373,15 +373,13 @@ vector xaxis = normalize(dir1) ;
 
 vector zaxis = cross(xaxis, normalize(dir2)) ;
 
-v@zaxis = zaxis;
-
 vector yaxis = normalize(cross(xaxis, zaxis)) ;
 
 int num = chi("num") ;
 
 for (int i = 0; i < num; i++)
 {
-    float sang = ang * i / (num - 1.0) ;
+    float sang = -ang * i / (num - 1.0) ;
     float x = cos(sang) ;
     float y = sin(sang) ;
 
