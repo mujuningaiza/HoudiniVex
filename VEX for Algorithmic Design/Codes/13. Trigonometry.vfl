@@ -341,7 +341,40 @@ float ang = atan2(h, dot) ;
 f@ang = degrees(ang) ;
 
 
-//
+// ************************ EXERCISE 7 - DRAW ARC BTN VECTORS ************************
+// We need 3 Axix because this is 3D arc (xyz)
+// We have x axis only, which is dir1
+// dir1 should be normalized to avoid weird result
+// So we need another virtual Z which we can calculate using cross product
+int pts1[] = primpoints(0, 0) ;
+int pt11 = pts1[0] ;
+int pt12 = pts1[1] ;
+vector pos11 = point(0, "P", pt11) ;
+vector pos12 = point(0, "P", pt12) ;
+vector dir1 = pos12 - pos11 ;
+
+
+int pts2[] = primpoints(0, 1) ;
+int pt21 = pts2[0] ;
+int pt22 = pts2[1] ;
+vector pos21 = point(0, "P", pt21) ;
+vector pos22 = point(0, "P", pt22) ;
+vector dir2 = pos22 - pos21 ;
+
+float dot = dot(normalize(dir1), dir2) ;
+float vlen = length(dir2) ;
+float h = sqrt(pow(vlen, 2) - pow(dot, 2)) ;
+
+float ang = atan2(h, dot) ;
+
+f@ang = degrees(ang) ;
+
+vector xaxis = normalize(dir1) ;
+
+vector zaxis = cross(xaxis, normalize(dir2)) ;
+
+v@zaxis = zaxis;
+
 
 
 
