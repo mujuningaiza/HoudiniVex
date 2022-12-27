@@ -25,7 +25,36 @@ vector4 val = set(0.0, 1.0, 2.0, 3.0);
 
 p@val = val ;
 
+// From those 4 numbers it's hard for someone to know which axis & angle information
+// There's function to create quaternion value in vex which is quaternion(angle, axis)
+// Always normalize vector when you want to use vector value for other transformation
+
+float ang = radians(chf("ang")) ;
+vector axis = normalize(chv("axis")) ;
+
+vector4 val = quaternion(ang, axis) ;
+p@val = val ;
+
+// ************************ ROTATION WITH QUATERNION ************************
 //
+float ang = radians(chf("ang")) ;
+vector axis = normalize(chv("axis")) ;
+
+vector4 quat = quaternion(ang, axis) ;
+
+@N = qrotate(quat, @N) ;
+
+// ************************ EXERCISE 1 - ROTATE OBJECT ************************
+
+vector axis = point(1, "P", 1) ;
+axis = normalize(axis) ;
+
+float ang = radians(chf("ang")) ;
+
+vector4 quat = quaternion(ang, axis) ;
+
+@P = qrotate(quat, @P) ;
+
 
 
 
