@@ -295,6 +295,9 @@ f@tanang = degrees(atan(f@sinval)) ;
 f@totalang = f@sinang + f@cosang + f@tanang ;
 
 // Although using these functions, you'll get limited information not the correct angle value
+// asin function might give you correct angle which range from 0 - 90 degrees
+// when goes to opposite side,  value start to decrease
+// 
 
 
 
