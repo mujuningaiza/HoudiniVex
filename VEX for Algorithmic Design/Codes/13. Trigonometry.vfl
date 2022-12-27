@@ -244,6 +244,25 @@ $FF/$FEND * 360 * n // Where n = multiplier for faster animation
 
 
 // ************************ SECANT, COSECANT & COTANGENT ************************
+// These function are not used frequently, and VEX doesn't have function for these
+// Theese are inverse of sine, cosine & tangent
+// Formulae is
+// secant = 1/(sin(sinVal));
+// cosecant = 1/(cos(cosVal));
+// cotangent = 1/(tan(tanVal));
+// Actually these are not even necessary to remember at all
+// Here is to demonstrate their use just in case you need to.
+
+float ang = radians(chf("ang")) ;
+
+f@secant = 1/sin(ang) ;
+f@cosecant = 1/cos(ang) ;
+f@cotangent = 1/tan(ang) ;
+// For sin/cos/tan you will get -1 0 1 but i inverse there's a chance that you'll get infinity numbers
+
+
+// ************************ INVERSE TRIGONOMETRY (To get angle) ************************
+//
 
 
 
