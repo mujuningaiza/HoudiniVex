@@ -243,5 +243,8 @@ detail("../nodeName", "scale", 0)
 $FF/$FEND * 360 * n // Where n = multiplier for faster animation
 
 
+// ************************ SECANT, COSECANT & COTANGENT ************************
+
+
 
 
