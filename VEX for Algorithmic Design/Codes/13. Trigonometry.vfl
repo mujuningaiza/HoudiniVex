@@ -297,6 +297,16 @@ f@totalang = f@sinang + f@cosang + f@tanang ;
 // Although using these functions, you'll get limited information not the correct angle value
 // asin function might give you correct angle which range from 0 - 90 degrees
 // when goes to opposite side,  value start to decrease
+// Fortunatuly there's another function which can estimate angle between 0 - 360 degrees (although goes up to 180)
+// The function is atan2 which require xy co-ordinates
+// From above example x is c and y is b
+
+f@tanang2 = degrees(atan2(b, c)) ;
+
+// atan2(y, x) ; function is pretty handy, you can use this to estimate angle between two vectors
+
+
+// ************************ EXERCISE 6 - ANGLE BTN TWO 3D VECTORS ************************
 // 
 
 
