@@ -103,7 +103,8 @@ XFORM_ZYX   5   // Rotate order Z, Y, X
 
 
 // ************************ QUATERNION TO EULER ************************
-// 
+// There's a time whe n yo uwant to access previous values from quaternion
+// You can convert quaternion values back to vectors
 vector angles = chv("angles") ;
 angles = radians(angles) ;
 
@@ -123,6 +124,52 @@ v@euler = degrees(euler) ;
 // Sometimes you won't get back exact values you used to will be reflecting the actual rotation angle
 // E.g 120.0 60.0 200.0 will give you -60.0, -240, 20.0
 // If you insert -60.0, -240, 20.0 into chv values the rotation will match
+
+// ************************ QUATERNION BLEND WITH SLERP ************************
+// For the first line we need the following attributes
+@N = {0,1,0} ;
+
+vector axis = {1,0,0};
+float ang = radians(chf("ang")) ;
+
+
+vector4 quat = quaternion(ang, axis) ;
+@N = qrotate(quat, @N) ;
+
+int pt = addpoint(0, @N) ;
+int line = addprim(0, "polyline", @ptnum, pt) ;
+
+setdetailattrib(0, "quat1", quat) ;
+
+// For the second line we need the following attributes
+@N = {0,1,0} ;
+
+vector axis = {0,0,1};
+float ang = radians(chf("ang")) ;
+
+
+vector4 quat = quaternion(ang, axis) ;
+@N = qrotate(quat, @N) ;
+
+int pt = addpoint(0, @N) ;
+int line = addprim(0, "polyline", @ptnum, pt) ;
+
+setdetailattrib(0, "quat2", quat) ;
+
+// Now we need to access above to quat1 & quat2 attributes from detail and use them for slerp fucntion
+vector4 quat1 = p@quat1 ;
+vector4 quat2 = p@quat2 ;
+
+vector norm = {0,1,0} ;
+vector4 quat3 = slerp(quat1, quat2, chf("bias")) ;
+norm = qrotate(quat3, norm) ;
+
+int pt1 = addpoint(0, set(0,0,0)) ;
+int pt2 = addpoint(0, norm) ;
+int line = addprim(0, "polyline", pt1, pt2) ;
+
+// Now you can see that line 3 is having smooth interpolation from one line to another
+// When you inspect carefully it's not a straight transition but rather a smooth arc
 
 
 
