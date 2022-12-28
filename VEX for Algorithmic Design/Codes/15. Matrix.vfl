@@ -145,7 +145,63 @@ f@det3 = det3 ;
 //  adg
 //  beh
 //  cfi
-//
+// The usage of Matrix Transpose is not obvious in basic transformation using matrix
+// But it's going to be more useful when you do complex transformation like projection
+// In this basic session we are not going to use transpose
+// but just remember what transpose is about, to understand the basic idea
+// In terms of calculation matrix transpose there's basic characteristics
+// When you have two matrix let's say A & B
+// A(Transpose) & B(Transpose) then multiply them together as AT*BT
+// It's equivalent to (A*B)Transpose
+// i.e
+// AT*BT = (A*B)T
+// Inside Houdini you can Transpose matrix using transpose(m); function
+matrix mat = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+4@mat = mat ;
+
+4@tmat = transpose(mat) ;
+
+// ************************ MATRIX MULTIPLICATION ************************
+// There's 3 types of multiplication for matrix
+//  1. m * scalar(float) value
+//  2. m * m
+//  3. m * vector
+// Both of them are important to know how it's done.
+
+// ************************ MULTIPLICATION WITH SCALAR ************************
+// m * scalar is straight forward that the matrix won't change it's order
+// as each value is multplied by scalar hence updating the value
+matrix mat = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+mat = mat * chf("num") ;
+
+4@mat = mat ;
+
+4@tmat = transpose(mat) ;
+
+
+// ************************ MULTIPLICATION WITH MATRIX ************************
+// This will be most essential calculation for matrix
+// For the geometrical purpose
+// The matrix contains a lot of transformation information
+// Foreample the ABC might have Translate|Rotate|Scale
+// When you do the multiplication it means that you're adding operation one by one
+// First you do transformation, then you do rotation then you do scaling
+// Thus meaning by changing order of operation like to BAC you kind get different result
+// Let's say that ABC is Translate Rotate Scale
+// i.e Translate the object, rotate it, finally scale it
+// But when you change the order to CBA
+// This will become Scale Rotate Translate
+// This in Geometrical modification means you're changing order of operation
+// Image showing the example is available at
+// https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
+
+
+
+
+
+// ************************ MULTIPLICATION WITH VECTOR ************************
 
 
 
