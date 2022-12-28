@@ -177,8 +177,11 @@ int line = addprim(0, "polyline", pt1, pt2) ;
 
 // ************************ EXERCISE 1 - ROTATIONAL ANIMATION ************************
 //
-//
-rand(detail("../foreach_begin1/", "iteration", 0) * 3.254) * 360
+//Use Expression on Transform node for both roatation xyz
+// and change seed value into prime number (3.254 that's a number to change)
+rand(detail("../foreach_count1/", "iteration", 0) * 3.254) * 360
+
+
 //
 vector roteuler = radians(chv("roteuler")) ;
 
@@ -191,6 +194,19 @@ setdetailattrib(0, "quat" + itoa(ite), quat) ;
 //
 
 int num = chi("num") ;
+
+float range = $FEND / float(num) ; // Range 0f 0 - 1
+float t = (@Frame % range) / range ; // Reamin & Range 0 t0 1
+int curnum = floor(@Frame / range) % num ; // Prevent from having last number so it reset back to 0
+int nextnum = (curnum + 1) % num ; // Prevent the last num so that it reset
+
+vector4 curquat = detail(1, "quat" + itoa(curnum)) ;
+vector4 nextquat = detail(1, "quat" + itoa(nextnum)) ;
+
+vector4 quat = slerp(curquat, nextquat, t) ;
+
+@P = qrotate(quat, @P) ;
+
 
 
 
