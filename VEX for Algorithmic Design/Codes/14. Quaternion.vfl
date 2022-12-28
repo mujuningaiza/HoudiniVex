@@ -70,5 +70,35 @@ vector4 quat = quaternion(ang, axis) ;
 @P = qrotate(quat, @P) ;
 
 
+// ************************ EULER TO QUATERNION ************************
+// In some cases you might want to rotate object not angle with axis
+// But use 3 different angle values for xyz which is currently used in transform node
+// There's a function to convert quaternion to euler
+// this must be considered hard to use as you need to consider rotation order
+
+// Create single point and create normal in X (or any)
+vector angles = chv("angles") ;
+angles = radians(angles) ;
+
+vector4 quat = eulertoquaternion(angles, XFORM_XYZ) ;
+
+@N = qrotate(quat, @N) ;
+
+// Sometimes you've to change rotation order on XFORM_XYZ
+// Below are available rotation order
+/*
+
+XFORM_XYZ   0   // Rotate order X, Y, Z
+XFORM_XZY   1   // Rotate order X, Z, Y
+XFORM_YXZ   2   // Rotate order Y, X, Z
+XFORM_YZX   3   // Rotate order Y, Z, X
+XFORM_ZXY   4   // Rotate order Z, X, Y
+XFORM_ZYX   5   // Rotate order Z, Y, X
+
+*/
+
+//
+
+
 
 
