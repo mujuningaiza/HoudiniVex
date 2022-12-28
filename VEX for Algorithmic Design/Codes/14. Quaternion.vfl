@@ -97,13 +97,16 @@ XFORM_YZX   3   // Rotate order Y, Z, X
 XFORM_ZXY   4   // Rotate order Z, X, Y
 XFORM_ZYX   5   // Rotate order Z, Y, X
 
+// These are available under math.h within
+// C:\Program Files\Side Effects Software\HoudiniVersion\houdini\vex\include
+
 */
 
 // It's suggested that you use normal quaternion instead of using euler
 
 
 // ************************ QUATERNION TO EULER ************************
-// There's a time whe n yo uwant to access previous values from quaternion
+// There's a time when you want to access previous values from quaternion
 // You can convert quaternion values back to vectors
 vector angles = chv("angles") ;
 angles = radians(angles) ;
@@ -169,9 +172,10 @@ int pt2 = addpoint(0, norm) ;
 int line = addprim(0, "polyline", pt1, pt2) ;
 
 // Now you can see that line 3 is having smooth interpolation from one line to another
-// When you inspect carefully it's not a straight transition but rather a smooth arc
+// When you inspect carefully it's not a linear translation but rather a smooth arc transition
 
 
+// ************************ EXERCISE 1 - ROTATIONAL ANIMATION ************************
 
 
 
