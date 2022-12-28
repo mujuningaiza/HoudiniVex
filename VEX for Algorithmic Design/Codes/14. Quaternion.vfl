@@ -198,7 +198,7 @@ int num = chi("num") ;
 // Modulus function for slerp 😒🤷‍♂️😉👻
 float range = $FEND / float(num) ; // Range 0f 0 - 1
 float t = (@Frame % range) / range ; // Remain & Range 0 t0 1
-int curnum = floor(@Frame / range) % num ; // Prevent from having last number so it reset back to 0
+int curnum = floor(@Frame / range) % num ; // Prevent from having last range so it reset back to 0
 int nextnum = (curnum + 1) % num ; // Prevent the last num so that it reset back to 0
 
 vector4 curquat = detail(1, "quat" + itoa(curnum)) ;
@@ -207,7 +207,10 @@ vector4 nextquat = detail(1, "quat" + itoa(nextnum)) ;
 vector4 quat = slerp(curquat, nextquat, t) ;
 
 @P = qrotate(quat, @P) ;
-//
+
+
+// ************************ ORIENT VECTOR WITH DIHEDRAL ************************
+//  
 
 
 
