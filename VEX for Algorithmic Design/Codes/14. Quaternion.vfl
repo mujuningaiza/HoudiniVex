@@ -223,18 +223,34 @@ vector4 quat = dihedral(pos1, pos2) ;
 @P = qrotate(quat, @P) ;
 
 
-// ************************ EXERCISE 2 - ANIAMTION WITH DIHEDRAL ************************
-// Create a single point using add node and upate it's position using the following
+// ************************ EXERCISE 2 - ANIMATION WITH DIHEDRAL ************************
+// Create a single point using add node and
+// Animate point position using the followings
 float ang = $PI * 2.0 * @Frame / $FEND ;
 float h = sin(ang) ;
-float rad = sqrt(1.0 - pow(h, 2)) ;
+float rad = sqrt(1.0 - pow(h, 2)) ; // Calculate Radius based on the sphere (pythograph theory)
 
-float ang2 = $PI * 2.0 * @Frame / $FEND * chi("num") ;
-vector pos = set(cos(ang2) * rad, h, sin(ang2) * rad) ;
+float ang2 = $PI * 2.0 * @Frame / $FEND * chi("num") ; // Create wave spiral count here
+vector pos = set(cos(ang2) * rad, h, sin(ang2) * rad) ; // Create point position
 @P = pos ;
+// From the above codes you could use copy to points to avoid wrangling
+// But.....................
+// Let's use vex to showcase the power of quaternion using dihedral() function
 
-//  uvsample(geometry, attr_name, uv_attr_name, uvw)
-// 
+// There's a function to sample attributes from geometry based on UVs
+// uvsample(geometry, attr_name, uv_attr_name, uvw)
+// vector norm = uvsample(2, "N", "P", pos) ;
+// Sample "N" attribute, "P" as Guide, and use point Pos to sample "N" value
+// This will be another wrangle
+// RubberToy|Point|Sphere this will be connection order on wrangle for dihedral
+vector pos = point(1, "P", 0) ;
+vector norm = uvsample(2, "N", "P", pos) ;
+
+vector4 quat = dihedral(set(0,1,0), norm) ;
+
+@P = qrotate(quat, @P) ;
+
+@P += pos ;
 
 
 
