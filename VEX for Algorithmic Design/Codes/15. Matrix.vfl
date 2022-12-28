@@ -65,7 +65,30 @@ matrix mat3 = ident() ;
 2@mat1 = mat1 ;
 3@mat2 = mat2 ;
 4@mat3 = mat3 ;
-//
+
+// ************************ DETERMINANT & INVERSE MATRIX ************************
+// These are special numbers which you can get from squre matrix
+// Determinant (det) is the float number calculated from square matrix
+// e.g for 2/2 is calculated as follows
+// a*d - b*c = det
+//One of the usage of determinant is to check whether the matrix has inverse of matrix or not
+// When the answer is 0 no inverse
+// when the answer is not equal to 0 then you might have inverse matrix
+
+// Calculating determing for 3/3 and 4/4
+// Iamge showing this is available at
+// https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
+// you must place same copy of matrix beside and do cross section 3 (add them together) then  - 3 counterclockwise (subtract them)
+// There4 will be
+// aei + bfg + cdh - hfa - idb - gec
+// Calculating 4/4 will be same like 3/3 (create copy and round them) and create equation like the above
+// Determinant can be easily calculated in Houdini using vex function
+// determinant(m); is the function and m represent matrix type
+matrix mat = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+float det = determinant(mat) ;
+
+f@det = det ;
 
 
 
