@@ -55,6 +55,19 @@ vector4 quat = quaternion(ang, axis) ;
 
 @P = qrotate(quat, @P) ;
 
+// Using quaternion(angle, axis) is a basic setup creating vector4 value for the rotation
+// And use qrotate to the object.
+// There's another way to rotate object using matrix, but taht's another lesson for the day
+// And there's some specific benefits using quaternion over matrix for the rotation
+
+// ************************ EXERCISE 2 - SPIRAL ROTATION ************************
+// Create line on x or z axis and use @ptnum as increment value for ang
+// Let the axis be y for the sake of this exersise
+vector axis = {0,1,0} ;
+float ang = @ptnum * radians(chf("ang")) ;
+
+vector4 quat = quaternion(ang, axis) ;
+@P = qrotate(quat, @P) ;
 
 
 
