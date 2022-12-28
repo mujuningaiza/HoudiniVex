@@ -175,7 +175,7 @@ int line = addprim(0, "polyline", pt1, pt2) ;
 // When you inspect carefully it's not a linear translation but rather a smooth arc transition
 
 
-// ************************ EXERCISE 1 - ROTATIONAL ANIMATION ************************
+// ************************ EXERCISE 3 - ROTATIONAL ANIMATION ************************
 //
 //Use Expression on Transform node for both roatation xyz
 // and change seed value into prime number (3.254 that's a number to change)
@@ -221,6 +221,10 @@ vector pos2 = point(2, "P", 1) ;
 vector4 quat = dihedral(pos1, pos2) ;
 
 @P = qrotate(quat, @P) ;
+
+
+// ************************ EXERCISE 2 - ANIAMTION WITH DIHEDRAL ************************
+// 
 
 
 
