@@ -224,6 +224,16 @@ vector4 quat = dihedral(pos1, pos2) ;
 
 
 // ************************ EXERCISE 2 - ANIAMTION WITH DIHEDRAL ************************
+// Create a single point using add node and upate it's position using the following
+float ang = $PI * 2.0 * @Frame / $FEND ;
+float h = sin(ang) ;
+float rad = sqrt(1.0 - pow(h, 2)) ;
+
+float ang2 = $PI * 2.0 * @Frame / $FEND * chi("num") ;
+vector pos = set(cos(ang2) * rad, h, sin(ang2) * rad) ;
+@P = pos ;
+
+//  uvsample(geometry, attr_name, uv_attr_name, uvw)
 // 
 
 
