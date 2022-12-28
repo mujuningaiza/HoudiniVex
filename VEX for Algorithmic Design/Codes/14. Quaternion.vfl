@@ -82,6 +82,8 @@ angles = radians(angles) ;
 
 vector4 quat = eulertoquaternion(angles, XFORM_XYZ) ;
 
+p@quat = quat ;
+
 @N = qrotate(quat, @N) ;
 
 // Sometimes you've to change rotation order on XFORM_XYZ
@@ -97,7 +99,32 @@ XFORM_ZYX   5   // Rotate order Z, Y, X
 
 */
 
-//
+// It's suggested that you use normal quaternion instead of using euler
+
+
+// ************************ QUATERNION TO EULER ************************
+// 
+vector angles = chv("angles") ;
+angles = radians(angles) ;
+
+vector4 quat = eulertoquaternion(angles, XFORM_XYZ) ;
+
+p@quat = quat ;
+
+@N = qrotate(quat, @N) ;
+// Access the above p@quat in another wrangle
+// Then convert it to euler using quaterniontoeuler(orient, order) function
+// So you need to remember rotation order you're converting from
+// Remember to convert back radians to degrees
+vector4 quat = p@quat ;
+vector euler = quaterniontoeuler(quat, XFORM_XYZ);
+
+v@euler = degrees(euler) ;
+// Sometimes you won't get back exact values you used to will be reflecting the actual rotation angle
+// E.g 120.0 60.0 200.0 will give you -60.0, -240, 20.0
+// If you insert -60.0, -240, 20.0 into chv values the rotation will match
+
+
 
 
 
