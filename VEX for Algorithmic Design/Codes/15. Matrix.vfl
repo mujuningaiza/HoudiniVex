@@ -56,6 +56,16 @@ matrix mat4 = {{1,2,3,4},{5,6,7,8},{9,10,11,12},{13,14,15,16}} ;
 // Meaning 2/2, 3/3 & 4/4
 // Image explaining this is available here
 // https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
+// ident(); is the function to create identity
+
+matrix2 mat1 = ident() ;
+matrix3 mat2 = ident() ;
+matrix mat3 = ident() ;
+
+2@mat1 = mat1 ;
+3@mat2 = mat2 ;
+4@mat3 = mat3 ;
+//
 
 
 
