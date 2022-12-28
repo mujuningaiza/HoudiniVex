@@ -97,18 +97,55 @@ f@det2 = det2 ;
 // After inverting you need to multiply oroginal matrix with iverse matrix and see if you can get same identity
 // Therefore
 matrix mat = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
-matrix imat = invert(mat)
-
-
-matrix mat2 = set(set(3,1,3,4), set(1,5,2,6), set(4,3,7,2), set(5,8,3,2)) ;
+matrix imat = invert(mat) ;
 
 float det = determinant(mat) ;
+
+matrix mat2 = set(set(3,1,3,4), set(1,5,2,6), set(4,3,7,2), set(5,8,3,2)) ;
+matrix imat2 = invert(mat2) ;
+
 float det2 = determinant(mat2) ;
+
 
 f@det = det ;
 f@det2 = det2 ;
 
 matrix cmat = mat * imat ;
+4@cmat = cmat ;
+
+matrix cmat2 = mat2 * imat2 ;
+4@cmat2 = cmat2 ;
+
+float det3 = determinant(cmat2) ;
+f@det3 = det3 ;
+// When you get values in - like -2.98023e-08 this is closer to 0
+// Meaning you'll get identity 0f 1 per column
+// This will validate that the inverse of matrix is true.
+
+// When you're going to use matrix inside Houdini, you'll be using prepared functions
+// Like translate, rotate & scale
+// You don't need to care about determinant or inverse matrix
+// But if you get used more to Matrix process/calculation
+// Knowing how determinant is being calculated,
+// why you can use this for, is pretty important
+// And actually for there's much information you can get from matrix
+// But for the basics let's stick to determine
+// if the matrix has the inverse or not
+
+
+// ************************ TRANSPOSE MATRIX ************************
+// Another uses of matrix is Transpose
+// When Matrix is Transformed is M is denoted with T
+// Forexample the row will become arranged in columns (i.e = switched)
+// i.e
+//  abc
+//  def
+//  ghi
+// The above when Transformed will become
+//  adg
+//  beh
+//  cfi
+//
 
 
 
