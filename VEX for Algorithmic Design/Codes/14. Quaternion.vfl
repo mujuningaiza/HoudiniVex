@@ -210,7 +210,17 @@ vector4 quat = slerp(curquat, nextquat, t) ;
 
 
 // ************************ ORIENT VECTOR WITH DIHEDRAL ************************
-//  
+//  dihedral is another function which is used to orient one vector to another
+// Create two lines one pointing in y another in x
+// Retrieve vector value for 2nd (last) point on the 1st line
+// As well as vector value for 2nd (last) point on the 2nd line
+// the use dihedral function to create quaternion values
+vector pos1 = point(1, "P", 1) ;
+vector pos2 = point(2, "P", 1) ;
+
+vector4 quat = dihedral(pos1, pos2) ;
+
+@P = qrotate(quat, @P) ;
 
 
 
