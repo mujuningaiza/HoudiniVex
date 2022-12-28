@@ -176,7 +176,21 @@ int line = addprim(0, "polyline", pt1, pt2) ;
 
 
 // ************************ EXERCISE 1 - ROTATIONAL ANIMATION ************************
+//
+//
+rand(detail("../foreach_begin1/", "iteration", 0) * 3.254) * 360
+//
+vector roteuler = radians(chv("roteuler")) ;
 
+vector4 quat = eulertoquaternion(roteuler, XFORM_XYZ) ;
+int ite = detail(1, "iteration") ;
+
+setdetailattrib(0, "quat" + itoa(ite), quat) ;
+
+//
+//
+
+int num = chi("num") ;
 
 
 
