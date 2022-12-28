@@ -3,6 +3,9 @@
 // ************************ Basic Transformation ************************
 // Matrix is a 2D grid which contains sets of data
 // In most cases you use 2 by 2 matrix, you don't use 3 by 3 matrix or 2 by 3
+
+
+// ************************ MATRIX TYPES ************************
 // In Houdini there's 3 mainly types of matrix
 // 2 by 2 which is known as square, 3 by 3 and 4 by 4
 // The most used matrix in 3D Graphics is 4 by 4 matrix which you have 4 rows and 4 colums.
