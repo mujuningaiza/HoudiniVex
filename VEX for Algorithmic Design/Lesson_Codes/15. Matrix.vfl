@@ -213,7 +213,34 @@ matrix mat4 = mat2 * mat1 ;
 // When you multiply identity matrix, the result you get is that matrix identity won't change
 // When you want to do transformation matrix you create identity matrix and do multplication
 // to build complex transformation
-// 
+matrix mat1 = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+matrix mat2 = ident() ;
+
+matrix mat3 = mat1 * mat2 ;
+
+matrix mat4 = mat2 * mat1 ;
+
+4@mat3 = mat3 ;
+4@mat4 = mat4 ;
+// The above result will be the same for foth mat3 & mat4 
+
+// ******************** MULTIPLICATION WITH TRANSPOSE MATRIX ********************
+// AT * BT = (B*A)T
+matrix mat1 = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+matrix mat2 = set(set(16,15,14,13),set(12,11,10,9),set(8,7,6,5),set(4,3,2,1)) ;
+
+matrix mat3 = transpose(mat1) * transpose(mat2) ;
+
+matrix mat4 = transpose(mat2 * mat1) ;
+
+4@mat3 = mat3 ;
+4@mat4 = mat4 ;
+// The above result will show that the result is same
+// You're not going to use this rule that much for the basic transformation
+// This is a rule to show you that kind of this rule exist
+// But for practice you can ignore this for now. 
 
 
 
