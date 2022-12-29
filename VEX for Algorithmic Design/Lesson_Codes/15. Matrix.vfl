@@ -345,7 +345,8 @@ scale(mat, scale) ;
 
 
 // ************************************************* ROTATION MATRIX *************************************************
-// That's when matrix start to make a sense
+// That's when matrix start to make a sense other than scaling or translation
+// A good thing with matrix is that you can combine translating, scaling and rotation.
 
 
 
