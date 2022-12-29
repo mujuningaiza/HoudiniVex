@@ -285,7 +285,14 @@ matrix mat4 = transpose(mat2 * mat1) ;
 // ax + by + cz
 // dx + ey + fz
 // gx + hy + iz
-//
+// When you do transformation in other languages, the order of multiplication matter
+// You've to remember the rule in which language you're using in order to do the correct transformation
+// In Houdini Row based vector is used
+// Vector on Left and Matrix in Right side
+// When you multiply vector with 4 by 4 matrix
+// vector will be like xyz1 0r 0
+// When it 4th value is 1 then it's position and when it's 0 then it's direction
+// In Houdini you can multiply vector 3 without having 4th number with 4 by 4 matrix
 
 
 
