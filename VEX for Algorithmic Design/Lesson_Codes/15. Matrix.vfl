@@ -196,8 +196,24 @@ mat = mat * chf("num") ;
 // This in Geometrical modification means you're changing order of operation
 // Image showing the example is available at
 // https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
+// In Houdini there's square matrix, so let's do the math inside Houdini for 4 by 4 matrix
+matrix mat1 = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+matrix mat2 = set(set(16,15,14,13),set(12,11,10,9),set(8,7,6,5),set(4,3,2,1)) ;
+
+matrix mat3 = mat1 * mat2 ;
+
+matrix mat4 = mat2 * mat1 ;
+
+4@mat3 = mat3 ;
+4@mat4 = mat4 ;
 
 
+// ******************** MULTIPLICATION WITH IDENTITY MATRIX ********************
+// When you multiply identity matrix, the result you get is that matrix identity won't change
+// When you want to do transformation matrix you create identity matrix and do multplication
+// to build complex transformation
+// 
 
 
 
