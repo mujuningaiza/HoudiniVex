@@ -328,7 +328,8 @@ translate(mat, move) ;
 @P = @P * mat ;
 // Above we're using much lines of code, we could even do
 @P = @P = move;
-// translate start to make a sense when you're having other a lot of other transform are being combined
+// translate start to make a sense when you're having a lot of other transform that are being combined
+//
 
 
 
