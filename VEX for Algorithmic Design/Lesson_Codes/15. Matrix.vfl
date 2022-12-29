@@ -293,6 +293,25 @@ matrix mat4 = transpose(mat2 * mat1) ;
 // vector will be like xyz1 0r 0
 // When it 4th value is 1 then it's position and when it's 0 then it's direction
 // In Houdini you can multiply vector 3 without having 4th number with 4 by 4 matrix
+// The order doesn't matter when multiplying
+// to do the same transformations for the vectors
+vector v = set(1,2,3) ;
+
+matrix mat = set(set(1,2,3,4),set(5,6,7,8),set(9,10,11,12),set(13,14,15,16)) ;
+
+vector v1 = v * mat ;
+vector v2 = mat * v ;
+
+v@v1 = v1 ;
+v@v2 = v2 ;
+// In theory when you change the order result will be different, but in Houdini is the same result
+// Since the purpose of matrix is to transform the co-ordinates most of the time
+// ******************************************************************************************************************************************
+// That's all for basics of matrix
+// ******************************************************************************************************************************************
+
+// ************************ TRANSLATION MATRIX ************************
+// 
 
 
 
