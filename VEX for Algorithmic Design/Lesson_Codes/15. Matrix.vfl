@@ -316,9 +316,20 @@ v@v2 = v2 ;
 // to translate the point to another co-ordinate
 // Image showing this is available at
 // https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
+// When you want to use matrix for translation
+// translate (matrix, vector); will be used, there4 matrix will be updated
+// and using matrix to move points you'll multiply current position with matrix
+// You start with identity matrix for basic transform
+// i.e
+vector move = chv("move") ;
+matrix mat = ident() ;
+translate(mat, move) ;
 
+@P = @P * mat ;
+// Above we're using much lines of code, we could even do
+@P = @P = move;
+// translate start to make a sense when you're having other a lot of other transform are being combined
 
-//
 
 
 
