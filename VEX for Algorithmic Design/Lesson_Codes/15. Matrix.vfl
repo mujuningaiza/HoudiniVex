@@ -329,7 +329,10 @@ translate(mat, move) ;
 // Above we're using much lines of code, we could even do
 @P = @P = move;
 // translate start to make a sense when you're having a lot of other transform that are being combined
-//
+// When you're having multiple transformation matrix, using matrix multiplication with vector start to make sense
+
+// ************************************************* SCALE MATRIX *************************************************
+// 
 
 
 
