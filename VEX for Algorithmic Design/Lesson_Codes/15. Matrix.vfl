@@ -332,7 +332,20 @@ translate(mat, move) ;
 // When you're having multiple transformation matrix, using matrix multiplication with vector start to make sense
 
 // ************************************************* SCALE MATRIX *************************************************
-// 
+// The matrix operation for scaling will act like on translate
+// Same like adding vector
+// Very useful for multiple transformation matrix
+// scale(matrix, vector); is the function used for matrix scaling
+vector scale = chv("scale") ;
+matrix mat = ident() ;
+
+scale(mat, scale) ;
+
+@P = @P * mat ;
+
+
+// ************************************************* ROTATION MATRIX *************************************************
+// That's when matrix start to make a sense
 
 
 
