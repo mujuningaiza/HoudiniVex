@@ -258,12 +258,34 @@ matrix mat4 = transpose(mat2 * mat1) ;
 // For example vector is (xyz) and matrix is(abc def ghi)
 // The equation will be like the following
 //  xyz
+// multiply by
 //  abc
 //  def
 //  ghi
 // When the above vector is multiplied with 3/3 matrix
 // the equation will be like
 // ax + dy + gz, bx+ by + hz, cx + fy + iz
+// The result will still be in form of xyz
+// but when you change the order and you do 3 by 3 * 1 by 3
+// the result wil be 1 by 3
+// i.e
+// So when
+//  abc
+//  def
+//  ghi
+// multiplied by
+//      x
+//      y
+//      z
+// The result will be 1 by 3
+//      x
+//      y
+//      z
+// Equation will be like
+// ax + by + cz
+// dx + ey + fz
+// gx + hy + iz
+//
 
 
 
