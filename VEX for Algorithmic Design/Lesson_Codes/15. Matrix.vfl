@@ -361,6 +361,44 @@ rotate(mat, ang, axis) ;
 
 
 // ************************ COMBINE TRANSFORMATION MATRIX ************************
+matrix mat = ident() ;
+
+float ang = radians(chf("ang")) ;
+
+vector axis = set(0,1,0);
+
+vector scale = set(chf("scale"), 1, 1) ;
+vector move = set(chf("move"), 0,0) ;
+
+scale(mat, scale) ;
+rotate(mat, ang, axis) ;
+translate(mat, move) ;
+
+@P *= mat ;
+// If you change the order of operation, the result will be different
+// And that's what we're going to tackle next.
+
+// ************************ MAKE TRANSFORM VEX FUNCTION ************************
+// This is based on changing order of operation.
+// Use maketransform(trs, xyz, t, r, s); vex function
+// rotation orde (xyz) can be seen here
+// C:\Program Files\Side Effects Software\Houdini version\houdini\vex\include\math.h
+// when you open math.h you'll see trans/scale/rotate order 0-5 and rotation order 0-5
+// when using maketransform(trs, xyz, t, r, s);
+// r is rotation angle in vectors & should be in degrees not radians
+
+matrix mat = ident() ;
+
+float ang = chf("ang") ;
+
+vector axis = set(0,ang,0);
+
+vector scale = set(chf("scale"), 1, 1) ;
+vector move = set(chf("move"), 0,0) ;
+
+
+
+@P *= mat ;
 //
 
 
