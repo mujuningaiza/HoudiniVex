@@ -385,6 +385,7 @@ translate(mat, move) ;
 // C:\Program Files\Side Effects Software\Houdini version\houdini\vex\include\math.h
 // when you open math.h you'll see trans/scale/rotate order 0-5 and rotation order 0-5
 // when using maketransform(trs, xyz, t, r, s);
+// t, r, s all are vectors
 // r is rotation angle in vectors & should be in degrees not radians
 // trs & xys can be switched from 0-5, there4 you can make parameter for these.
 
