@@ -386,6 +386,7 @@ translate(mat, move) ;
 // when you open math.h you'll see trans/scale/rotate order 0-5 and rotation order 0-5
 // when using maketransform(trs, xyz, t, r, s);
 // r is rotation angle in vectors & should be in degrees not radians
+// trs & xys can be switched from 0-5, there4 you can make parameter for these.
 
 matrix mat = ident() ;
 
@@ -396,7 +397,8 @@ vector axis = set(0,ang,0);
 vector scale = set(chf("scale"), 1, 1) ;
 vector move = set(chf("move"), 0,0) ;
 
-
+int trs = chi("trs") ;
+int xyz = chi("xyz") ;
 
 @P *= mat ;
 //
