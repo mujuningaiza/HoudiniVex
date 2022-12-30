@@ -388,7 +388,7 @@ translate(mat, move) ;
 // t, r, s all are vectors
 // r is rotation angle in vectors & should be in degrees not radians
 // trs & xys can be switched from 0-5, there4 you can make parameter for these.
-// When you use maketransform(trs, xyz, t, r, s); the output will be matrix 
+// When you use maketransform(trs, xyz, t, r, s); VEX function, the output will be matrix 
 float ang = chf("ang") ;
 
 vector rotate = set(0,ang,0);
@@ -407,6 +407,27 @@ matrix mat = maketransform(trs, xyz, move, rotate, scale) ;
 // ************************ cracktransform VEX FUNCTION ************************
 // Sometimes you need to deconstruct/break matrix transformation you've created in VEX
 // back again into vectors like translation/rotation/scale
+// you can store matrix attribute if you want to access it from another wrangle
+// when you want to use cracktransform(trs, xyz, pivot, xform, t, r, s) VEX function
+// cracktransform(trs, xyz, pivot, xform, t, r, s) xform will be matrix
+
+int trs = chi("trs") ;
+int xyz = chi("xyz") ;
+
+vector t, r, s ;
+
+cracktransform(trs, xyz, set(0,0,0), 4@mat, t, r, s) ;
+
+v@t = t ;
+v@r = r ;
+v@s = s ;
+// Note that, when you want to crack transforms you should know
+// What order transform & rotation has been made
+// If you don't know about the order,  it's not possible to crack transformation.
+
+
+// ************************ EXERCISE 1 - BASIC TRANSFORMATION ************************
+// 
 
 
 
