@@ -378,7 +378,7 @@ translate(mat, move) ;
 // If you change the order of operation, the result will be different
 // And that's what we're going to tackle next.
 
-// ************************ MAKE TRANSFORM VEX FUNCTION ************************
+// ************************ maketransform VEX FUNCTION ************************
 // This is based on changing order of operation.
 // Use maketransform(trs, xyz, t, r, s); vex function
 // rotation orde (xyz) can be seen here
@@ -402,7 +402,9 @@ int xyz = chi("xyz") ;
 matrix mat = maketransform(trs, xyz, move, rotate, scale) ;
 
 @P *= mat ;
-//
+
+
+// ************************ cracktransform VEX FUNCTION ************************
 
 
 
