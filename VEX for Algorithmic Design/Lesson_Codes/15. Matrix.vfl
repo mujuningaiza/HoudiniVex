@@ -444,7 +444,32 @@ rotate(mat, ang, set(0,0,1)) ;
 
 
 // ************************ EXERCISE 2 - TWISTING AND BENDING ************************
-// 
+float boxheight = chf("box_height") ;
+float bendang = chf("bend_ang") * $PI ; // Make bend angle go to 360 but in radians (π)
+float twistang = chf("twist_ang") ; // Twist angle for points rotation
+float bendrad = chf("bend_rad") ; // Bend radius for moving object and leave the pivot at center
+
+matrix mat = ident() ; // Create Identity matrix
+
+float tang = fit(@P.y, -boxheight * 0.5, boxheight * 0.5, 0.0, twistang) ;
+tang += $PI * 2 * @Frame / $FEND * chf("bend_multplier") ;
+rotate(mat, tang, set(0,1,0)) ;
+
+float scale = max(sin(fit(@P.y, -boxheight * 0.5, boxheight * 0.5, 0.0, $PI)), 0.01) ;
+scale(mat, set(scale, 1, scale)) ;
+
+translate(mat, set(-bendrad, 0, 0)) ;
+
+float bang = fit(@P.y, -boxheight * 0.5, boxheight * 0.5, 0.0, bendang) ;
+bang += $PI * 2 * @Frame / $FEND ;
+
+rotate(mat, -bang, set(0,0,1)) ;
+
+@P *= mat ;
+
+
+// ************************ EXERCISE 3 - INVERSE TRANSFORMATION ************************
+//
 
 
 
