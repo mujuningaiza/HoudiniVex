@@ -441,7 +441,10 @@ translate(mat, set(rad, 0, 0)) ;
 rotate(mat, ang, set(0,0,1)) ;
 
 @P *= mat ;
-//
+
+
+// ************************ EXERCISE 2 - TWISTING AND BENDING ************************
+// 
 
 
 
