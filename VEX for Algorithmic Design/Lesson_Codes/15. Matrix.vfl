@@ -405,6 +405,7 @@ matrix mat = maketransform(trs, xyz, move, rotate, scale) ;
 
 
 // ************************ cracktransform VEX FUNCTION ************************
+// Sometimes you need to deconstruct matrix transformation you've created in VEX
 
 
 
