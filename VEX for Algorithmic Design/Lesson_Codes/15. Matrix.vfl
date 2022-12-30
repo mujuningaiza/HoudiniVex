@@ -427,6 +427,20 @@ v@s = s ;
 
 
 // ************************ EXERCISE 1 - BASIC TRANSFORMATION ************************
+float rad = chf("rad") ;
+float ang = radians(chf("ang")) ;
+
+float size = cos(ang * 4) ;
+size = fit(size, -1, 1, 1.0, 3.0) ;
+
+matrix mat = ident() ;
+
+translate(mat, set(0.5, 0,0)) ;
+scale(mat, set(size, 1, 1)) ;
+translate(mat, set(rad, 0, 0)) ;
+rotate(mat, ang, set(0,0,1)) ;
+
+@P *= mat ;
 //
 
 
