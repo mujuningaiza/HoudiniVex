@@ -347,6 +347,21 @@ scale(mat, scale) ;
 // ************************************************* ROTATION MATRIX *************************************************
 // That's when matrix start to make a sense other than scaling or translation
 // A good thing with matrix is that you can combine translating, scaling and rotation.
+// Create object like a box and line
+// use line axis(from 2nd point) to rotate the object
+vector axis = normalize(point(1, "P", 1)) ;
+
+float ang = radians(chf("ang")) ;
+
+matrix mat = ident();
+rotate(mat, ang, axis) ;
+
+@P = @P * mat ;
+
+
+
+// ************************ COMBINE TRANSFORMATION MATRIX ************************
+//
 
 
 
