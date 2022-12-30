@@ -388,18 +388,18 @@ translate(mat, move) ;
 // t, r, s all are vectors
 // r is rotation angle in vectors & should be in degrees not radians
 // trs & xys can be switched from 0-5, there4 you can make parameter for these.
-
-matrix mat = ident() ;
-
+// When you use maketransform(trs, xyz, t, r, s); the output will be matrix 
 float ang = chf("ang") ;
 
-vector axis = set(0,ang,0);
+vector rotate = set(0,ang,0);
 
 vector scale = set(chf("scale"), 1, 1) ;
 vector move = set(chf("move"), 0,0) ;
 
 int trs = chi("trs") ;
 int xyz = chi("xyz") ;
+
+matrix mat = maketransform(trs, xyz, move, rotate, scale) ;
 
 @P *= mat ;
 //
