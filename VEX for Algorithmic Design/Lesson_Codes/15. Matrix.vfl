@@ -484,7 +484,14 @@ matrix imat = invert(mat) ;
 
 
 // ************************ dihedral VEX FUNCTION ************************
-//
+// Using dihedral VEX function it can output either quaternion or matrix 3 by 3
+// which you can use to change direction of the object to another direction/position
+vector dir = normalize(point(1, "P", 1)) ;
+vector tdir = normalize(point(2, "P", 1)) ;
+
+matrix3 mat = dihedral(dir, tdir) ;
+
+@P *= mat ;
 
 
 
