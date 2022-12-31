@@ -470,7 +470,7 @@ rotate(mat, -bang, set(0,0,1)) ;
 4@mat = mat ;
 
 // ************************ EXERCISE 3 - INVERSE TRANSFORMATION ************************
-// Sometimes you need to reverse back points where they were befor using matrix transformation.
+// Sometimes you need to reverse back to oroginal shape.
 // You need to invert matrix using invert(m); VEX function in Houdini
 // Store matrix attribute so as you can access it later on another wrangle
 // 4@mat = mat ; did that above
