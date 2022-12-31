@@ -492,6 +492,7 @@ vector tdir = normalize(point(2, "P", 1)) ;
 matrix3 mat = dihedral(dir, tdir) ;
 
 @P *= mat ;
+// This was used in quaternion as well.
 
 
 
