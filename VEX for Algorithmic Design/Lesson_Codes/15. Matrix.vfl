@@ -514,13 +514,42 @@ matrix3 mat = lookat(from, to, roll);
 // But............................
 // With instance function you can use matrix to crack transform and use that info
 // to create interesting animation based on matrix using slerp function
- vector pos = point(1, "P", 0) ;
- vector norm = point(1, "N", 0) ;
- vector scale = set(1.0, 1.0, abs(pos.y) + 0.5 ) ;
+vector pos = point(1, "P", 0) ;
+vector norm = point(1, "N", 0) ;
+vector scale = set(1.0, 1.0, abs(pos.y) + 0.5 ) ;
 
  matrix mat = instance(pos, norm, scale);
  @P *= mat ;
  // Awesome method of copying when you need to do amazing things
+
+ // ************************ EXERCISE 4 - MATRIX INTERPOLATION ************************
+ // Using the above example we can do matrix interpolation using matrix above by deconstructing it.
+ // Because rotation need to be smoother we'll use quaternion not using vector rotation
+vector pos = point(1, "P", 0) ;
+vector norm = point(1, "N", 0) ;
+vector scale = set(1.0, 1.0, abs(pos.y) + 0.5 ) ;
+
+matrix mat = instance(pos, norm, scale);
+
+
+vector t,r,s ;
+cracktransform(0, 0, set(0,0,0), mat, t, r, s) ;
+
+float lerpval = chf("lerp_val") ;
+
+vector sl = lerp(set(1,1,1), s, lerpval) ;
+vector tl = lerp(set(0,0,0), t, lerpval) ;
+vector4 q = eulertoquaternion(radians(r), 0) ;
+vector4 ql = slerp(quaternion(set(0,0,0)), q, lerpval) ;
+vector rl = quaterniontoeuler(ql, 0) ;
+
+matrix lmat = ident() ;
+scale(lmat, sl) ;
+rotate(lmat, rl, 0) ;
+translate(lmat, tl) ;
+
+@P *= lmat;
+//
 
 
 
