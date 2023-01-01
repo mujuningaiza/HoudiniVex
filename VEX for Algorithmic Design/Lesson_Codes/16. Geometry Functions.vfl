@@ -70,6 +70,7 @@ int poly = addprim(0, "poly", pt1, pt2, pt3) ;
 
 
 // ******************************* CREATE CONE POLYGON ***********************************
+// We use poly to create polygon
 int num = chi("num") ;
 float ang = chf("ang") * $PI * 2.0 ;
 float rad = chf("rad") ;
@@ -105,6 +106,30 @@ for(int i = 0; i < len(pts); i++)
 
 
 // ******************************* CREATE LINE ***********************************
+// We use polyline for curves, but poly will create primitive
+int pt1 = addpoint(0, set(-1.0, chf("h1"), 0.0)) ;
+int pt2 = addpoint(0, set(1.0, chf("h2"), 0.0)) ;
+
+int line = addprim(0, "polyline", pt1, pt2) ;
+
+// We can use for loop as well
+int num = chi("num") ;
+float distx = chf("x") ;
+
+int pts[] ;
+
+for(int i = 0; i < num; i++)
+{
+    float x = distx * i ;
+    
+    vector pos = set(x,0,0) ;
+    
+    int pt = addpoint(0, pos) ;
+    push(pts, i) ;
+    
+    int poly = addprim(0, "polyline", pts[i], pts[i + 1]) ;
+}
+
 //
 
 
