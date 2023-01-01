@@ -17,6 +17,59 @@ Knowing these essentils are pretty essential, that's what we'll discuss with som
 
 
 // ******************************* CREATE SINGLE POINT ***********************************
+int pt = addpoint(0, set(0,0,0)) ;
+
+// ******************************* CREATE SPIRAL POINTS ***********************************
+float ang = chf("ang") * $PI ;
+float dist = chf("dist") ;
+int num = chi("num") ;
+
+for(int i = 0; i < num; i++)
+{
+    float x = sin(ang * i) ;
+    float y = i * dist ;
+    float z = cos(ang * i) ;
+    vector pos = set(x, y, z) ;
+    
+    int pt = addpoint(0, pos) ;
+}
+
+// ******************************* CREATE TRIANGLE POLYGON ***********************************
+// 
+/*
+
+int num = chi("num") ;
+float ang = chf("ang") * $PI * 2.0 ;
+float rad = chf("rad") ;
+float height = chf("height") ;
+
+int pts[] = array() ;
+
+for (int i = 0; i < num; i++)
+{
+    float dist = ang / num ;
+    float x = sin(i * dist) ;
+    float y = height * i ;
+    float z = cos(i * dist) ;
+
+    vector pos = set(x, y, z) ;
+    int pt = addpoint(0, pos) ;
+    push(pts, i) ;
+    
+    int poly = addprim(0, "poly", pts[i], pts[i + 1]) ;
+}
+*/
+
+float ang = chf("ang") * $PI * 2.0 ;
+
+int pt1 = addpoint(0, set(cos(ang), 0, sin(ang))) ;
+int pt2 = addpoint(0, set(cos(ang + radians(120)), 0, sin(ang + radians(120)))) ;
+int pt3 = addpoint(0, set(cos(ang + radians(240)), 0, sin(ang + radians(240)))) ;
+
+int poly = addprim(0, "poly", pt1, pt2, pt3) ;
+
+
+// ******************************* CREATE CONE POLYGON ***********************************
 // 
 
 
