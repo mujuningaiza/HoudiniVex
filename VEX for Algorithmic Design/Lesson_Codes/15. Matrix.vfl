@@ -486,6 +486,7 @@ matrix imat = invert(mat) ;
 // ************************ dihedral VEX FUNCTION ************************
 // Using dihedral VEX function it can output either quaternion or matrix 3 by 3
 // which you can use to change direction of the object to another direction/position
+// dihedral(dir1, dir2) ; dir1 will be original position, dir2 will be targeted position
 vector dir = normalize(point(1, "P", 1)) ;
 vector tdir = normalize(point(2, "P", 1)) ;
 
@@ -493,6 +494,17 @@ matrix3 mat = dihedral(dir, tdir) ;
 
 @P *= mat ;
 // This was used in quaternion as well.
+
+
+// ************************ lookat VEX FUNCTION ************************
+// lookat(from, to); Computes a rotation matrix or angles to orient the negative z-axis
+// along the vector (to-from) under the transformation.
+vector from = set(0,0,0) ;
+vector to = point(1, "P", 0) ;
+
+float roll = radians(chf("roll")) ;
+matrix3 mat = lookat(from, to, roll);
+// Useful for creating awesome rotations.
 
 
 
