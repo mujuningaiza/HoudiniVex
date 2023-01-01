@@ -70,7 +70,42 @@ int poly = addprim(0, "poly", pt1, pt2, pt3) ;
 
 
 // ******************************* CREATE CONE POLYGON ***********************************
-// 
+int num = chi("num") ;
+float ang = chf("ang") * $PI * 2.0 ;
+float rad = chf("rad") ;
+float height = chf("height") ;
+
+int pts[] ;
+
+for (int i = 0; i < num; i++)
+{
+    float dist = ang / num * i ;
+    float x = cos(dist) * rad ;
+    float y = height * i ;
+    float z = sin(dist) * rad ;
+
+    vector pos = set(x, 0, z) ;
+    int pt = addpoint(0, pos) ;
+    
+    push(pts, i) ;
+}
+
+i[]@pts = pts ;
+
+int cpt = addpoint(0, set(0, height, 0)) ;
+
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt = pts[i] ;
+    int pt2 = pts [i + 1] ;
+    
+    int poly = addprim(0, "poly", pt, pt2, cpt) ;
+}
+
+
+// ******************************* CREATE LINE ***********************************
+//
 
 
 
