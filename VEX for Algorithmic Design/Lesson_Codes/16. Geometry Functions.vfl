@@ -4,9 +4,20 @@
 /*
     1. Add geo
     2. Delete geo
-    3. Relation between prim, points & vertices functions and vertex functions
-    4. 
+    3. Geo Relation (prim, primpoints, pointprim etc)
+    4. nearpoints
+    5. minpos
+    6. intersect
+    7. neighbours
+These are essential functions inside Houdini when you're dealing with allegorithmic design
+on daily basis when you want to modify geometry using VEX.
+Knowing these essentils are pretty essential, that's what we'll discuss with some examples
+
 */
+
+
+// ******************************* CREATE SINGLE POINT ***********************************
+// 
 
 
 
