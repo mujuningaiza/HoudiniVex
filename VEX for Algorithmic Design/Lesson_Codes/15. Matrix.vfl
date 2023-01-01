@@ -506,6 +506,22 @@ float roll = radians(chf("roll")) ;
 matrix3 mat = lookat(from, to, roll);
 // Useful for creating awesome rotations.
 
+// ************************ instance VEX FUNCTION ************************
+// This create something similar to copy SOP
+// It's useful when you want to directly change the either position, scale or rotation
+// Or both of them at the same time based on some information you already have
+// We can create same result using copy to point
+// But............................
+// With instance function you can use matrix to crack transform and use that info
+// to create interesting animation based on matrix using slerp function
+ vector pos = point(1, "P", 0) ;
+ vector norm = point(1, "N", 0) ;
+ vector scale = set(1.0, 1.0, abs(pos.y) + 0.5 ) ;
+
+ matrix mat = instance(pos, norm, scale);
+ @P *= mat ;
+ // Awesome method of copying when you need to do amazing things
+
 
 
 
