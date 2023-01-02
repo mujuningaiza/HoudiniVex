@@ -256,5 +256,40 @@ for(int i = 0; i < len(pts); i++)
 removeprim(0, @primnum, 1) ;
 
 
+// ******************************* PRIMITIVES FROM POINTS ***********************************
+// To get points from primitive use pointprims(geometry, ptnum); VEX function
+// This is stored into array
+// When wrangle is running over point then @ptnum will be used to access each point prim
+// access each prim inside loop
+// get each prim position where @P will be the center of each prim
+// then add point on each center of the prim
+int prims[] = pointprims(0, @ptnum) ;
+
+int pts[] ;
+
+for(int i = 0; i < len(prims); i++)
+{
+    int prim = prims[i] ;
+    vector pos = prim(0, "P", prim) ;
+    
+    int pt = addpoint(0, pos) ;
+    append(pts, pt) ;
+    
+    removeprim(0, prim, 1) ;
+}
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt1 = pts[i] ;
+    int pt2 = pts[(i + 1) % len(pts)] ;
+    int pt3 = @ptnum ;
+    
+    int poly = addprim(0, "poly", pt1, pt2, pt3) ;
+}
+
+// ******************************* VERTEX ORDER ***********************************
+// 
+
+
 
 
