@@ -319,10 +319,11 @@ if (dotval < 0)
             int pt = pts[i] ;
             int vt = vts[i] ;
             //setprimvertex(0, -1, i, pt) ;
-            setprimvertex(0, @primnum, i, pt) ;
+            setprimvertex(0, @primnum, i, pt) ; // set vertex information
         }
 }
 
+// ******************************* LINE WITH nearpoint ***********************************
 //
 
 
