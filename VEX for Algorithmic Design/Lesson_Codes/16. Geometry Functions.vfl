@@ -211,6 +211,47 @@ if(length(@P) < rad)
 {
     removeprim(0, @primnum, 0) ;
 }
+// When you're using primitive wrangle @P means center of the primitive.
+
+
+// ******************************* POINTS FROM PRIMITIVES ***********************************
+// Store points into array using primpoints(geohandle, prim_num) ; VEX fucntion
+// when the wrangle is running on primitives, then use @primnum to access all primitives
+// Use for loop to access each point
+// After accessing each point access it's position
+// calculate direction of point by doing point pos - current psotion (@P)
+// @P on primitive means center of the face/primitive/poly
+// multiply the result with some # to create interesting effect
+// crete point position by additing @P to calculated position
+int pts[] = primpoints(0, @primnum) ;
+float size = chf("size") ;
+
+i[]@pts = pts ;
+int npts[] ;
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt = pts[i] ;
+    vector pos = point(0, "P", pt) ;
+    vector dir = (pos - @P) * size ;
+    
+    vector newpos = @P + dir ;
+    
+    int newpt = addpoint(0, newpos) ;
+    append(npts, newpt) ;
+}
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt1 = pts[i] ;
+    int pt2 = pts[(i + 1) % len(pts)] ;
+    int pt3 = npts[(i + 1) % len(pts)] ;
+    int pt4 = npts[i] ;
+    
+    int poly = addprim(0, "poly", pt1, pt2, pt3, pt4) ;
+}
+
+removeprim(0, @primnum, 1) ;
 
 
 
