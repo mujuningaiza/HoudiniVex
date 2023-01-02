@@ -325,6 +325,14 @@ if (dotval < 0)
 
 // ******************************* LINE WITH nearpoint ***********************************
 //
+int pt = nearpoint(1, @P) ;
+
+vector pos = point(1, "P", pt) ;
+
+int newpt = addpoint(0, pos) ;
+int poly = addprim(0, "polyline", @ptnum, newpt) ;
+
+// ******************************* LINES WITH nearpoint ***********************************
 
 
 
