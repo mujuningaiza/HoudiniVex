@@ -288,7 +288,42 @@ for(int i = 0; i < len(pts); i++)
 }
 
 // ******************************* VERTEX ORDER ***********************************
-// 
+// From the above, you'll find that some faces are reversed
+// In order to solve this you need to reverse vertex order
+// So fuse points from the above
+// Add normals to primitives using normal node
+// Access normal attribute using prim wrangle
+// First you need to check dot product of each point from center of the space (primitive)
+// vs normal
+vector dir = normalize(@P) ;
+float dotval = dot(dir, @N);
+
+if (dotval < 0)
+{
+    int vts[] = primvertices(0, @primnum) ; // Get primitive vertex order into linear
+    int pts[] ;
+// The following for loop will do the followings
+//
+        for (int i = 0; i < len(vts); i++)
+        {
+            int vt = vts[i] ; // Get primitive vertex one at a time
+            int pt = vertexpoint(0, vt) ; // Get point per vertex
+            append(pts, pt) ; // Add point into empty array for later use
+        }
+
+        pts = reverse(pts) ; // Reverse points order
+// The following for loop will do the followings
+//
+        for (int i = 0; i < len(pts); i++)
+        {
+            int pt = pts[i] ;
+            int vt = vts[i] ;
+            //setprimvertex(0, -1, i, pt) ;
+            setprimvertex(0, @primnum, i, pt) ;
+        }
+}
+
+//
 
 
 
