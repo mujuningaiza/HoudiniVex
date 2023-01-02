@@ -130,28 +130,61 @@ for(int i = 0; i < num; i++)
     int poly = addprim(0, "polyline", pts[i], pts[i + 1]) ;
 }
 
-//
+
+// ******************************* SPIRAL POLYLINE ***********************************
+//Create spiral the way you want
+// Before the loop create empty array and empty poly using addprim(geohandle, type) ;
+// where by
+// type will be the polygon type you're after 
+// i.e
+// ("poly", "polyline", "tet", “hex”, "sphere", "circle", "tube", "metaball", "metasquad", "AlembicRef", "PackedDisk")
+// in this scenario will be polyline
+// Add points creates into array using append/push
+// use addvertex(geohandle, prim_num, point_num) ; where by
+// prim_num will be 0, i.e empty poly you created
+// point_num will be points array you created
+// You can use points created without adding them into array
 int num = chi("point_number") ;
 float ang = $PI * 2.0 ;
 float angratio = chf("angratio") ;
-float height = chf("heightratio")
-
-int pts[] ;
-int poly = addprim(0, "poly") ;
+float height = chf("heightratio") ;
 
 for (int i = 0; i < num; i++)
 {
     float x = sin(ang * i * angratio) ;
-    float y = heightratio * i ;
+    float y = height * i ;
+    float z = cos(ang * i * angratio) ;
+    vector pos = set(x,y,z) ;
+
+    int pt = addpoint(0, pos) ;
+
+    addvertex(0, 0, pt) ;
+}
+
+// ************************************ Array Method
+// We'll use addprim(geohandle, type, points) ; VEX function
+// points will be points stored into array
+// The function will be called after leaving the loop
+int num = chi("point_number") ;
+float ang = $PI * 2.0 ;
+float angratio = chf("angratio") ;
+float height = chf("heightratio") ;
+
+int pts[] ;
+
+for (int i = 0; i < num; i++)
+{
+    float x = sin(ang * i * angratio) ;
+    float y = height * i ;
     float z = cos(ang * i * angratio) ;
     vector pos = set(x,y,z) ;
 
     int pt = addpoint(0, pos) ;
 
     append(pts, pt) ;
-    addvertex(0, 0, pt[i]) ;
 }
 
+addprim(0, "polyline", pts) ;
 
 
 
