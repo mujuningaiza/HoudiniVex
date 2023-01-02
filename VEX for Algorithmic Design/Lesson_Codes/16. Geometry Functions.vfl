@@ -186,6 +186,19 @@ for (int i = 0; i < num; i++)
 
 addprim(0, "polyline", pts) ;
 
+// ******************************* DELETE POINTS ***********************************
+// Calculate length/magnitude/size from current position per point
+// Length is calculated from World origin
+//  to delete point we'll use removepoint(geohandle, point_number); VEX function
+// When the wrangle is set to run over point point_number will be @ptnum
+float rad = chf("radius") ;
+
+if(length(@P) < rad)
+{
+    removepoint(0, @ptnum) ;
+}
+//
+
 
 
 
