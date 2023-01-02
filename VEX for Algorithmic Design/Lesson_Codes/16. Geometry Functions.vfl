@@ -190,14 +190,27 @@ addprim(0, "polyline", pts) ;
 // Calculate length/magnitude/size from current position per point
 // Length is calculated from World origin
 //  to delete point we'll use removepoint(geohandle, point_number); VEX function
-// When the wrangle is set to run over point point_number will be @ptnum
+// When the wrangle is set to run over point, point_number will be @ptnum
 float rad = chf("radius") ;
 
 if(length(@P) < rad)
 {
     removepoint(0, @ptnum) ;
 }
-//
+
+
+// ******************************* DELETE PRIMITIVES ***********************************
+// Calculate length/magnitude/size from current position per prim
+// Length is calculated from World origin
+//  to delete prim we'll use removeprim(geohandle, prim_number, andpoints); VEX function
+// When the wrangle is set to run over prim, prim_number will be @primnum
+// andpoints is 0 or 1, 0 keep points while 1 is remove points
+float rad = chf("radius") ;
+
+if(length(@P) < rad)
+{
+    removeprim(0, @primnum, 0) ;
+}
 
 
 
