@@ -333,6 +333,36 @@ int newpt = addpoint(0, pos) ;
 int poly = addprim(0, "polyline", @ptnum, newpt) ;
 
 // ******************************* LINES WITH nearpoint ***********************************
+int pts[] = nearpoints(1, @P, chf("dist")) ;
+
+i[]@pts = pts ;
+for(int i = 0; i < len(pts); i++)
+{
+    int pt = pts[i] ;
+    vector pos = point(1, "P", pt) ;
+    
+    int newpt = addpoint(0, pos) ;
+    int poly = addprim(0, "polyline", @ptnum, newpt) ;
+}
+
+// ******************************* NETWORK WITH nearpoints ***********************************
+// We need to create lines from scattered points
+// So we'll search for nearpoints using same points
+// But to avoid duplicated lines
+// We'll limit using if function
+int pts[] = nearpoints(0, @P, chf("distance")) ;
+
+for (int i = 0; i < len(pts); i++)
+{
+    int npt = pts[i] ;
+    if(@ptnum < npt)
+    {
+        int line = addprim(0, "polyline", npt, @ptnum) ;
+    }
+}
+
+// ******************************* CONVEX WITH minpos ***********************************
+// 
 
 
 
