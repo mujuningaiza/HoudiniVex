@@ -131,6 +131,27 @@ for(int i = 0; i < num; i++)
 }
 
 //
+int num = chi("point_number") ;
+float ang = $PI * 2.0 ;
+float angratio = chf("angratio") ;
+float height = chf("heightratio")
+
+int pts[] ;
+int poly = addprim(0, "poly") ;
+
+for (int i = 0; i < num; i++)
+{
+    float x = sin(ang * i * angratio) ;
+    float y = heightratio * i ;
+    float z = cos(ang * i * angratio) ;
+    vector pos = set(x,y,z) ;
+
+    int pt = addpoint(0, pos) ;
+
+    append(pts, pt) ;
+    addvertex(0, 0, pt[i]) ;
+}
+
 
 
 
