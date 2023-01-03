@@ -1,0 +1,375 @@
+#! D:/3D/Installations/Program Files/Nuke13.1v3/nuke-13.1.3.dll -nx
+version 13.1 v3
+define_window_layout_xml {<?xml version="1.0" encoding="UTF-8"?>
+<layout version="1.0">
+    <window x="-3841" y="-923" w="3840" h="2089" maximized="1" screen="1">
+        <splitter orientation="1">
+            <split size="40"/>
+            <dock id="" hideTitles="1" activePageId="Toolbar.1">
+                <page id="Toolbar.1"/>
+            </dock>
+            <split size="3177" stretch="1"/>
+            <splitter orientation="2">
+                <split size="1199"/>
+                <dock id="" activePageId="Viewer.1">
+                    <page id="Viewer.1"/>
+                </dock>
+                <split size="843"/>
+                <dock id="" activePageId="DAG.1" focus="true">
+                    <page id="DAG.1"/>
+                    <page id="Curve Editor.1"/>
+                    <page id="DopeSheet.1"/>
+                </dock>
+            </splitter>
+            <split size="615"/>
+            <dock id="" activePageId="Properties.1">
+                <page id="Properties.1"/>
+                <page id="uk.co.thefoundry.backgroundrenderview.1"/>
+            </dock>
+        </splitter>
+    </window>
+</layout>
+}
+Root {
+ inputs 0
+ name "D:/Backup/GitHub/HoudiniVex/VEX for Algorithmic Design/Practicals/Nuke/Comp/Comp.nk"
+ frame 226
+ last_frame 240
+ lock_range true
+ format "2048 1556 0 0 2048 1556 1 2K_Super_35(full-ap)"
+ proxy_type scale
+ proxy_format "1024 778 0 0 1024 778 1 1K_Super_35(full-ap)"
+ colorManagement Nuke
+ workingSpaceLUT linear
+ monitorLut sRGB
+ monitorOutLUT rec709
+ int8Lut sRGB
+ int16Lut sRGB
+ logLut Cineon
+ floatLut linear
+}
+Text2 {
+ inputs 0
+ font_size_toolbar 100
+ font_width_toolbar 100
+ font_height_toolbar 100
+ message "Houdini Fx\n\nMatrix Test\nby Ngaiza\n+255 767979411\n"
+ old_message {{72 111 117 100 105 110 105 32 70 120 10 10 77 97 116 114 105 120 32 84 101 115 116 10 98 121 32 78 103 97 105 122 97 10 43 50 53 53 32 55 54 55 57 55 57 52 49 49 10}
+   }
+ box {1.5 215.5 718.5 616.5}
+ transforms {{0 2}
+   }
+ cursor_position 23
+ center {1024 778}
+ cursor_initialised true
+ initial_cursor_position {{1.5 616.5}
+   }
+ group_animations {{0} imported: 0 selected: items: "root transform/"}
+ animation_layers {{1 11 1024 778 0 0 1 1 0 0 0 0}
+   }
+ name Text1
+ xpos 67
+ ypos -69
+}
+Reformat {
+ format "1280 720 0 0 1280 720 1 HD_720"
+ name Reformat1
+ xpos 76
+ ypos -4
+}
+Transform {
+ translate {676 478}
+ center {1024 778}
+ name Transform1
+ xpos 51
+ ypos 48
+}
+Read {
+ inputs 0
+ file_type jpeg
+ file C:/Users/TLOA/Desktop/TMP/Sphere/Sphere_#.JPG
+ format "1280 720 0 0 1280 720 1 HD_720"
+ last 240
+ origlast 240
+ origset true
+ name Read1
+ xpos -119
+ ypos 31
+}
+Merge2 {
+ inputs 2
+ mix 0.015
+ name Merge1
+ xpos 7
+ ypos 157
+}
+Write {
+ file C:/Users/TLOA/Desktop/TMP/Movies/Sphere.mp4
+ file_type mov
+ mov64_format "mp4 (MP4 (MPEG-4 Part 14))"
+ mov64_codec h264
+ mov_h264_codec_profile "High 4:2:0 8-bit"
+ mov64_pixel_format {{0}}
+ mov64_quality Custom
+ mov64_fast_start true
+ mov64_write_timecode true
+ mov64_gop_size 12
+ mov64_b_frames 0
+ mov64_bitrate 28000
+ mov64_bitrate_tolerance 0
+ mov64_quality_min 1
+ mov64_quality_max 3
+ checkHashOnRead false
+ version 7
+ name Write1
+ xpos -1
+ ypos 214
+ dope_sheet true
+}
+Text2 {
+ inputs 0
+ font_size_toolbar 100
+ font_width_toolbar 100
+ font_height_toolbar 100
+ message "Houdini Fx\n\nQuaternion &\nGeometry Functions\nby Ngaiza\n+255 767979411\n"
+ old_message {{72 111 117 100 105 110 105 32 70 120 10 10 81 117 97 116 101 114 110 105 111 110 32 38 10 71 101 111 109 101 116 114 121 32 70 117 110 99 116 105 111 110 115 10 98 121 32 78 103 97 105 122 97 10 43 50 53 53 32 55 54 55 57 55 57 52 49 49 10}
+   }
+ box {1.5 255.5 673.5 616.5}
+ transforms {{0 2}
+   }
+ cursor_position 36
+ global_font_scale 0.72
+ center {1024 778}
+ cursor_initialised true
+ initial_cursor_position {{1.5 616.5}
+   }
+ group_animations {{0} imported: 0 selected: items: "root transform/"}
+ animation_layers {{1 11 1024 778 0 0 1 1 0 0 0 0}
+   }
+ name Text2
+ xpos 267
+ ypos -55
+}
+Reformat {
+ format "1280 720 0 0 1280 720 1 HD_720"
+ name Reformat2
+ xpos 267
+ ypos 1
+}
+Transform {
+ translate {62 350}
+ center {1024 778}
+ name Transform2
+ xpos 256
+ ypos 61
+}
+Read {
+ inputs 0
+ file_type jpeg
+ file C:/Users/TLOA/Desktop/TMP/Lines/Lines_#.jpg
+ format "1280 720 0 0 1280 720 1 HD_720"
+ last 240
+ origlast 240
+ origset true
+ name Read2
+ xpos 386
+ ypos -43
+}
+Merge2 {
+ inputs 2
+ mix 0.015
+ name Merge2
+ xpos 308
+ ypos 178
+}
+Write {
+ file C:/Users/TLOA/Desktop/TMP/Movies/Lines.mp4
+ file_type mov
+ mov64_format "mp4 (MP4 (MPEG-4 Part 14))"
+ mov64_codec h264
+ mov_h264_codec_profile "High 4:2:0 8-bit"
+ mov64_pixel_format {{0}}
+ mov64_quality Custom
+ mov64_fast_start true
+ mov64_write_timecode true
+ mov64_gop_size 12
+ mov64_b_frames 0
+ mov64_bitrate 28000
+ mov64_bitrate_tolerance 0
+ mov64_quality_min 1
+ mov64_quality_max 3
+ checkHashOnRead false
+ version 7
+ name Write2
+ xpos 292
+ ypos 231
+ dope_sheet true
+}
+Text2 {
+ inputs 0
+ font_size_toolbar 101
+ font_width_toolbar 100
+ font_height_toolbar 100
+ message "Houdini Fx\n\nQuaternion &\nMatrix Test\nSame Direction\nby Ngaiza\n+255 767979411\n"
+ old_message {{72 111 117 100 105 110 105 32 70 120 10 10 81 117 97 116 101 114 110 105 111 110 32 38 10 77 97 116 114 105 120 32 84 101 115 116 10 83 97 109 101 32 68 105 114 101 99 116 105 111 110 10 98 121 32 78 103 97 105 122 97 10 43 50 53 53 32 55 54 55 57 55 57 52 49 49 10}
+   }
+ box {1.5 255.5 434.5 616.5}
+ transforms {{0 2}
+   }
+ cursor_position 51
+ global_font_scale 0.6
+ font_size 101
+ center {1024 778}
+ cursor_initialised true
+ initial_cursor_position {{1.5 616.5}
+   }
+ group_animations {{0} imported: 0 selected: items: "root transform/"}
+ animation_layers {{1 11 1024 778 0 0 1 1 0 0 0 0}
+   }
+ name Text3
+ xpos 516
+ ypos -18
+}
+Reformat {
+ format "1280 720 0 0 1280 720 1 HD_720"
+ name Reformat3
+ xpos 508
+ ypos 47
+}
+Transform {
+ translate {200 66}
+ center {1024 778}
+ name Transform3
+ xpos 500
+ ypos 99
+}
+Read {
+ inputs 0
+ file_type jpeg
+ file C:/Users/TLOA/Desktop/TMP/Cubes/A/Cubes_#.jpg
+ format "1280 720 0 0 1280 720 1 HD_720"
+ last 240
+ origlast 240
+ origset true
+ name Read3
+ xpos 636
+ ypos -12
+}
+Merge2 {
+ inputs 2
+ mix 0.015
+ name Merge3
+ xpos 571
+ ypos 193
+}
+Write {
+ file C:/Users/TLOA/Desktop/TMP/Movies/CubesA.mp4
+ file_type mov
+ mov64_format "mp4 (MP4 (MPEG-4 Part 14))"
+ mov64_codec h264
+ mov_h264_codec_profile "High 4:2:0 8-bit"
+ mov64_pixel_format {{0}}
+ mov64_quality Custom
+ mov64_fast_start true
+ mov64_write_timecode true
+ mov64_gop_size 12
+ mov64_b_frames 0
+ mov64_bitrate 28000
+ mov64_bitrate_tolerance 0
+ mov64_quality_min 1
+ mov64_quality_max 3
+ checkHashOnRead false
+ version 8
+ name Write3
+ xpos 589
+ ypos 289
+ dope_sheet true
+}
+Text2 {
+ inputs 0
+ font_size_toolbar 100
+ font_width_toolbar 100
+ font_height_toolbar 100
+ message "Houdini Fx\n\nQuaternion &\nMatrix Test\nReversed Direction\nby Ngaiza\n+255 767979411\n"
+ old_message {{72 111 117 100 105 110 105 32 70 120 10 10 81 117 97 116 101 114 110 105 111 110 32 38 10 77 97 116 114 105 120 32 84 101 115 116 10 82 101 118 101 114 115 101 100 32 68 105 114 101 99 116 105 111 110 10 98 121 32 78 103 97 105 122 97 10 43 50 53 53 32 55 54 55 57 55 57 52 49 49 10}
+   }
+ box {1.5 255.5 519.5 616.5}
+ transforms {{0 2}
+   }
+ cursor_position 46
+ global_font_scale 0.6
+ center {1024 778}
+ cursor_initialised true
+ initial_cursor_position {{1.5 616.5}
+   }
+ group_animations {{0} imported: 0 selected: items: "root transform/"}
+ animation_layers {{1 11 1024 778 0 0 1 1 0 0 0 0}
+   }
+ name Text4
+ xpos 778
+ ypos -2
+}
+Reformat {
+ format "1280 720 0 0 1280 720 1 HD_720"
+ name Reformat4
+ xpos 766
+ ypos 55
+}
+Transform {
+ translate {12 20}
+ center {1024 778}
+ name Transform4
+ xpos 749
+ ypos 105
+}
+Read {
+ inputs 0
+ file_type jpeg
+ file C:/Users/TLOA/Desktop/TMP/Cubes/B/Cubes_#.jpg
+ format "1280 720 0 0 1280 720 1 HD_720"
+ last 240
+ origlast 240
+ origset true
+ name Read4
+ xpos 910
+ ypos -2
+}
+Merge2 {
+ inputs 2
+ mix 0.015
+ name Merge4
+ xpos 811
+ ypos 178
+}
+set N581f8400 [stack 0]
+Viewer {
+ frame 226
+ frame_range 1-240
+ name Viewer1
+ xpos 507
+ ypos 422
+}
+push $N581f8400
+Write {
+ file C:/Users/TLOA/Desktop/TMP/Movies/CubesB.mp4
+ file_type mov
+ mov64_format "mp4 (MP4 (MPEG-4 Part 14))"
+ mov64_codec h264
+ mov_h264_codec_profile "High 4:2:0 8-bit"
+ mov64_pixel_format {{0}}
+ mov64_quality Custom
+ mov64_fast_start true
+ mov64_write_timecode true
+ mov64_gop_size 12
+ mov64_b_frames 0
+ mov64_bitrate 28000
+ mov64_bitrate_tolerance 0
+ mov64_quality_min 1
+ mov64_quality_max 3
+ checkHashOnRead false
+ version 7
+ name Write4
+ xpos 843
+ ypos 268
+ dope_sheet true
+}
