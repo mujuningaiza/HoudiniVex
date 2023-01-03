@@ -28,6 +28,7 @@ p@val = val ;
 // From those 4 numbers it's hard for someone to know which axis & angle information
 // There's function to create quaternion value in vex which is quaternion(angle, axis)
 // Always normalize vector when you want to use vector value for other transformation
+// like quaternion & matrix
 
 float ang = radians(chf("ang")) ;
 vector axis = normalize(chv("axis")) ;
