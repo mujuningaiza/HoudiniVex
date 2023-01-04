@@ -371,6 +371,30 @@ vector mpos = minpos(1, @P) ;
 
 
 // ******************************* SPIRAL BRANCH WITH minpos ***********************************
+// minpos can be used to search points on curve as well
+float ang = chf("ang") * $PI ;
+
+float steplen = chf("len") ;
+//int spiralcrv = addprim(0, "polyline") ;
+
+int pts[] = array() ;
+
+for(int i = 0; i < chi("num"); i++)
+{
+    float x = cos(i * ang) ;
+    float z = sin(i * ang) ;
+    float y = i * 0.1 ;
+    
+    vector pos = set(x,y,z) * steplen ;
+    
+    int pt = addpoint(0, pos) ;
+    append(pts, pt) ;
+    
+    //addvertex(0, 0, pt) ;
+}
+
+int spiralcrv = addprim(0, "polyline", pts) ;
+//
 
 
 
