@@ -362,7 +362,15 @@ for (int i = 0; i < len(pts); i++)
 }
 
 // ******************************* CONVEX WITH minpos ***********************************
-//
+// minpos(geometry, point); is another geometry function the output is vector (point = vector value)
+// which projects point with minimum distance to a surface
+// this finds the closest position on the surface of a geometry
+// nearpoint is searching for nearest point, but minpos is searching for nearest surface position
+vector mpos = minpos(1, @P) ;
+@P = mpos ;
+
+
+// ******************************* SPIRAL BRANCH WITH minpos ***********************************
 
 
 
