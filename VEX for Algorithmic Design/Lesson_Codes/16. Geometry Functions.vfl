@@ -372,6 +372,8 @@ vector mpos = minpos(1, @P) ;
 
 // ******************************* SPIRAL BRANCH WITH minpos ***********************************
 // minpos can be used to search points on curve as well
+// This compared to nearpoint, minpos is a bit more expensive
+// but pretty useful
 float ang = chf("ang") * $PI ;
 
 float steplen = chf("len") ;
@@ -394,6 +396,44 @@ for(int i = 0; i < chi("num"); i++)
 }
 
 int spiralcrv = addprim(0, "polyline", pts) ;
+
+
+// ******************************* SIMPLE intersect ***********************************
+// This is similar to minpos but with intersect you can choose direction to project onto
+// Intersect function is important in geometry modification when modeling using coding
+// You specify direction from the original point position then together with point direction and position
+// You can say whether this direction has touched the surface or not.
+// First create alpha for the geometry using f@Alpha = floating value;
+// intersect(geometry, orig, dir, p, uvw); is the function to retieve intersection
+// dir is the sirection to search for intersection, if it's not long enough to touch the surface
+// -1 will be returned as value to indicate that no intersection
+// vector outputs p & uv can be created as empty variable
+f@Alpha = 0.2 ;
+
+// Run the following codes on primitive wrangle
+// setpointgroup(geohandle, "groupName", pointNum, 1) ; will set group 0 no while 1 is yes
+vector pos1 = point(0, "P", 0);
+vector pos2 = point(0, "P", 1) ;
+vector dir = pos2 - pos1 ;
+
+vector p, uv ; // Create empty variable for outputs
+int interprim = intersect(1, pos1, dir, p, uv) ;
+
+i@interprim = interprim ;
+
+if(interprim > 0)
+{
+    int npt = addpoint(0, p) ;
+    setpointattrib(0, "Cd", npt, set(1, 0, 0)) ;
+    setpointgroup(0, "interpt", npt, 1) ;
+}
+
+/*
+vector pos = prim(1, "P", interprim);
+
+int pt = addpoint(0, pos) ;
+*/
+
 //
 
 
