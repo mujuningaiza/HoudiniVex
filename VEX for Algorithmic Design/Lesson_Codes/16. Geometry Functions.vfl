@@ -467,9 +467,31 @@ int interprim = intersect(1, "floor", @P, ldir, p, uv) ;
 setpointattrib(0, "Cd", @ptnum, set(0,0,0)) ;
 
 
-// ******************************* Polygonal Pattern with neighbours ***********************************
+// ******************************* POLYGONAL PATTERN WITH neighbours ***********************************
 // neighbour function will look for neighbor points for specific points psoition or point number
 // which is really important function in VEX for geometrical modification
+// This looks for neighbor points connected with same edge
+
+int pts[] = neighbours(0, @ptnum) ;
+
+i[]@pts = pts ;
+int poly = addprim(0, "poly") ;
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt1 = pts[i] ;
+    vector npos = point(0, "P", pt1) ;
+    vector newpos = (npos  + @P) * 0.5 ;
+    
+    int pt = addpoint(0, newpos) ;
+    addvertex(0, poly, pt) ;
+}
+
+removepoint(0, @ptnum) ;
+
+
+// ******************************* RANDOM WALK NETWORK WITH neighbours ***********************************
+//
 
 
 
