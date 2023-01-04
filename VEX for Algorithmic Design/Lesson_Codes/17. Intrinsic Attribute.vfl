@@ -1,11 +1,17 @@
 // *********************************************************************
-// ************************ WHAT IS GEOMETRY FUNCTION ************************
+// ************************ WHAT IS INTRINSIC ATTRIBUTE ************************
 // What will be discussed here will be
 /*
-
+    1. What is intrinsic attributes?
+    2. Intrinsic attributes by type
+    3. Measured area / measured volume
+    4. Bounds
+    5. Closed
+    6. Type id/typename
+    7. Packed primitive intrinsic
+    8.Transform attribute
 
 */
-//
 
 
 
