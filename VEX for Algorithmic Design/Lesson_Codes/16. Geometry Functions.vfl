@@ -434,7 +434,8 @@ vector pos = prim(1, "P", interprim);
 int pt = addpoint(0, pos) ;
 */
 
-//
+// ******************************* SHADOW WITH intersect ***********************************
+// 
 
 
 
