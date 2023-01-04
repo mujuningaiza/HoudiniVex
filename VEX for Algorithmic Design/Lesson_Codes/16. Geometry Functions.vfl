@@ -436,6 +436,40 @@ int pt = addpoint(0, pos) ;
 
 // ******************************* SHADOW WITH intersect ***********************************
 // 
+vector lpos1 = point(2, "P", 0) ;
+vector lpos2 = point(2, "P", 1) ;
+vector ldir = normalize(lpos2 - lpos1) * 100 ;
+//Normalize direction and make it long eought by multiplying with big number
+
+vector p, uv ;
+
+int interprim = intersect(1, "floor", @P, ldir, p, uv) ;
+// intersect(geometry, group, orig, dir, p, uvw); this have group attribute for filtering
+// Group is used for filtering parts of geo when you want to
+
+
+@P = p + set(0.0, 0.0005, 0.0) ; // Rise it up to avoid tinkering
+
+setpointattrib(0, "Cd", @ptnum, set(0,0,0)) ; // set black color to make it like a shadow
+
+// **********************************************************************
+// In case you miss the above info, here's full codes
+vector lpos1 = point(2, "P", 0) ;
+vector lpos2 = point(2, "P", 1) ;
+vector ldir = normalize(lpos2 - lpos1) * 100 ;
+
+vector p, uv ;
+
+int interprim = intersect(1, "floor", @P, ldir, p, uv) ;
+
+@P = p + set(0.0, 0.0005, 0.0) ;
+
+setpointattrib(0, "Cd", @ptnum, set(0,0,0)) ;
+
+
+// ******************************* Polygonal Pattern with neighbours ***********************************
+// neighbour function will look for neighbor points for specific points psoition or point number
+// which is really important function in VEX for geometrical modification
 
 
 
