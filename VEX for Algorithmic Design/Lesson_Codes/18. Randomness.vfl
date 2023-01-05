@@ -1,0 +1,26 @@
+// *********************************************************************
+// ************************ WHAT IS RANDOMNESS ************************
+// What will be discussed here will be
+/*
+    1. Random with Seeds
+    2. Exercises with random
+    3. Non-deterministic random
+    4. Position based random
+    5. Random Distributions
+
+*/
+// Randomness is the apparent lack of pattern or predictability in events
+// In computer is used to get un-predictable number for many purpose
+// Random is most of it's Mathematical
+// But can be applied in Medicine, Games, Sports, Politics, Social & religion
+
+
+// ************************ RANDOMNESS WITH SEED ************************
+// Any programming language have function to generate randomness which uses same algorithm
+// The user input is what called seed, which can be any value like float, integer or vector
+// Using same seed value, you'll always get same result
+// But changing even smalll value will result in different value to be generated i.e change 3 to 3.0001
+
+
+
+
