@@ -67,14 +67,24 @@ vector cd = rand(iteration) ;
 
 @Cd = cd ;
 
-// b
-// We can use for loop inside wrangle on primitive as well using connectivity node
+// We can also use for loop inside wrangle on primitive as well using connectivity node
 // We use attribute from connectivity i.e if the attribute is named class, below is the code
 int iteration = i@class ;
 
 vector cd = rand(iteration) ;
 
 @Cd = cd ;
+
+// ************************ rand FUNCTION IN loop ***********************
+for (int i = 0; i < chi("num"); i++)
+{
+     vector pos = set(i, 0, 0);
+     float pscale = rand(i + chf("seed")) ;
+
+     int pt = addpoint(0, pos) ;
+
+     setpointattrib(0, "pscale", pt, pscale) ;
+}
 
 
 
