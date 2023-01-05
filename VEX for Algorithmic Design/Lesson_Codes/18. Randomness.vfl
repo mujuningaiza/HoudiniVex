@@ -99,6 +99,39 @@ if (val < 0.3)
 
 
 // ************************ rand FUNCTION - EXERCISE 2 ***********************
+float val = rand(@P + chf("seed")) ;
+
+float threshold = fit(val, 0, 1, -1, 1) ;
+
+if(@P.y < threshold)
+{
+    setpointattrib(0, "Cd", @ptnum, set(1,0,0));
+}
+else
+{
+    setpointattrib(0,"Cd", @ptnum, set(1,1,1)) ;
+}
+
+// ************************ rand FUNCTION - EXERCISE 3 ***********************
+// From the above example you might find that scattered value not distributed in gradient values
+// and you want to remap values, you can use chramp to distribute in gradiend map although won't be 100%
+float val = rand(@P + chf("seed")) ;
+val = chramp("ramp", val);
+
+float threshold = fit(val, 0, 1, -1, 1) ;
+
+if(@P.y < threshold)
+{
+    setpointattrib(0, "Cd", @ptnum, set(1,0,0));
+}
+else
+{
+    setpointattrib(0,"Cd", @ptnum, set(1,1,1)) ;
+}
+
+
+// ************************ rand FUNCTION - EXERCISE 4 ***********************
+//
 
 
 
