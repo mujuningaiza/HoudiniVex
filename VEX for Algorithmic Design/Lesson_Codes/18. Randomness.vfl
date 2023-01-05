@@ -86,6 +86,20 @@ for (int i = 0; i < chi("num"); i++)
      setpointattrib(0, "pscale", pt, pscale) ;
 }
 
+// ************************ rand FUNCTION - EXERCISE 1 ***********************
+// For Example sometimes you might want to separate cluster of points in percentage using rand value
+// Create grid and scatter points onto it (3000 points).
+float val = rand(@P + chf("seed")) ;
+
+if (val < 0.3)
+{
+    setpointattrib(0, "Cd", @ptnum, set(1,0,0)) ;
+    setdetailattrib(0, "redcount", 1, "add") ;
+}
+
+
+// ************************ rand FUNCTION - EXERCISE 2 ***********************
+
 
 
 
