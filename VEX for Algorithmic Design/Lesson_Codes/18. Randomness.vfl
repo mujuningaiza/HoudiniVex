@@ -21,6 +21,61 @@
 // Using same seed value, you'll always get same result
 // But changing even smalll value will result in different value to be generated i.e change 3 to 3.0001
 
+// ************************ rand FUNCTION BASICS ************************
+float seed = chf("seed") ;
+
+float frand = rand(seed) ;
+
+f@frand = frand ;
+
+
+// ************************ rand FUNCTION WITH VARIOUS SEEDS ************************
+// Rand function generate random values on vector 4 values but will trim according to what you want
+// Like float, vector2 (U), vector * vector4
+
+// constant_float_seed
+vector cd = rand(chf("seed")) ;
+
+v@Cd = cd ;
+
+//point_based_seed
+vector cd = rand(@P + chf("seed")) ;
+
+v@Cd = cd ;
+
+// OR
+vector cd = rand(@ptnum + chf("seed")) ;
+
+v@Cd = cd ;
+
+// prim_based_seed
+vector cd = rand(@P + chf("seed")) ;
+
+v@Cd = cd ;
+
+// OR
+vector cd = rand(@primnum + chf("seed")) ;
+
+v@Cd = cd ;
+
+
+// ************************ rand FUNCTION INSIDE FOR EACH NODE ***********************
+// Use for each connected piece and create input metadata so that you can have iteration attribute
+int iteration = detail(1, "iteration") ;
+
+vector cd = rand(iteration) ;
+
+@Cd = cd ;
+
+// b
+// We can use for loop inside wrangle on primitive as well using connectivity node
+// We use attribute from connectivity i.e if the attribute is named class, below is the code
+int iteration = i@class ;
+
+vector cd = rand(iteration) ;
+
+@Cd = cd ;
+
 
 
 
