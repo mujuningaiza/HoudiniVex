@@ -187,6 +187,49 @@ float val = random(@P + chf("seed")) ;
 @P.y = val * 2 ;
 
 // ************************ RANDOM DISTRIBUTION WITH rand ***********************
+// There's other functions which can distribute evenly random value
+//  1. random_brj
+//  2. random_sobol
+vector pos = point(1, "P", 1) ;
+
+for (int i = 0; i < chi("num"); i++)
+{
+    float val = rand(i + chf("seed")) ;
+    vector newpos = pos * val ;
+
+    int pt = addpoint(0, newpos) ;
+}
+
+// ************************ random_brj & random_sobol ***********************
+// random_brj(seed, offset); function uses seed value with offset for evenly spacing
+// Let turn the above code into using random_brj
+vector pos = point(1, "P", 1) ;
+
+for (int i = 0; i < chi("num"); i++)
+{
+    float val = random_brj(chf("seed"), i) ;
+    vector newpos = pos * val ;
+
+    int pt = addpoint(0, newpos) ;
+}
+
+//random_sobol(seed, offset); create random values but kind like pattern
+// The inputs are same like random_brj
+vector pos = point(1, "P", 1) ;
+
+for (int i = 0; i < chi("num"); i++)
+{
+    float val = random_sobol(chf("seed"), i) ;
+    vector newpos = pos * val ;
+
+    int pt = addpoint(0, newpos) ;
+}
+
+// random_sobol is not something you might want to use when you want real hard random values
+// But it's useful when you want something which might be looking like a pattern
+
+
+// ************************ VECTOR DISTRIBUTION WITH random_sobol ***********************
 // 
 
 
