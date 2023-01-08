@@ -144,7 +144,7 @@ val = fit(val, -1.0, 1.0, 0.25, 1.0) ;
 
 
 // ************************ NON-DETERMINISTIC RANDOMNESS ***********************
-//
+// There's other types of randomness available in Houdini as vex function
 
 
 
