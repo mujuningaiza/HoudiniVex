@@ -119,7 +119,13 @@ float val = noise(v) ;
 
 // ************************ PERIODIC NOISE ************************
 // This is same as perlin noise we've been using but this will create tiling pattern like noise
-// 
+int tilesize = chi("tile_size") ;
+float val = pnoise(@P, tilesize, tilesize, tilesize) ;
+
+@P.y = val * chf("height") ;
+f@col = val ;
+
+// ************************ EXERCISE 5 - PERIODIC NOISE ************************
 
 
 
