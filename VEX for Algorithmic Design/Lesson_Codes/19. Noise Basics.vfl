@@ -62,16 +62,64 @@ f@col = val ;
 // You can animate shift using $T, play the animation to get the fun
 
 
-// ************************ EXERCISE 1 - PERLIN NOISE ************************
-float ang = radians(chf("ang"));
-float val = @ptnum / @numpt ;
+// ************************ EXERCISE 2 - PERLIN NOISE ************************
+float ang = @ptnum * radians(chf("ang"));
+float rad = chf("radius") ;
 
-float x = sin(@ptnum * ang) ;
-float z = cos(@ptnum * ang) ;
+float x = sin(ang) * rad ;
+float z = cos(ang) * rad ;
 
 vector pos = set(x, @P.y, z) ;
 
 @P = pos ;
+
+float val = noise(@ptnum * chf("scale")) ;
+
+@pscale = fit(clamp(val, 0.25, 0.75), 0.25, 0.75, 0.0, 1.0) ;
+
+// Now use PolyWire SOP to create tube like based on pscale values
+// To read self attribute on PolyWire node, do point("../" + opinput(".", 0), (this is Expression)
+// The complete code will be point("../" + opinput(".", 0), $PT, "pscale", 0) $PT is same like @ptnum in VEX
+
+
+// ************************ EXERCISE 3 - PERLIN NOISE ************************
+// Noise can output vector values as well
+// Let's create colors now
+
+vector col = noise(@P * chf("scale")) ;
+
+@Cd = fit(clamp(col, 0.25, 0.75), 0.25, 0.75, 0.0, 1.0) ;
+
+// We can animate direction like in xyz which in this case mean rgb
+// Animate shift using expression $T or any you like
+vector pos = @P * chf("scale") ;
+
+pos += chf("shift") ;
+
+vector col = noise(pos) ;
+
+@Cd = fit(clamp(col, 0.25, 0.75), 0.25, 0.75, 0.0, 1.0) ;
+
+// If we don't wan't direction based we can use vector 4 values as an input for noise
+vector pos = @P * chf("scale") ;
+
+vector4 v = set(pos.x, pos.y, pos.z, chf("shift")) ;
+
+vector col = noise(v) ;
+
+@Cd = fit(clamp(col, 0.25, 0.75), 0.25, 0.75, 0.0, 1.0) ;
+
+// ************************ EXERCISE 4 - PERLIN NOISE ************************
+vector pos = @P * chf("scale") ;
+vector4 v = set(pos.x, pos.y, pos.z, chf("shift")) ;
+
+float val = noise(v) ;
+
+@Cd = sin(val * $PI * 2.0) ;
+
+// ************************ PERIODIC NOISE ************************
+// This is same as perlin noise we've been using but this will create tiling pattern like noise
+// 
 
 
 
