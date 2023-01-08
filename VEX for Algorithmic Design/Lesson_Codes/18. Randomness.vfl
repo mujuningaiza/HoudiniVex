@@ -145,6 +145,49 @@ val = fit(val, -1.0, 1.0, 0.25, 1.0) ;
 
 // ************************ NON-DETERMINISTIC RANDOMNESS ***********************
 // There's other types of randomness available in Houdini as vex function
+// nrandom VEX function can will create non deterministic randomness value ranging from 0 -1
+// You don't need a seed value for when using this function
+// By having multiple lines with nrandom(); will result into random numbers, changing the order will generate random value
+// Useful when using nrandom() inside for loop function, as nrandom will give you different iteration
+float frandom1 = nrandom() ;
+float frandom2 = nrandom() ;
+float frandom0 = nrandom() ;
+
+f@frandom1 = frandom1 ;
+f@frandom2 = frandom2 ;
+// Downside using this method it's hard to preserve values that have been created
+
+
+// ************************ nrand FUNCTION - EXERCISE 4 ***********************
+int num = chi("num") ;
+
+for (int i = 0; i < num; i++)
+{
+    for (int n = 0; n < num; n++)
+    {
+        for (int t = 0; t < num; t++)
+        {
+            int pt = addpoint(0, set(i,n,t)) ;
+
+            vector col = nrandom() ;
+            float scale = nrandom() ;
+
+            setpointattrib(0, "Cd", pt, col) ;
+            setpointattrib(0, "pscale", pt, scale) ;
+        }
+    }
+}
+
+
+// ************************ random FUNCTION *********************** 
+// random() function will always use floor value to create integer value
+// so no matter the seed you do, it will always be trimed
+float val = random(@P + chf("seed")) ;
+
+@P.y = val * 2 ;
+
+// ************************ RANDOM DISTRIBUTION WITH rand ***********************
+// 
 
 
 
