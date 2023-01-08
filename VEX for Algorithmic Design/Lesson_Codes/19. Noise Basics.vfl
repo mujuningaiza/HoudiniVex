@@ -126,6 +126,14 @@ float val = pnoise(@P, tilesize, tilesize, tilesize) ;
 f@col = val ;
 
 // ************************ EXERCISE 5 - PERIODIC NOISE ************************
+// Let's create volume using box and set some tiling using perlin noise
+// codes are written using volume wrangle
+int ts = chi("tile_size") ;
+
+vector pos = @P * ts ;
+float val = pnoise(pos, ts, ts, ts) ;
+
+f@density = val ;
 
 
 
