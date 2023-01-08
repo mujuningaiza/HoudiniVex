@@ -186,6 +186,7 @@ float val = random(@P + chf("seed")) ;
 
 @P.y = val * 2 ;
 
+
 // ************************ RANDOM DISTRIBUTION WITH rand ***********************
 // There's other functions which can distribute evenly random value
 //  1. random_brj
@@ -199,6 +200,7 @@ for (int i = 0; i < chi("num"); i++)
 
     int pt = addpoint(0, newpos) ;
 }
+
 
 // ************************ random_brj & random_sobol ***********************
 // random_brj(seed, offset); function uses seed value with offset for evenly spacing
@@ -230,7 +232,6 @@ for (int i = 0; i < chi("num"); i++)
 
 
 // ************************ VECTOR DISTRIBUTION WITH random_sobol ***********************
-//
 int cpt = addpoint(0, set(0,0,0)) ;
 
 for (int i = 0; i < chi("num"); i++) ;
@@ -242,8 +243,6 @@ for (int i = 0; i < chi("num"); i++) ;
 
     addprim(0, "polyline", cpt, pt) ;
 }
-
-// 
 
 
 
