@@ -131,6 +131,19 @@ else
 
 
 // ************************ rand FUNCTION - EXERCISE 4 ***********************
+float randang = rand(@P + chf("seed")) * $PI * 2.0 ;
+int randcycle = ceil(rand(@P + chf("seed") + 2.4) * 4) ;
+
+float f = $PI * 2.0 * @Frame / $FEND * randcycle + randang ;
+float val = sin(f) ;
+
+val = fit(val, -1.0, 1.0, 0.25, 1.0) ;
+
+@pscale = val ;
+@Cd = set(val, 1 - val, 0.0) ;
+
+
+// ************************ NON-DETERMINISTIC RANDOMNESS ***********************
 //
 
 
