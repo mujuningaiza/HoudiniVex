@@ -50,6 +50,28 @@ float val = xnoise(@P * chf("scale")) ;
 
 
 // ************************ EXERCISE 1 - PERLIN NOISE ************************
+// Create 50/50 grid
+float val = noise(@P * chf("scale") + set(0 , chf("shift"), 0)) ;
+
+@P.y = val * chf("height") ;
+f@col = val ;
+@pscale = fit(clamp(val, 0.3, 0.7), 0.3, 0.7, 0.0, 1.0) ;
+
+// f@col will be used on color SOP (ramp from attribute)
+// then create box with and use copy to points to copy box onto grid above
+// You can animate shift using $T, play the animation to get the fun
+
+
+// ************************ EXERCISE 1 - PERLIN NOISE ************************
+float ang = radians(chf("ang"));
+float val = @ptnum / @numpt ;
+
+float x = sin(@ptnum * ang) ;
+float z = cos(@ptnum * ang) ;
+
+vector pos = set(x, @P.y, z) ;
+
+@P = pos ;
 
 
 
