@@ -135,6 +135,24 @@ float val = pnoise(pos, ts, ts, ts) ;
 
 f@density = val ;
 
+// Also we can decrease cpu calculation using copy SOP on grid created using for loop
+// volume box scaled to 2
+// use 1 by 1 box as boolean intersection on converted volume mesh
+// Then try to use the following codes for interesting animation
+int ts = chi("tile_size") ;
+float shift = chf("shift") ;
+int tt = chi("time_size") ;
+
+vector pos = @P * ts ;
+vector4 v = set(pos.x, pos.y, pos.z, shift * tt) ;
+
+
+float val = pnoise(v, ts, ts, ts, tt) ;
+
+f@density = val ;
+
+// ************************ FLOW NOISE ************************
+
 
 
 
