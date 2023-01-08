@@ -22,7 +22,34 @@
 
 
 // ************************ PERLIN NOISE ************************ 
-//
+float val = noise(@P) ;
+
+@P.y = val ;
+
+// ************************ SCALING FOR PERLIN NOISE ************************
+float val = noise(@P * chf("scale")) ;
+
+@P.y = val ;
+
+// You can also use direction scale in vector values (xyz)
+float val = noise(@P * set(chf("scale"), 1,1)) ;
+
+@P.y = val ;
+
+// ************************ SHIFTING FOR PERLIN NOISE ************************
+vector offset = set(chf("offset"), 0, 0) ;
+float val = noise(@P + offset) ;
+
+@P.y = val ;
+
+// ************************ SIMPLEX NOISE ************************
+// Same result as perlin noise but advanced version of it, xnoise(); is VEX function to be used for this
+float val = xnoise(@P * chf("scale")) ;
+
+@P.y = val ;
+
+
+// ************************ EXERCISE 1 - PERLIN NOISE ************************
 
 
 
