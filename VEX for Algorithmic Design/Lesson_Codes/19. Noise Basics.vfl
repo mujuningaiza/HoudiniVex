@@ -154,11 +154,48 @@ f@density = val ;
 // ************************ FLOW NOISE ************************
 // Same as periodic noise but has input for controlling periodic using float value ranging from 0 to 1
 // You can use flow attribute for repeated animation
+vector pos = @P * chf("scale") ;
+float shift = chf("shift") ;
+
+vector dir = flownoise(pos, shift) ;
+
+v@velocity = dir ;
+// Because on this the noise will give us 0-1 values if we
+// subtract 0.5 on each direction we'll get negative values to create amazing velocity
+// so the end code will be
+vector pos = @P * chf("scale") ;
+float shift = chf("shift") ;
+
+vector dir = flownoise(pos, shift) - set (0.5, 0.5, 0.5) ;
+
+v@velocity = dir ;
+// Animate shift value using expression i.e $FF / $FEND
 
 
+// Below is another example shown on grid surface changing points position in y (@P.y)
+// Hence visualized with color for interesting periodic
+float val = flownoise(@P * 2, chf("flow")) ;
 
-float col = flownoise(@P, chf("flow")) ;
-f@col = col ;
+f@val = val ;
+@P.y = val ;
+@Cd = val;
+// Animate shift value using expression i.e $FF / $FEND * n (n = any number as a multiplier)
+
+// ************************ CURL NOISE ************************
+// This is often used to create vector related fiel as it outputs vector values only
+// This will much each easier when compared to flownoise like in the above example on volume
+// Curl noise is not periodic, so the ends won't connects smoothly
+vector pos =@P * chf('scale') ;
+vector4 val = set(pos.x, pos.y, pos.z, chf('shift')) ;
+
+vector dir = curlnoise(val) ;
+
+v@velocity = dir ;
+// You can animate the shift value using $T
+
+
+// ************************ WORLEY NOISE ************************
+// This is cellular based noise
 
 
 
