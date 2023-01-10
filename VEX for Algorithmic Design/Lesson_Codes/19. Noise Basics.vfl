@@ -307,6 +307,7 @@ float val = anoise(pos, psize, psize, psize, turbulence, rough, atten) ;
 
 @P.y = - val * chf('height') ;
 f@col = val ;
+// Use col attribute on color node or anyhow you like
 
 
 
