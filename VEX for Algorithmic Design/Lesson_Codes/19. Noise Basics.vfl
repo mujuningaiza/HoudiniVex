@@ -285,6 +285,7 @@ float wval = f1 + f2 + f3 + f4 ;
 f@col = wval ;
 @P.y = wval * chf('height') ;
 
+
 // ************************ ALLIGATOR NOISE ************************
 // This creates something similar to worley noise but much simple compared to worley
 // anoise(); is VEX function to call alligator noise
@@ -310,7 +311,23 @@ f@col = val ;
 // Use col attribute on color node or anyhow you like
 // e.g 
 @Cd = chramp("col", val);
-//
+
+
+// ************************ VORONOI NOISE ************************
+// This is same as worley noise, but you can retreive f1 & f2
+// In addition to voronoi is that you can retrieve center of the cell as well as jitter vale (act like a seed value)
+// You can't retrieve f3 & f4, so kind hard to create ocean like surface
+// vnoise(position, jitter, seed, f1, f2, pos1, pos2); is VEX function to be used, output variables should be created
+// in order to be updated by voronoise noise (f1, f2, pos1  & pos2)
+float f1, f2 ;
+vector pos1, pos2 ;
+
+vector jitter = chv('jitter') ;
+int seed = chi("seed") ;
+
+vnoise(@P * chf('scale'), jitter, seed, f1, f2, pos1, pos2) ;
+
+@P.y = f1 ;
 
 
 
