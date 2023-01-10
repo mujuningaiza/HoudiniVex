@@ -196,6 +196,59 @@ v@velocity = dir ;
 
 // ************************ WORLEY NOISE ************************
 // This is cellular based noise
+// Create variable to be updated
+// i.e
+// int seed, float f1 & f2
+// Then those variable will be updated when you use wnoise() ; VEX function
+// So will be wnoise(position, seed, f1, f2) thus seed, f1 & f2 will be upated and you can use it wherever you like
+// E.g visualize seed into attribute & convert it into float by multiplying it to 0.00001
+// Then use that attribute on color node by setting it to random from attribute
+int seed ;
+float f1, f2 ;
+
+wnoise(@P * chf('scale'), seed, f1, f2) ;
+
+@P.y = f2 - f1 ;
+f@seed = seed * 0.00001;
+
+
+// ************************ EXERCISE 6 - WORLEY NOISE ************************
+// Let's create complex ocean like surface by using multiple parameters using vector4 input
+// Let's use wnoise(position, seed, f1, f2, f3, f4, periodx, periody, periodz, periodw)
+int seed ;
+float f1, f2, f3, f4 ;
+
+int tsize = chi("time_size") ;
+float shift = chf("shift") * tsize ;
+vector pos = @P * chf('scale') ;
+vector4 v = set(pos.x, pos.y, pos.z, shift) ;
+
+wnoise(v, seed, f1, f2, f3, f4, 0, 0, 0, tsize) ;
+float wval = f1 + f2 + f3 + f4 ;
+f@col = wval ;
+@P.y = wval * chf('height') ;
+
+// By changing period(xyz) you can create tileable surface
+// i.e create parametric period
+int seed ;
+float f1, f2, f3, f4 ;
+
+int tsize = chi("time_size") ;
+float shift = chf("shift") * tsize ;
+vector pos = @P * chf('scale') ;
+vector4 v = set(pos.x, pos.y, pos.z, shift) ;
+int tile = chi('tile') ;
+
+wnoise(v, seed, f1, f2, f3, f4, tile, tile, tile, tsize) ;
+
+float wval = f1 + f2 + f3 + f4 ;
+f@col = wval ;
+@P.y = wval * chf('height') ;
+// Then Use col attribute to change color of the surface (remember to set a range by inspecting color attribute)
+
+
+// ************************ MANHATTAN WORLEY NOISE ************************
+// 
 
 
 
