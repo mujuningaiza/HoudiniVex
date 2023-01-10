@@ -341,7 +341,44 @@ setpointgroup(0, "seed", pt, 1) ;
 
 
 // ************************ EXERCISE 7 - VORONOI NOISE ************************
-// 
+// We can use voronoi noise to create wall partition
+// Create cube and under cube create volume node
+// one for seed another for density
+// merge volume nodes together then use below codes to upadate seed attribute
+float f1, f2 ;
+vector pos1, pos2 ;
+int seed ;
+vector jitter = chv('jitter') ;
+
+
+vnoise(@P * chf('scale'), jitter, seed, f1, f2, pos1, pos2) ;
+
+f@seed = seed ;
+
+// then use another volume wrangle to update density
+// Because we need mid parts for the partition
+// create delete node and delete seed volume
+
+f@density = 0.0 ;
+
+for(int i = -1; i <=1; i+=2)
+{
+    for(int n = -1; n <=1; n+=2)
+    {
+        for( int t = -1; t <=1; t+=2)
+        {
+            float nseed = volumeindex(0, "seed", set(@ix + i, @iy + n, @iz + t)) ;
+            if(f@seed != nseed && @ix >0 && @ix < @resx - 1 && @iy >0 && @iy < @resy - 1 && @iz >0 && @iz < @resz - 1)
+            {
+                f@density = 1.0 ;
+            }
+        }
+    }
+}
+// Insert volumeblur node after delete node
+// finally use convert node to turn volume into geometry
+
+// Furthermore you can try the same setup using werley noise with manhattan or chebyshev algorithm type
 
 
 
