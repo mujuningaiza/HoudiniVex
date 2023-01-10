@@ -153,6 +153,10 @@ f@density = val ;
 
 // ************************ FLOW NOISE ************************
 // Same as periodic noise but has input for controlling periodic using float value ranging from 0 to 1
+// You can use flow attribute for repeated animation
+
+
+
 float col = flownoise(@P, chf("flow")) ;
 f@col = col ;
 
