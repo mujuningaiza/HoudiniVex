@@ -321,13 +321,28 @@ f@col = val ;
 // in order to be updated by voronoise noise (f1, f2, pos1  & pos2)
 float f1, f2 ;
 vector pos1, pos2 ;
-
+int seed ;
 vector jitter = chv('jitter') ;
-int seed = chi("seed") ;
+
 
 vnoise(@P * chf('scale'), jitter, seed, f1, f2, pos1, pos2) ;
 
-@P.y = f1 ;
+float val = f2 - f1 ;
+
+@P.y = val ;
+f@seed = seed * 0.00001 ;
+
+int pt = addpoint(0, pos1) ;
+setpointattrib(0, "seed", pt, f@seed) ;
+setpointgroup(0, "seed", pt, 1) ;
+
+// You can compare the result with voronoi fracture using on grid with column/row 2 and transfer attributes from points created
+// then colorize the fractured grid and see if color matches
+
+
+// ************************ EXERCISE 7 - VORONOI NOISE ************************
+// 
+
 
 
 
