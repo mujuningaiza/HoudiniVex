@@ -248,7 +248,65 @@ f@col = wval ;
 
 
 // ************************ MANHATTAN WORLEY NOISE ************************
-// 
+// Use the above codes and instead of wnoise add m so it's mwnoise
+// Then change color range and colorize according to your likeness
+// Create like mountain surface
+int seed ;
+float f1, f2, f3, f4 ;
+
+int tsize = chi("time_size") ;
+float shift = chf("shift") * tsize ;
+vector pos = @P * chf('scale') ;
+vector4 v = set(pos.x, pos.y, pos.z, shift) ;
+int tile = chi('tile') ;
+
+mwnoise(v, seed, f1, f2, f3, f4, tile, tile, tile, tsize) ;
+
+float wval = f1 + f2 + f3 + f4 ;
+f@col = wval ;
+@P.y = wval * chf('height') ;
+
+// ************************ CHEBYSHEV WORLEY NOISE ************************
+// Use the above codes and instead of Mwnoise replace m with c so it's cwnoise
+// Then change color range and colorize according to your likeness
+// Create like mechanical surface
+int seed ;
+float f1, f2, f3, f4 ;
+
+int tsize = chi("time_size") ;
+float shift = chf("shift") * tsize ;
+vector pos = @P * chf('scale') ;
+vector4 v = set(pos.x, pos.y, pos.z, shift) ;
+int tile = chi('tile') ;
+
+cwnoise(v, seed, f1, f2, f3, f4, tile, tile, tile, tsize) ;
+
+float wval = f1 + f2 + f3 + f4 ;
+f@col = wval ;
+@P.y = wval * chf('height') ;
+
+// ************************ ALLIGATOR NOISE ************************
+// This creates something similar to worley noise but much simple compared to worley
+// anoise(); is VEX function to call alligator noise
+// On this example we don't need vector4 value b'se we're using flat surface
+// but when you're dealing surface like sphere you can use vector4
+// anoise(pos, periodX, periodY, periodZ, turbulence, rough, atten); will be complete code
+// let the Grid be 1 by 1 (square)
+// output will always be float
+int psize = chi("pos_size") ;
+int tsize = chi('time_size') ;
+
+int turbulence = chi('turbulence') ;
+float rough = chf('rough') ;
+float atten = chf('atten') ;
+
+vector pos = @P * psize ;
+pos.y = chf('shift') * tsize ;
+
+float val = anoise(pos, psize, psize, psize, turbulence, rough, atten) ;
+
+@P.y = - val * chf('height') ;
+f@col = val ;
 
 
 
