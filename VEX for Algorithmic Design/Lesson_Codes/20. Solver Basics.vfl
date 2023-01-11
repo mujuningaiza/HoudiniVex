@@ -12,7 +12,59 @@
 
 
 */
+//
+// We've multiple types of solvers in Houdini
+// For instance DOP, POP, FLuids and SOP solver
+// In this we're going to deal with solver which can be used for modeling inside Houdini
+// The solver always calculates attribute from previous frame adding the given value to next frame
+float val = float(@ptnum) * chf("val") ;
+float move = chf("move") * val;
 
+//int poly = addprim(0, 'polyline') ;
+int pts[] ;
+
+@P.y += move ;
+
+for(int i = 0; i < @numpt; i++)
+{
+    int pt = i;
+    append(pts, pt) ;
+    
+    //addvertex(0, 0, @ptnum) ;
+}
+
+
+
+i@pts = len(pts) ;
+
+
+@P.y += 0.1 ;
+
+matrix mat = ident() ;
+rotate(mat, radians(3), set(0,2,0)) ;
+@P *= mat ;
+// Add trail SOP to visualize points being rotated as points are being moved up
+// Set point trail to connect as polygon and remove close rows & remember length
+
+// ************************ Basic Growth ************************
+// Create single point to be animated by solver
+// Group the point by any method
+// create empty primitive using wrangle 
+int prim = addprim(0, 'polyline') ;
+setpointgroup(0, "move", 0, 1)
+
+// The use below codes to be run on point group you've set above
+int npt = addpoint(0, @P);
+addvertex(0, 0, npt) ;
+
+@P.y += 0.1 ;
+
+matrix mat = ident() ;
+rotate(mat, radians(15), set(0,1,0)) ;
+@P *= mat ;
+
+
+// ************************ Vector flow on object ************************
 //
 
 
