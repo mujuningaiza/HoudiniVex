@@ -65,7 +65,11 @@ rotate(mat, radians(15), set(0,1,0)) ;
 
 
 // ************************ Vector flow on object ************************
-//
+// In this we want to see how to animate vector field/flow using solver
+// We're going to discuss on how to use guided object
+// Create guide object like pig-head, then create vector field using wrangle
+
+vector pos = @P * chf("scale") ;
 
 
 
