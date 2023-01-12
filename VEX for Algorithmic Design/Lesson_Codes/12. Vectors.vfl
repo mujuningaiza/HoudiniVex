@@ -10,7 +10,7 @@
 // In some vectors you don't need direction or size values
 // For example points on geometry you don't need direction or size value
 // Information you need is only position of each point (xyz) that's all.
-// Bute when you want to get direction value of that point
+// But when you want to get direction value of that point
 // always you'll get arrow pointing from 0,0,0
 
 
