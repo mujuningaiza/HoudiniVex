@@ -119,7 +119,18 @@ if(i@life < 0)
     removepoint(0, @ptnum) ;
 }
 
-//
+// Use near point to color the point
+int npts[] = nearpoints(0, @P, chf('dist')) ;
+
+i@count = len(npts) ;
+// Promote count attribute maximum to detail attribute with new name (countmax)
+// Use maximum count on colora max with below expression
+// detail("../" + opinput(".", 0), "countmax",0)
+
+// To visualize it create new line using normal attribute the add new prim
+int pt = addpoint(0, @P - @N * chf('length')) ;
+int line = addprim(0, 'polyline', @ptnum, pt) ;
+setpointattrib(0, "Cd", pt, @Cd) ;
 
 
 
