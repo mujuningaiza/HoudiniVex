@@ -133,5 +133,38 @@ int line = addprim(0, 'polyline', @ptnum, pt) ;
 setpointattrib(0, "Cd", pt, @Cd) ;
 
 
+// ************************ Vector flow inside Volume ************************
+// We need points inside volume object
+// create cube and insert volume with enough resolution like 50
+// Use volume wrangle to create curlnoise to modify points
+// we'll use vector4 values b'se we need to modify w position wchi will be 0 in this example
+vector4 pos =@P * chf('size') ;
+pos.w = @Time * chf('speep') ;
+vector dir = curlnoise(pos) ;
+
+v@velocity = dir ;
+
+// scatter points like 3k inside volume then we'll use modified position above to move points
+// connect scattered points on solver and volume wrangle on 2nd input of the solver then
+// use point wrangle to sample position from 2nd input which will be psoition modified by curlnoise
+vector dir = volumesamplev(1, "velocity", @P) ;
+
+@P += dir * chf('speed') ;
+@N = dir ;
+
+if(length(dir) < 0.01)
+{
+    vector rpos = rand(@P) ;
+    rpos -= set(0.5, 0.5, 0.5) ;
+    @P = rpos ;
+}
+// You can create @N from dir value then create new point from normal then connect it to create polyline
+// Set the coloe as well
+
+
+// ************************ Geometrical Modification ************************
+//
+
+
 
 
