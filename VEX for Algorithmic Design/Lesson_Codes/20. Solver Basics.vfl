@@ -94,6 +94,31 @@ if(i@life < 0)
 
 // Then insert ray node to copy attributes
 // i.e Minimum distance & Import Attributes from hits
+// Because all point will be removed we need to create points by sampling from the surface
+// Points should be created before removing points
+// uvsample(geometry, attr_name, uv_attr_name, uvw); is vex function to use
+// The function inputs is explained here
+// attr_name will be position "P", uv_attr_name, will be "UV", uvw will be predefined position
+// Input geometry will be pighead which is input 2 connected on solver
+// Create random position using rand function
+// sample position from uv attribute using random position you created
+// create new points using smapled position
+// finally apply life attribute for new points
+// Below codes show how the final code
+@P += @N * chf('speed') ;
+i@life--;
+
+if(i@life < 0)
+{
+    vector ruv = rand(@P) ;
+    vector pos = uvsample(1, "P", "uv", ruv);
+    int pt = addpoint(0, pos) ;
+    int life = floor(rand(@P + chf('seed')) * chi('max')) ;
+    setpointattrib(0, "life", pt, life) ;
+    
+    removepoint(0, @ptnum) ;
+}
+
 //
 
 
