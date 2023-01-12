@@ -68,8 +68,33 @@ rotate(mat, radians(15), set(0,1,0)) ;
 // In this we want to see how to animate vector field/flow using solver
 // We're going to discuss on how to use guided object
 // Create guide object like pig-head, then create vector field using wrangle
-
 vector pos = @P * chf("scale") ;
+vector dir = curlnoise2d(pos + @Time * chf('time')) ;
+// dir is still in 2D values (XY), we need to convert it into 3D
+//v@N = dir ;
+// change the surface using dihedral function (add z value)
+
+matrix3 mat = dihedral(set(0,0,1), @N) ;
+dir *= mat ;
+
+v@N = dir ;
+
+// Scatter point on pig head like 10,000
+// Then create random life on scattered point
+i@life = floor(rand(@P + chf('seed')) * chi('max')) ;
+
+// then use ray node with IMinimum distance & Import Attributes from hits
+// then create solver node and insert point wrangle with following codes
+@P *= @N + chf('speed') ;
+i@life--;
+if(i@life < 0)
+{
+    removepoint(0, @ptnum) ;
+}
+
+// Then insert ray node to copy attributes
+// i.e Minimum distance & Import Attributes from hits
+//
 
 
 
