@@ -2,8 +2,79 @@
 // ************************ WHAT IS HALF EDGE ************************
 // Half edge is edge directed edge which has direction information
 // And direction of the that edge is determined by primitive & order of vertices
+// Half edge always are calculated based on normal values of the primitive
 
 // ************************ HALF - EDGE FROM POINT 1 ************************
+// Half - Edges will be displayed according to vertex order
+// Some edge will show you value for destination point as clockwise direction
+int hedge = pointhedge(0, @ptnum) ;
+i@hedge = hedge ;
+
+int srcpt = hedge_srcpoint(0, hedge) ;
+int dstpt = hedge_dstpoint(0, hedge) ;
+
+i@xsrcpt = srcpt ;
+i@zdstpt = dstpt ;
+
+
+// ************************ HALF - EDGE FROM POINT 2 ************************
+// When you want to calculate half edges for any point you can set source point & destination point
+// When the value is not 0 going up then you've successfully retrieved half edge
+// But when the result is half edge result is -1 then the result is invalid
+// pointhedge(geometry, srcpoint, dstpoint) ; can give you negative result when you don't know the order according to normal direction
+// So you can use pointedge(geometry, point1, point2) ;
+// to retrieve edge value meaning point1 or point2 any point can be source & any can be destination
+// So this will retrieve the value automatic using correct order
+int hedge1 = pointhedge(0, 0, 1) ;
+int hedge2 = pointhedge(0, 1, 0) ;
+
+i@hedge1 = hedge1 ;
+i@hedge2 = hedge2 ;
+
+int hedge3 = pointedge(0, 0, 1) ;
+int hedge4 = pointedge(0, 1, 0) ;
+
+i@hedge3 = hedge3 ;
+i@hedge4 = hedge4 ;
+
+// ************************ CHECK HALF - EDGE VALIDITY ************************
+// At some point you might want to check if the resulted edge is correct or not, meaning it exists on primitive or not.
+// On grid with rows 2 by 2
+// Let's check is valid for edge 2
+// Since the edges for this primitive is 4 which is 0-3
+// If we input edge number above 3 the result will be 0 meaning the result is invalid
+i@valid1 = hedge_isvalid(0, 2) ;
+i@valid2 = hedge_isvalid(0, 21) ;
+
+// ************************ NEXT / PREVIOUS HALF - EDGE ************************
+// Sometimes you need to know the next edge or previous edge and source/destination point for edge
+int hedge = pointhedge(0, @ptnum) ;
+i@hedge = hedge ;
+
+int srcpt = hedge_srcpoint(0, hedge) ;
+int dstpt = hedge_dstpoint(0, hedge) ;
+
+i@hedge_src = srcpt ;
+i@hedge_dst = dstpt ;
+
+int nexthedge = hedge_next(0, hedge) ;
+int nextsrcpt = hedge_srcpoint(0, nexthedge) ;
+int nextdstpt = hedge_dstpoint(0, nexthedge) ;
+
+i@nexthedge = nexthedge ;
+i@nextedge_src =nextsrcpt ;
+i@nextedge_dst = nextdstpt ;
+
+int prevhedge = hedge_prev(0, hedge) ;
+int prevsrcpt = hedge_srcpoint(0, prevhedge) ;
+int prevdstpt = hedge_dstpoint(0, prevhedge) ;
+
+i@prevhedge = prevhedge ;
+i@prevedge_src = prevsrcpt ;
+i@prevedge_dst = prevdstpt ;
+
+// ************************ NEXT EQUIVALENT HALF - EDGE ************************
+// 
 
 
 
