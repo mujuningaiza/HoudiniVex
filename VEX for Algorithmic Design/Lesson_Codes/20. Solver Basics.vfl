@@ -180,6 +180,37 @@ dist = fit(dist, 0.0, rad, 1.0, 0) ;
 
 
 // ************************ Basic Fractal ************************
+// Create line using codes below at each frame
+vector pos = @P + v@vel ;
+
+int pt = addpoint(0, pos) ;
+
+int line = addprim(0, 'polyline', @ptnum, pt) ;
+
+setpointgroup(0, 'last', @ptnum, 0) ;
+setpointgroup(0, 'last', pt, 1) ;
+setpointattrib(0, 'vel', pt, v@vel) ;
+// Then use another wrangle to create branching
+if(@Frame % chi('frame') == 0)
+{
+    for(int i = -1; i <= 1; i+=2)
+    {
+        matrix mat = ident() ;
+        rotate(mat, chf('ang') * $PI * i, set(sin(@Time), 0,cos(@TIme))) ;
+        
+        vector vel = v@vel * mat ;
+        int pt = addpoint(0, @P + vel) ;
+        int line = addprim(0, 'polyline', @ptnum, pt) ;
+        
+        setpointgroup(0, 'last', pt, 1) ;
+        
+        setpointattrib(0, 'vel', pt, vel) ;
+    }
+    
+    setpointgroup(0, 'last', @ptnum, 0) ;
+}
+
+// ************************ Chained Solver ************************
 //
 
 
