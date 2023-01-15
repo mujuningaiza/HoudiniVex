@@ -211,7 +211,22 @@ if(@Frame % chi('frame') == 0)
 }
 
 // ************************ Chained Solver ************************
-//
+// Sometimes you can use multiple solvers to create interesting animation
+// So you can solver results to another SOP solver
+// Remember not to connect results of first chain solver to another solver instead conect it from 2nd input
+// Because if you connect results of solver to the 1st input of solver you'll get the 1st frame which is not good idea
+
+
+// ************************ ************************ ************************
+// Create box and add normal to prims using normal node
+// Create point using add node and use attributes below to create random normal
+// Because rand value will be 0-1, subtract 0.t on each direction so that you have neg #s
+// Normalize vel to avoid weirs result and multiply it with some low number
+vector vel = rand(chf('seed')) ;
+vel -= set(0.5, 0.5, 0.5) ;
+
+@N = normalize(vel) * chf('speed') ;
+// Now connect solver and connect point to 1st and box to 2nd input of the solver
 
 
 
