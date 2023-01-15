@@ -276,13 +276,15 @@ vel -= {0.5, 0.5, 0.5} ;
 // Create solver and use wrangle to calculate reflection between poins using pscale value between point
 // Use nearpoint(geometry, pt, maxdist); function but limit searching point to 2, b'se will be self and another point
 // Because input geometry is self i.e geohandle is 0
+@P += @N ;
+
 int npts[] = nearpoints(0, @P, @pscale * 2.0, 2) ;
-if (len(pts) == 2)
+if (len(npts) == 2)
 {
-    int pnt = npts[1] ;
+    int npt = npts[1] ;
     vector npos = point(0, "P", npt) ;
 
-    vector dir = normalize(dir = npos - @P) ;
+    vector dir = normalize(npos - @P) ;
     matrix mat = ident() ;
     rotate(mat, $PI, dir) ;
 
@@ -290,7 +292,34 @@ if (len(pts) == 2)
 
     @P = npos - dir * @pscale * 2.0 + @N ;
 }
+// Now we can use another point wrangle to create direction using bounding box of the sphere
+// We can use codes like we used on box
+// But we've to use some of other attributes to calculate the ball surface colliding with another surface
+// Not point to collide with surface, so we can use pscale value to calculate the radius value
+// We can use projected position - point position the multiply it with pscale value
+@P += @N ;
 
+int prim ;
+vector uv ;
+
+float dist = xyzdist(1, @P, prim, uv) ;
+vector norm = primuv(1, "N", prim, uv) ;
+vector pos = primuv(1, "P", prim, uv) ;
+
+vector ppos = @P + normalize(pos - @P) * @pscale ;
+vector dir = normalize(pos - ppos) ;
+
+if(dot(dir, norm) < 0)
+{
+    @N = -@N ;
+    matrix mat = ident() ;
+    rotate(mat, $PI, norm) ;
+    @N *= mat ;
+
+    @P = pos + dir * @pscale + @N ;
+    
+    f@col = rand(@P + chf('seed')) * 1000 ;
+}
 
 
 

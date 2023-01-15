@@ -1,0 +1,10 @@
+// *********************************************************************
+// ************************ WHAT IS HALF EDGE ************************
+// Half edge is edge directed edge which has direction information
+// And direction of the that edge is determined by primitive & order of vertices
+
+// ************************ HALF - EDGE FROM POINT 1 ************************
+
+
+
+
