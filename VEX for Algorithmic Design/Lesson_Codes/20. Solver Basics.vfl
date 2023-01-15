@@ -227,6 +227,70 @@ vel -= set(0.5, 0.5, 0.5) ;
 
 @N = normalize(vel) * chf('speed') ;
 // Now connect solver and connect point to 1st and box to 2nd input of the solver
+// Use point wrangle to move a point into normal direction
+@P += @N ;
+// Beacause we need to move point into different direction we can use dot product to move point into another direction
+// Because when a point touches a surface we need to change direction of the point into negative value
+// But b'se the point might move to that direction
+// We need to reflect the point to another direction
+// We need to change direction where point reflect to by rotating normal attribute using matrix
+// There4 when dot product is +ve this means that the point is inside the box, when is -ve then the point is out of the surface
+// We can calculate dot product of the points using minpos or xyzdist
+// But the advantage of using xyzdist is that it gives you additional outputs like UVV
+// which you can use to retrieve normal at specific point position
+// To change direction using matrix by using rotation matrix we can use surface normal as rotation axis
+// We need to rotate the point into 180 degrees
+// Create SOP solver and use below codes inside point wrangle
+@P += @N ;
+
+int prim ;
+vector uv ;
+
+float dist = xyzdist(1, @P, prim, uv) ;
+vector norm = primuv(1, "N", prim, uv) ;
+vector pos = primuv(1, "P", prim, uv) ;
+
+vector dir = normalize(pos - @P) ;
+
+if(dot(dir, norm) < 0)
+{
+    @N = -@N ;
+    matrix mat = ident() ;
+    rotate(mat, $PI, norm) ;
+    @N *= mat ;
+
+    @P = pos + @N ;
+}
+// Use copy to point to copy a sphere  onto moving point
+// Scale down the sphere so that points will be inside the large sphere copied above
+// Use isooffset to create volume on sphere and scatter low points for easy visul
+// Create initial point attribute on scattered points using point wrangle
+// Make the first speed low and second speed high such that you can see balls moving
+// E.g first speed 0.01 and second 0.015 or 0.02
+vector vel = rand(@P + chf('seed')) ;
+vel -= {0.5, 0.5, 0.5} ;
+
+@N = normalize(vel) * chf('speed') ;
+@pscale = chf('rad') ;
+
+// Create solver and use wrangle to calculate reflection between poins using pscale value between point
+// Use nearpoint(geometry, pt, maxdist); function but limit searching point to 2, b'se will be self and another point
+// Because input geometry is self i.e geohandle is 0
+int npts[] = nearpoints(0, @P, @pscale * 2.0, 2) ;
+if (len(pts) == 2)
+{
+    int pnt = npts[1] ;
+    vector npos = point(0, "P", npt) ;
+
+    vector dir = normalize(dir = npos - @P) ;
+    matrix mat = ident() ;
+    rotate(mat, $PI, dir) ;
+
+    @N = -@N * mat ;
+
+    @P = npos - dir * @pscale * 2.0 + @N ;
+}
+
 
 
 
