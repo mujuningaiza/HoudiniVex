@@ -163,6 +163,23 @@ if(length(dir) < 0.01)
 
 
 // ************************ Geometrical Modification ************************
+// Sometimes you can use solver to deform geometry
+// Create sphere with enough polygon and use sample_sphere_uniform(v); to deform the sphere
+float x = (@Time * ch('speed')) % 1.0 ;
+float y = fit(sin(@Time * chf('speed')), -1.0, 1.0, 0.0, 1.0) ;
+
+vector dir = sample_sphere_uniform(set(x, y, 1.0)) ;
+float rad = chf('rad') ;
+
+
+float dist = distance(@P, dir) ;
+dist = min(dist, rad) ;
+dist = fit(dist, 0.0, rad, 1.0, 0) ;
+
+@P += @N * dist * chf('move') ;
+
+
+// ************************ Basic Fractal ************************
 //
 
 
