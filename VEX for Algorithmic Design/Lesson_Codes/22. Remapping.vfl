@@ -13,6 +13,104 @@
 
 */
 // ************************ REMAPPING BASICS ************************
+// Remapping is switching from attribute into another attribute using VEX function
+// The purpose of remapping is be able to use attribute from one type into another type
+
+
+// ************************ REMAPPING WITH SCALE ************************
+// The basic remapping can be done by using multiplying value
+// Forexample we can scale the sphere using max_radius value ranging 0-5
+// Then use scale paramater ranging 0-1 to remap max rad to 0-1 values
+// This is pretty basic stuff
+float maxrad = chf('max_rad') ;
+float scale = chf('scale') ;
+
+@P *= maxrad * scale ;
+
+
+// ************************ REMAPPING WITH fit ************************
+// sometimes you don't want to get values 0 because sometimes might not be useful
+// You can try to use complex mathematical operation like add/substract/multiply
+// But that will be tedious work to do
+// That's when fit(value, omin, omax, nmin, nmax); comes into play
+// For the most cases you need to remap values that is ranging from 0-1
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = chf('scale') ;
+
+float size = fit(scale, 0.0, 1.0, minsize, maxsize) ; 
+
+@P *= size ;
+
+
+// ************************ REMAPPING WITH fit01 ************************
+// When you know the value you want to remap values that you already know are ranging from 0-1
+// You can skip the minsource and maxsource part by using fit01
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = chf('scale') ;
+
+float size = fit01(scale, minsize, maxsize) ; 
+
+@P *= size ;
+
+// ************************ REMAPPING WITH fit10 ************************
+// It's not necessary that min should be small and max should be large number
+// You can do the inverse and get same result which you'll use a lot
+// In this case will be
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = chf('scale') ;
+
+float size = fit(scale, 1.0, 0.0, minsize, maxsize) ; 
+
+@P *= size ;
+
+// So when you know values is from 1-0
+// you can skip minsource and maxsource and use direct
+// fit10(value, nmin, nmax); VEX function
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = chf('scale') ;
+
+float size = fit10(scale, minsize, maxsize) ; 
+
+@P *= size ;
+// Or you can even use fit01 and swap max to min, and min to max, it will still work fine
+
+float size = fit10(scale, maxsize, minsize) ; 
+
+@P *= size ;
+
+// ************************ REMAPPING WITH fit11 ************************
+// In this case the value you're going to use is ranging -1 to 1
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = sin(@Time) ;
+
+float size = fit11(scale, minsize, maxsize) ; 
+
+@P *= size ;
+
+
+// ************************ REMAPPING WITH efit ************************
+// Sometime you might have values extending the minsource and maxsource, when you use other functions
+// You might get clamped values
+// When the values extend specified minsource and maxsource you might the operation freeze
+// But when you don't want to clamp values from specified minsource and maxsource
+// Just use efit(value, omin, omax, nmin, nmax); function to avoid clamping
+float minsize = chf('min_size') ;
+float maxsize = chf('max_size') ;
+float scale = chf('scale') ;
+
+float size = efit(scale, 1.0, 0.0, minsize, maxsize) ; 
+
+@P *= size ;
+
+
+// ************************ EXERCISE 1 - REMAPPING FOR NOISE ************************
+// 
+
 
 
 
