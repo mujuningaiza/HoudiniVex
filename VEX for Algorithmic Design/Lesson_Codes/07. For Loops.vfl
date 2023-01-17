@@ -219,7 +219,7 @@ for(int i = 0; i < len(positions)-1; i++)
 
 
 
-// Sometimes you might want to run multiple fo loop at once to do comples geometry manipulations.
+// Sometimes you might want to run multiple for loop at once to do complete geometry manipulations.
 // As as result you've child/childen which will run first then parent loop will finalize.
 
 //      For Example;
