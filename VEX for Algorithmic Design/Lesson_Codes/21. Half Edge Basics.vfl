@@ -160,5 +160,71 @@ while (hedge != -1)
 removeprim(0, @primnum, 0) ;
 
 
+// ************************************ EXERCISE 3 - MESH BEVEL ***************************************
+// Let's first create corner bevels using point wrangle
+int hedge = pointhedge(0, @elemnum) ;
+int ncount = neighbourcount(0, @elemnum) ;
+
+float ratio = chf("ratio") ;
+
+int poly = addprim(0, 'poly') ;
+
+for (int i = 0; i < ncount; i++)
+{
+    int dstpt = hedge_dstpoint(0, hedge) ;
+    vector dstpos = point(0, "P", dstpt) ;
+
+    vector pos = @P + (dstpos - @P) * ratio ;
+
+    int npt = addpoint(0, pos) ;
+    
+    hedge = hedge_prev(0, hedge) ;
+    hedge = hedge_nextequiv(0, hedge) ;
+    addvertex(0, poly, npt) ;
+}
+
+int prims[] = pointprims(0, @elemnum) ;
+foreach(int pr; prims)
+{
+    removeprim(0, pr, 1) ;
+}
+
+removepoint(0, @elemnum) ; // This do nothing and can be disregarded
+
+// Next lets use primitive wrangle to create mid faces
+//
+int hedge = primhedge(0, @elemnum) ;
+int start = hedge ;
+float ratio = chf('ratio') ;
+
+int poly = addprim(0, 'poly') ;
+
+while(hedge != -1)
+{
+    int src = hedge_srcpoint(0, hedge) ;
+    int dst = hedge_dstpoint(0, hedge) ;
+    
+    vector srcpos = point(0, "P", src) ;
+    vector dstpos = point(0, "P", dst) ;
+    
+    vector pos1 = srcpos + (dstpos - srcpos) * ratio ;
+    vector pos2 = dstpos + (srcpos - dstpos) * ratio ;
+    
+    int pt1 =  addpoint(0, pos1) ;
+    int pt2 =  addpoint(0, pos2) ;
+    addvertex(0, poly, pt1);
+    addvertex(0, poly, pt2);
+    
+    hedge = hedge_next(0, hedge) ;
+    
+    if( hedge == start)
+    {
+        break ;
+    }
+}
+
+removeprim(0, @elemnum, 1) ;
+
+
 
 
