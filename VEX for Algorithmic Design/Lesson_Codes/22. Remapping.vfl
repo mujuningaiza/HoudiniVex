@@ -155,7 +155,19 @@ float col = fit11(val, 0.0, 1.0) ;
 f@dist = dist * col;
 
 
-// ************************ REMAPPING WITH RAMP ************************
+// ************************ REMAPPING WITH chramp (RAMP) ************************
+float maxdist = detail(0, 'maxdist') ;
+
+float height = fit(f@dist, 0.0, maxdist, 0.0, 1.0) ;
+
+height = chramp('ram', height) ;
+
+height = fit10(height, 0.0, chf('max_height')) ;
+
+@P.y += height ;
+
+
+// ************************ REMAPPING WITH lerp ************************
 
 
 
