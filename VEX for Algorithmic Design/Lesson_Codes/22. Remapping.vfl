@@ -1,0 +1,12 @@
+// *********************************************************************
+// ************************ WHAT IS REMAPPING ************************
+// Half edge is edge directed edge which has direction information
+// And direction of the that edge is determined by primitive & order of vertices
+// Half edge always are calculated based on normal values of the primitive
+
+// ************************ REMAPPING BASICS ************************
+//
+
+
+
+
