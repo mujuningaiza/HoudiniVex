@@ -74,7 +74,29 @@ i@prevedge_src = prevsrcpt ;
 i@prevedge_dst = prevdstpt ;
 
 // ************************ NEXT EQUIVALENT HALF - EDGE ************************
-// 
+// The purpose of this is to look for edge shared by multiple primitives
+// So the goal here is to look single edge shared by either 2 prims or more
+// hedge_next(geometry, hedge); is the VEX function to be used in order to retrieve shared edge
+// So you must have known edge which you can retrieve by using source point and destination point
+// So you can use any method to retrieve edges
+int hedge = pointhedge(0, 1, 4) ;
+i@hedge = hedge ;
+
+int nextedge_equiv1 = hedge_nextequiv(0, hedge) ;
+int nextedge_equiv2 = hedge_nextequiv(0, nextedge_equiv1) ;
+
+int src = hedge_srcpoint(0, nextedge_equiv1) ;
+int dst = hedge_dstpoint(0, nextedge_equiv1) ;
+
+i@nextedge_equiv1 = nextedge_equiv1 ;
+i@nextedge_equiv2 = nextedge_equiv2 ;
+
+i@src = src ;
+i@dst = dst ;
+
+
+// ************************************ EXERCISE 1 - DUAL MESH ***************************************
+//
 
 
 
