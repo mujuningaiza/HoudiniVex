@@ -133,7 +133,7 @@ for (int i = 0; i < num; i++)
 
 i[]@val = values;
 
-// Then you access array from detail using array variabe with vriable name from detail
+// Then you access array from detail using array variabe with variable name from detail
 // using variable i.e /i/f/v i[]@arrayValue;
 
 // Like the above example you will access by typing into another wrangle as follows.
