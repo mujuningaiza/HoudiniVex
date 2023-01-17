@@ -96,7 +96,68 @@ i@dst = dst ;
 
 
 // ************************************ EXERCISE 1 - DUAL MESH ***************************************
+// You can dual mesh by using divide and check compute dual for faster
+// But we need to create it manually by using helf-edge functions
+// by using functions like neighbourcount(geo, int value); we can get number of neighbour points
+// Using prev/nextequiv we create points at each face center
+// Then finally remove prims and their points using foreach() synctax
+int hedge = pointhedge(0, @elemnum) ;
+
+int ncount = neighbourcount(0, @elemnum) ;
+int poly = addprim(0, 'poly') ;
+
+for(int i = 0; i < ncount; i++)
+{
+    int prim = hedge_prim(0, hedge) ;
+    vector pos = prim(0, "P", prim) ;
+    
+    int npt = addpoint(0, pos) ;
+    
+    hedge = hedge_prev(0, hedge) ;
+    hedge = hedge_nextequiv(0, hedge) ;
+    
+    addvertex(0, poly, npt) ;
+}
+
+int prims[] = pointprims(0, @elemnum) ;
+foreach(int pr; prims)
+{
+    removeprim(0, pr, 1) ;
+}
+
+removepoint(0, @elemnum) ; // This actually do nothing at all
+
+// ************************************ EXERCISE 2 - MESH SUBDIVISION ***************************************
 //
+int hedge = primhedge(0, @elemnum) ;
+int start = hedge ;
+
+while (hedge != -1)
+{
+    vector pos = @P ;
+    int cpt1 = addpoint(0, pos) ;
+
+    int nhedge = hedge_nextequiv(0, hedge) ;
+    int nprim = hedge_prim(0, nhedge) ;
+    vector pos2 = prim(0, 'P', nprim) ;
+
+    int cpt2 = addpoint(0, pos2) ;
+    
+    int srcpt = hedge_srcpoint(0, hedge) ;
+    
+    int tri = addprim(0, 'poly', cpt1, srcpt, cpt2) ;
+    
+    
+    hedge = hedge_next(0, hedge) ;
+
+    
+    if(hedge == start)
+    {
+        break ;
+    }
+}
+
+removeprim(0, @primnum, 0) ;
 
 
 
