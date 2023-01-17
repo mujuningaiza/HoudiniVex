@@ -109,7 +109,33 @@ float size = efit(scale, 1.0, 0.0, minsize, maxsize) ;
 
 
 // ************************ EXERCISE 1 - REMAPPING FOR NOISE ************************
-// 
+// First create noise values uisng vector4 attribute
+// The goal here is to animate 4th value on vector4 (w) based on @Time
+// Then store noise attribute to points for later use
+// The goal is to retrieve min & max noise value
+// Using attribute promote node we can retieve min & max and store them to detail and access later using detail function/expression
+vector pos = @P * chf('scale') ;
+vector4 seed = set(pos.x, pos.y, pos.z, @Time) ;
+
+float noiseval = noise(seed) ;
+
+f@noiseval = noiseval ;
+// After you've stored required value now you can use another wrangle to deform the geometry
+float minval = detail(0, 'minnoiseval') ;
+float maxval = detail(0, 'maxnoiseval') ;
+
+float minheight = chf('min_height') ;
+float maxheight = chf('max_height') ;
+
+float height = fit(f@noiseval, minval, maxval, minheight, maxheight) ;
+float col = fit(f@noiseval, minval, maxval, 0.0, 1.0) ;
+
+@P += @N * height ;
+f@col = col ;
+// col attribute is stored to be used on color node using ramp from attribute
+
+
+// ************************ EXERCISE 1 - REMAPPING SURFSACE DIST ************************
 
 
 
