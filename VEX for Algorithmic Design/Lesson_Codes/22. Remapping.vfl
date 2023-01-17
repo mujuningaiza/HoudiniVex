@@ -135,7 +135,27 @@ f@col = col ;
 // col attribute is stored to be used on color node using ramp from attribute
 
 
-// ************************ EXERCISE 1 - REMAPPING SURFSACE DIST ************************
+// ************************ EXERCISE 1 - REMAPPING SURFACE DIST ************************
+vector npos = point(1, "P", 0) ;
+int npt = nearpoint(0, npos) ;
+
+int closest = -1 ;
+
+float dist = surfacedist(0, itoa(npt), "P", @elemnum, closest, "surface") ;
+
+float ang = efit(dist, 0.0, chf('range_dist'), 0, $PI * 2.0) - @Time * 5;
+
+float val = sin(ang) ;
+
+float height = fit11(val, chf('tmin'), chf('tmax')) ;
+float col = fit11(val, 0.0, 1.0) ;
+
+@P += @N * height ;
+
+f@dist = dist * col;
+
+
+// ************************ REMAPPING WITH RAMP ************************
 
 
 
