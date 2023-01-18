@@ -182,7 +182,106 @@ vector npos = point(1, "P", @ptnum) ;
 
 
 // ************************ EXERCISE 2 - REMAPPING WITH lerp ************************
-// 
+// Create sphere with large radius like 4 and convert it into volume with enough resolution
+// Scatter points on volume with small point as starting point like 5 points
+// Create id based on point and create scale value using rand(@P) ;
+// Then fit scale bwteewn desired value so that you have different scales
+// you can even fit vector values using floats values
+// write scale value as attribute
+i@id = @ptnum ;
+
+vector scale = rand(@P) ;
+
+float min = chf('min') ;
+float max = chf('max') ;
+
+@scale = fit01(scale, min, max) ;
+
+// Using another wrangle connect sphere as base, coptyToPoints and pointwrangles which was used to create scale & id
+// We need to access point count and all points id from copy to point
+int count = npoints(2) ;
+
+float f = fit(@Frame, 1, $FEND + 1, 0.0, 1.0) ;
+int i = floor(f * count) ;
+float ff = (f % (1.0 / count)) * count ;
+
+int npts1[] = findattribval(1, "point", "id", i) ;
+int npt1 = npts1[@ptnum] ;
+vector npos1 = point(1, "P", npt1) ;
+
+int npts2[] = findattribval(1, "point", "id", (i+1) % count) ;
+int npt2 = npts2[@ptnum] ;
+vector npos2 = point(1, "P", npt2) ;
+
+f@ff = ff ;
+
+@P = lerp(npos1, npos2, ff) ;
+
+// ************************* Below is detailed description for the above codes to interpolate verctors ************************
+int count = npoints(2) ; // Access point count from scttered points
+
+float f = fit(@Frame, 1, $FEND + 1, 0.0, 1.0) ; // Create float variable from 1st to last frame and fit them 0-1
+// using $FEND + 1 means we need to have values not exceeding number of point so that when we need to access ID we wont have
+// a value exceeding id we've stored
+// Because we need to access single id at every specific frame according to id distribution
+int i = floor(f * count) ; // Create varible to access id attribute at specified frame
+float ff = (f % (1.0 / count)) * count ; // Fit values from 0-1 by multiplying instead of using fit functions
+
+int npts1[] = findattribval(1, "point", "id", i) ; // find attribute from points, wring point inside () means findattribval from point class
+int npt1 = npts1[@ptnum] ; // Access each point value from array using ptnum b'se all sphere will have same ptnum b'se we copied to points
+vector npos1 = point(1, "P", npt1) ; // now access each point position
+
+int npts2[] = findattribval(1, "point", "id", (i+1) % count) ; // Same like above but we need to reset when id is more that amount and get rmains we need to reset it back to 0
+int npt2 = npts2[@ptnum] ; // Same like above
+vector npos2 = point(1, "P", npt2) ; // Same like above
+
+@P = lerp(npos1, npos2, ff) ; // Blend in point position from single sphere to another sphere
+
+// *******************************************************************************************************
+// Also we can use chramp function to create smooth interpolation or something like easy in/out
+// use chramp on ff
+// i.e ff = chramp('ramp', f) ;
+// here how the code will okks like
+int count = npoints(2) ;
+
+float f = fit(@Frame, 1, $FEND + 1, 0.0, 1.0) ;
+int i = floor(f * count) ;
+float ff = (f % (1.0 / count)) * count ;
+ff = chramp('ramp', f) ;
+
+int npts1[] = findattribval(1, "point", "id", i) ;
+int npt1 = npts1[@ptnum] ;
+vector npos1 = point(1, "P", npt1) ;
+
+int npts2[] = findattribval(1, "point", "id", (i+1) % count) ;
+int npt2 = npts2[@ptnum] ;
+vector npos2 = point(1, "P", npt2) ;
+
+@P = lerp(npos1, npos2, ff) ;
+
+// *******************************************************************************************************
+// Also we can use smooth function for creating easy in/out
+// the function is smooth(value1, value2, amount);
+// Here we use ff as blending amount
+int count = npoints(2) ;
+
+float f = fit(@Frame, 1, $FEND + 1, 0.0, 1.0) ;
+int i = floor(f * count) ;
+float ff = (f % (1.0 / count)) * count ;
+ff = smooth(0.0, 1.0, ff) ;
+
+int npts1[] = findattribval(1, "point", "id", i) ;
+int npt1 = npts1[@ptnum] ;
+vector npos1 = point(1, "P", npt1) ;
+
+int npts2[] = findattribval(1, "point", "id", (i+1) % count) ;
+int npt2 = npts2[@ptnum] ;
+vector npos2 = point(1, "P", npt2) ;
+
+@P = lerp(npos1, npos2, ff) ;
+
+
+//
 
 
 
