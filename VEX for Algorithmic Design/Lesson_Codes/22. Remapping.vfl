@@ -168,6 +168,21 @@ height = fit10(height, 0.0, chf('max_height')) ;
 
 
 // ************************ REMAPPING WITH lerp ************************
+// lerp is used to interpolates btn 2 values
+// When you have value not ranging from 0-1 you need to remap values into range of 0-1
+float val1 = chf('val') ;
+
+float val = sin(@Time) ;
+
+val = fit11(val, 0.0, 1.0) ;
+
+vector npos = point(1, "P", @ptnum) ;
+
+@P = lerp(@P, npos, val) ;
+
+
+// ************************ EXERCISE 2 - REMAPPING WITH lerp ************************
+// 
 
 
 
