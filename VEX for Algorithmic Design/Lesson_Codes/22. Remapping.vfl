@@ -281,7 +281,22 @@ vector npos2 = point(1, "P", npt2) ;
 @P = lerp(npos1, npos2, ff) ;
 
 
-//
+// ************************ UV - REMAPPING BASICS ************************
+// You can access UV information and remap 3D object to 2D object using point wrangle
+// You can access point position from vertex information
+// pointvertices(geometry, ptnum); is the function to access point vertex
+// Then use point vertex information to access uv vector position
+int vtx = pointvertex(0, @ptnum) ;
+
+vector uv = vertex(0, "uv", vtx) ;
+
+v@zx = uv ;
+
+@P = lerp(@P, uv, chf('val')) ;
+
+
+// ************************ EXERCISE 3 - UV Remapping ************************
+// 
 
 
 
