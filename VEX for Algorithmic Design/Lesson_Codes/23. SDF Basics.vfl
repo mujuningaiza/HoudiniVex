@@ -2,18 +2,17 @@
 // ************************ WHAT IS SDF ************************
 // What will be discussed here will be
 /*
-    1. Basic remapping with fit
-    2. Fit function exercises
-    3. Fit & ramp
-    4. Fit & lerp
-    5. Easing with fit, ramp & lerp
-    6. UV remapping
-    7. UV remapping exercise
+    1. What is SDF
+    2. Available Data
+    3. Modify SDF with VEX
+    4. Collision detection with SDF
+    5. Vector field with SDF
 
 
 */
-// ************************ SDF BASICS ************************
-
+// ************************ What is SDF ************************
+// SDF stand for sign distance field, which is one type of volume in Houdini
+// 
 
 
 
