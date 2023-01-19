@@ -296,7 +296,39 @@ v@zx = uv ;
 
 
 // ************************ EXERCISE 3 - UV Remapping ************************
-// 
+// We can use UV information position on each grid to create something like a bump
+int vtx = pointvertex(0, @ptnum) ;
+vector uv = vertex(0, "uv", vtx) ;
+
+float x = chf('x') ;
+float y = chf('y') ;
+
+uv = uv % set(x, y, 1.0) ;
+uv = fit(uv, set(0, 0, 0), set(x, y, 0), set(0, 0, 0), set(1, 1, 1)) ;
+uv *= $PI ;
+
+float xh = sin(uv.x) ;
+float yh = sin(uv.y) ;
+
+@P += @N * (xh * yh) * chf('height') ;
+// Below are commented code for easy understanding
+int vtx = pointvertex(0, @ptnum) ; // Access vertex point
+vector uv = vertex(0, "uv", vtx) ; // get vector information based on uv
+
+float x = chf('x') ;
+float y = chf('y') ;
+
+uv = uv % set(x, y, 1.0) ; // Use modulus to split uv vector into small values
+uv = fit(uv, set(0, 0, 0), set(x, y, 0), set(0, 0, 0), set(1, 1, 1)) ; // fit uv info into specific range
+uv *= $PI ; // convert uv into angle
+
+float xh = sin(uv.x) ; // create wave in x
+float yh = sin(uv.y) ; // create wave in y
+
+@P += @N * (xh * yh) * chf('height') ; // Move point position into normal direction multiplied by waveX & waveY
+
+
+//
 
 
 
