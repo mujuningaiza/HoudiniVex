@@ -328,8 +328,5 @@ float yh = sin(uv.y) ; // create wave in y
 @P += @N * (xh * yh) * chf('height') ; // Move point position into normal direction multiplied by waveX & waveY
 
 
-//
-
-
 
 
