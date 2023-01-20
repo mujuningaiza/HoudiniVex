@@ -48,6 +48,35 @@ f@surface += chf('val') ;
 
 // ************************ Animated SDF Modification ************************
 // 
+float val = sin(@P.y * $PI * chi('num') + @Time * 10) * chf('dist') ;
+
+f@surface += val ;
+
+
+// ************************  SDF Modification with Gradient ************************
+// In order to change SDF value you need to change it's border surface
+// So using operation like * won't work
+// You need to use + & - wont work because we want to do offseting to the surface
+float val = f@surface ;
+vector dir = volumegradient(0, 'surface', @P) ;
+
+vector dirXZ = dir ;
+dirXZ.y = 0.0 ;
+dirXZ = normalize(dirXZ) ;
+float ang = atan2(dirXZ.z , abs(dirXZ.x)) ;
+
+float v = sin(ang * chi('num')) ;
+v = fit11(v, 0.0, 1.0) ;
+v = chramp('ramp', v) ;
+v = fit01(v, 0.0, chf('dist')) ;
+
+f@surface += v ;
+// Convert SDF to polygons and use below codes on point wrangle to visualize color
+// Connect converted polygon to 1st input and VDB smooth to 2nd input
+// We need to sample volume surface onto converted polygon
+float col = volumesample(1, "surface", @P) ;
+
+f@col = clamp(col, -chf('min'), 0.0) ;
 
 
 
