@@ -12,7 +12,17 @@
 */
 // ************************ What is SDF ************************
 // SDF stand for sign distance field, which is one type of volume in Houdini
-// 
+// It's same as fog type because both uses voxel data type
+// In other hand SDF is used to visualize surface of the geometry using voxel value
+
+
+// ************************ Check SDF Values with Points ************************
+// Value of SDF close to surface will be 0, outside the surface will be +ve while inside the surface will be -ve
+float val = f@surface ;
+
+int pt = addpoint(0, @P) ;
+
+setpointattrib(0, "val", pt, val) ;
 
 
 
