@@ -26,6 +26,27 @@ setpointattrib(0, "val", pt, val) ;
 
 
 // ************************ Check SDF Gradient with Points ************************
+float val = f@surface ;
+vector dir = volumegradient(0, 'surface', @P) ;
+
+int pt = addpoint(0, @P) ;
+setpointattrib(0, "val", pt, val) ;
+setpointattrib(0, "N", pt, dir) ;
+
+
+// ************************ Visualize SDF Value with Fog Volume ************************
+// You can create Houdini Volume from Bound of the SDF and use wrangle to copy SDF values to isoOffset
+float val = volumesample(1, "surface", @P) ;
+
+f@density = val ;
+
+
+// ************************ Basic SDF Modification with VEX ************************
+// When you use +ve value the surface will shrink while -ve value will expand the value
+// This is working based on surface gradient value
+f@surface += chf('val') ;
+
+// ************************ Animated SDF Modification ************************
 // 
 
 
