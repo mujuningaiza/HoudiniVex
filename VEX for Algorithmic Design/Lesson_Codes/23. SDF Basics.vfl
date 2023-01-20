@@ -77,6 +77,51 @@ f@surface += v ;
 float col = volumesample(1, "surface", @P) ;
 
 f@col = clamp(col, -chf('min'), 0.0) ;
+// Finally use col attribute on color (ramp from attribute)
+
+
+// ************************  Basic Collision with SDF ************************ 
+// You can use volume SDF as collision to  shape object
+// For instance place a sphere above the grid
+// Convert sphere to VDB and sample surface value so that if points are inside the volume will move to the normal direction of the volume surface
+float val = volumesample(1, "surface", @P) ;
+
+vector dir = volumegradient(1, "surface", @P) ;
+
+if(val <= 0)
+{
+    @P += dir * abs(val) ;
+}
+
+
+// ************************  Animated Collision with SDF ************************
+// We need to have grid to be animated like a mud by sphere using solver
+// So animate sphere using wrangle before converting it into SDF
+// Use below codes to animate
+@P.x += @Time * 0.2 ;
+@P.y -= @Time * 0.04 ;
+
+float ang = @Time ;
+vector axis = set(0, 1, 0) ;
+
+matrix mat = ident() ;
+
+rotate(mat, ang, axis) ;
+
+@P*= mat ;
+// Volume wrangle
+float val = volumesample(1, "surface", @P) ;
+
+vector dir = volumegradient(1, "surface", @P) ;
+
+if(val <= 0)
+{
+    @P += dir * abs(val) ;
+}
+
+
+// ************************  Basic Vector Animation with SDF Gradient ************************
+// 
 
 
 
