@@ -25,5 +25,9 @@ int pt = addpoint(0, @P) ;
 setpointattrib(0, "val", pt, val) ;
 
 
+// ************************ Check SDF Gradient with Points ************************
+// 
+
+
 
 
