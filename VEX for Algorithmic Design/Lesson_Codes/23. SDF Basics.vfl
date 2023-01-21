@@ -121,7 +121,46 @@ if(val <= 0)
 
 
 // ************************  Basic Vector Animation with SDF Gradient ************************
-// 
+// Create a test geometry like rubberToy
+// Convert it into SDF using VDB from polygon (make sure to check fill interior)
+// Create isoOffset from same geometry
+// Scatter points inside like 10k
+// connect point at first input of the solver
+// On 2nd input connect SDF and on 3rd connect isoOffset
+// Then use the following codes inside solver
+// Note that connection on point wrangle inside solver is
+// 1st prev frame, 2nd connect SDF and 3rd scattered points from input 3 (sttered points same as outer points)
+float val = volumesample(1, "surface", @P) ;
+vector dir = volumegradient(1, "surface", @P) ;
+
+if(val >= 0.0)
+{
+    vector pos = point(2, "P", @ptnum) ;
+    @P = pos ;
+}
+
+@P += dir * chf('speed') ;
+@N = dir ;
+f@val = val ;
+
+// Use attribute promote to retrieve val col attribute minimum (save the attribute to detail)
+// Then use color ramp from attribute
+// Fill in the following expression on color min
+detail("../" + opinput(".", 0), "minval", 0)
+
+// Use the following codes to create new points and apply same color or random color
+vector pos = normalize(@N) * chf('size') ;
+pos = @P + pos ;
+
+int pt = addpoint(0, pos) ;
+int line = addprim(0, 'polyline', @ptnum, pt) ;
+vector col = rand(pos * chf('col')) ;
+
+setpointattrib(0, 'Cd', pt, @Cd) ;
+
+
+// ************************  Extended Vector Field from SDF ************************
+//
 
 
 
