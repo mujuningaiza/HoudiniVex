@@ -161,6 +161,25 @@ setpointattrib(0, 'Cd', pt, @Cd) ;
 
 // ************************  Extended Vector Field from SDF ************************
 //
+vector dir = volumegradient(1, "surface", @P) ;
+vector cdir = curlnoise(@P * chf('smooth') + @Time * chf('speed')) * chf('scale') ;
+
+v@velocity = normalize(dir + cdir) ;
+// Now you can update points on geometry using modified volume using volumesamplev(geohandle, attribute, vector_value) ;
+float val = volumesample(1, "surface", @P) ;
+vector dir = volumesamplev(3, "velocity", @P) ; //volumegradient(1, "surface", @P) ;
+
+if(val >= 0.0)
+{
+    vector pos = point(2, "P", @ptnum) ;
+    @P = pos ;
+}
+
+@P += dir * chf('speed') ;
+@N = dir ;
+f@val = val ;
+
+//
 
 
 
