@@ -1,17 +1,41 @@
 // *********************************************************************
 // ************************ WHAT IS FORCE ************************
-// What will be discussed here will be
-/*
-    1. What is Force
-    2. Available Data
-    3. Modify SDF with VEX
-    4. Collision detection with SDF
-    5. Vector field with SDF
 
 
-*/
+
 // ************************ What is Force ************************
-//
+// Force is an acceleration applied to an object in direction
+
+
+// ************************ Applying Force ************************
+// Create a single point and set its position on top like 50 in y direction
+// Creating velocity using attribute create and name it velocity as vector attribute
+// then modify it using below code and upate point position using velocity
+vector gravity = set(0.0, -0.05, 0.0) ;
+
+v@velocity += gravity ;
+
+@P += @velocity ;
+// You can create ground using the following codes
+if(@P.y < 0)
+{
+    @P.y = 0 ;
+}
+// or use below code, and vex will activate single code which is maximum
+
+@P.y = max(@P.y, 0) ;
+
+
+// ************************ Bouncing ************************
+// Sometimes objet you want to apply force sometimes have initial velocity and you want to modify the velocity
+// Above we've multplied the velocity to the whole axis but we need to multiply -ve value only in y and create bounce in all axis
+if(@P.y < 0.0)
+{
+    v@velocity.y *= -1;
+    v@velocity *= chf('bounce') ;
+    
+    @P.y = 0 ;
+}
 
 
 
