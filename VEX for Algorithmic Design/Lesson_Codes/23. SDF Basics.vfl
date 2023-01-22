@@ -129,7 +129,7 @@ if(val <= 0)
 // On 2nd input connect SDF and on 3rd connect isoOffset
 // Then use the following codes inside solver
 // Note that connection on point wrangle inside solver is
-// 1st prev frame, 2nd connect SDF and 3rd scattered points from input 3 (sttered points same as outer points)
+// 1st prev frame, 2nd connect SDF and 3rd scattered points from input 3 (scattered points same as outer points)
 float val = volumesample(1, "surface", @P) ;
 vector dir = volumegradient(1, "surface", @P) ;
 
