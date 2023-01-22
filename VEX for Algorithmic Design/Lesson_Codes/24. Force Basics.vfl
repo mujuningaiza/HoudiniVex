@@ -36,6 +36,136 @@ if(@P.y < 0.0)
     
     @P.y = 0 ;
 }
+// In case the floor is not straight as a plane (i.e have bumps, you need to get normal direction),
+// This will be discussed in later chapters b'se its advanced topic to cover
+
+
+// ************************ Force For Multiple Objects ************************
+// Scatter points on circle (can be anything flat like a grid) & let the object be on top of ground like 50 in y and radius like 5
+// Set initial velocity wrangle using the folowing codes
+vector vel = @P ;
+vel.y = 1 ;
+vel = normalize(vel) * rand(@P) * 0.5 ;
+
+v@velocity = vel ;
+
+
+// ************************ Force with Mass ************************
+// In real World object move according to it's weight (weight = force) & mass it the property of the object
+// How fast the object move depends on its size
+// When the object is bigger the force becomes smaller
+// F = MA
+// F (force) = M(mass) A(Acceleration)
+// In another word force = gravity
+// So from above codes after setting initial velocity use another point wrangle to create mass & pscale
+float mass = rand(@P * chf('seed')) ;
+mass = fit01(mass, 1.0, 3.0) ;
+
+f@mass = mass ;
+@pscale = mass ;
+
+// After we've created initial mass, and consider back at F = MA, we want to get A value which will be added to the currentvelocity
+// We've F so the equation will be (A = Force/Mass)
+// So we want to update velocity using acceleration
+// We want to divide grvity to the mass
+// Write the following codes on wrangle inside solver on gravity_force 
+vector gravity = set(0.0, -0.05, 0.0) ;
+vector acc = gravity / f@mass ;
+
+v@velocity += acc ;
+
+@P += @velocity ;
+
+
+// ************************ Air Friction ************************
+// The friction when object move will happen before the acceleration starts,
+// thus air will change the object direction
+// Hence more friction on small object and less friction on bigger objects
+// So we need to create Air Friction inside solver before gravity have been created
+vector friction = v@velocity ;
+friction = -normalize(friction) * chf('friction') ;
+
+v@velocity += friction ;
+// Just incase you need to feel the bigger vs small air friction you can multiply friction by pscale
+// So the code wil be
+vector friction = v@velocity ;
+friction = -normalize(friction) * chf('friction') * f@pscale ;
+
+v@velocity += friction ;
+
+
+// ************************ Water Friction ************************
+// We can when object enter the water the friction might cause an object to slow down
+// So we want to update the friction based on water level
+// Set the box or whatever you need with enough value a box like size of 100/20/100 and uniform scale of 5 might be enough
+// Convert the object into sdf and fill interior and set enough voxel like 2
+// Connects the sdf to the 2nd input of the solver
+// Then on air force (wrangle) use update the above code by sampling the value of sdf to update friction
+// remember to set enough friction like 0.2 to get the real feeling
+float sdf = volumesample(1, 'surface', @P) ;
+
+if(sdf < 0)
+{
+    vector friction = v@velocity ;
+    friction = -normalize(friction) * chf('friction') ;
+    
+    v@velocity += friction ;
+}
+// You'll get the jittering, since this is looking weird let's remove it
+// so
+float sdf = volumesample(1, 'surface', @P) ;
+
+if(sdf < 0)
+{
+    vector friction = -v@velocity * chf('friction') ;
+    
+    v@velocity += friction ;
+}
+
+//Since the object will use the point to be placed on ground, we can add some condtion on bounce wrangle so that the position on y uses pscale
+if(@P.y < @pscale)
+{
+    v@velocity.y *= -1;
+    v@velocity *= chf('bounce') ;
+    
+    @P.y = @pscale ;
+}
+
+
+// ************************ Wind Force ************************
+// From previous setup remove water setup and let's set some wind
+// Remove air friction and set some wind in x
+// We need to add the resulted wind into velocity, just pretty easy 😁❤️
+vector wind = set(chf("wind"), 0, 0) ;
+
+v@velocity += wind ;
+
+// ************************ Turbulance Force ************************
+// In this let's use the external force other than wind
+// Wind was one direction force
+// Now let's introduce another complex external force using volume to introduce turbulance being applied to the balls
+// So first create volume, and use volume wrangle to set the following vel
+vector axis = chv('axis') ;
+
+vector vel = @P ;
+vel.y = 0 ;
+vel = normalize(vel) ;
+vel.y = (noise(@P + 0.01) - 0.5) * 5 ;
+vel = normalize(vel) ;
+
+matrix mat = ident() ;
+rotate(mat, $PI * 0.5, axis) ;
+vel *= mat ;
+
+v@vel = vel ;
+// Then connect volume wrangle to the 2nd input of the solver and add sampled vel value to the velocity attribute
+// Disable wind then
+//vector turb = set(chf("wind"), 0, 0) ;
+vector turb = volumesamplev(1, "vel", @P)  ;
+turb *= chf("turbulance") ;
+
+v@velocity += turb ;
+//
 
 
 
