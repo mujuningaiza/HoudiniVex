@@ -1,9 +1,61 @@
 // *********************************************************************
-// ************************ WHAT IS FORCE ************************
+// ************************ VEX FOR ALGORITHMIC DESIGN ************************
+// ************************ FORCES EXTENDED ************************
+
+// ************************ What will be discussed ************************
+/*
+    1. Attractor (gravitational) Forces
+    2. Angular Force + Motion
+    3. Pendulum Simulation
+    4. Spring Force
 
 
+*/
+// ************************ Attractor Forces Algorithm (Gravitational Forces) ************************
+// The algorithm is simple
+// We have one big object, ans small multiple objects
+// Small object will move to the big object
+// In order to move the object we need some informations
+// Center of large object and centter of each small object
+// Direction of the object which can be calculated by subtracting vectors (Big object - small)
+// Length of the vector which
+// So to calculate force will be
+// F = V*S (Velocity * Strength of the force) 
+// S = MassMover * MassAttractor * gravity / l2 (sqr)
+// So simply we can say
+// F = V * MassMover * MassAttractor * gravity / l2 (sqr)
 
-// ************************ What is Force ************************
+
+// ************************ Simple Attractor Force ************************
+//Create 2 points
+// Mover point and attractor point
+// On  both points create mass attribute
+// Create gravitation attribute on attractor point
+// Create velocity attribute on mover
+// Apply mass attribute to pscale by reducing them down like * 0.5 or any value you like
+float massM = f@mass ;
+float massA = point(1, "mass", 0) ;
+
+vector attractorPos = point(1, "P", 0) ;
+
+float l = distance(attractorPos , @P ) ;
+
+float g = point(1, "gravitation", 0) ;
+
+vector v = normalize(attractorPos - @P) ;
+
+float s = massM * massA * g / (l * l) ;
+s = clamp(s, chf('min_force'), chf('max_force')) ;@pscale = f@mass ;
+
+vector force = v * s ;
+
+v@vel += force ;
+v@vel = normalize(v@vel) * min(length(v@vel), chf('max_speed')) ; // Let limit velocity when the object is too far
+
+@P += v@vel ;
+
+
+// ************************ Multiple Attracted Objects ************************
 //
 
 
