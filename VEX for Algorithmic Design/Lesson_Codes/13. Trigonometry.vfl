@@ -68,7 +68,7 @@ f@pie2 = $PI ;
 // Create line in X only and insert transform node for rotation in Z
 // Create Two point attributes to generate more line for height and width so that you can have triangle
 // Create a open arc circle, use line length to control circle radius
-// Create a link on wrangle for radius (in this case wil be line length to circle)
+// Create a link on wrangle for radius (in this case will be line length to circle)
 // and ang value ranging 0-360 for transform node (rotate z) 
 
 // Create width line (horizontal)
