@@ -108,7 +108,101 @@ v@vel = normalize(v@vel) * min(length(v@vel), chf('max_speed')) ;
 // Change maxSpeed to 10000  and min force to 0.001 & max force to 0.3 or, play the animation to see the results
 
 // ************************ Attracted Objects with Heading ************************
-// 
+// To show where moving object is heading to you can use attractor direction or velocity direction
+// Most of the case using velocity direction make it looks natural
+// Therefore we need to create normal attribute from velocity value by normalizing it
+// Create pointy box to show the heading, make the box size (0.25, 0.25, 0.2)
+float massM = f@mass ;
+
+vector totalforce = {0, 0, 0} ;
+
+for(int i =0; i < npoints(1); i++)
+{
+    float massA = point(1, "mass", i) ;
+    
+    vector attractorPos = point(1, "P", i) ;
+    
+    float l = distance(attractorPos , @P ) ;
+    
+    float g = point(1, "gravitation", i) ;
+    
+    vector v = normalize(attractorPos - @P) ;
+    
+    float s = massM * massA * g / (l * l) ;
+    s = clamp(s, chf('min_force'), chf('max_force')) ;
+    
+    vector force = v * s ;
+    totalforce += force ;
+}
+
+v@vel += totalforce ;
+v@vel = normalize(v@vel) * min(length(v@vel), chf('max_speed')) ;
+
+@P += v@vel ;
+@N = normalize(v@vel) ;
+// Change the max speed to 0.06, play animation to see the result
+
+// ************************************************************************************************
+// We can animate attractors to make it more interesting
+// Create SDF from sphere that's scattering points
+// Give SDF enough voxel like 1, don't forget to make sphere like sphere by giving it more frequency
+// Use solver to move attractor points
+vector pos = @P * 0.01 ;
+vector4 pos4 = set(pos.x, pos.y, pos.z, @Time) ;
+
+vector f1 = curlnoise(pos4) ;
+vector f2 = set( 0, 0, 0) ;
+
+float val = volumesample(1, 'surface', @P) ;
+
+if(val > 0)
+{
+    f2 = -volumegradient(1, 'surface', @P) ;
+}
+
+vector force = (f1 + f2) * chf('k') ;
+
+v@vel += force ;
+v@vel = normalize(v@vel) * min(length(v@vel), chf('max_vel')) ;
+
+@P += v@vel ;
+// Set K to 0.1 & Max Vel to 0.5
+
+
+// ************************ Angular Force Algorithm ************************
+// In Attractor Force we were incrementing velocity value
+// In Angular Force we're incrementing Angle
+// The calculation is pretty same, except that we're calculating float angle to be used as rotation speed
+// So speed will be incremented by solver, if we don't need that we can decrease by multiplying with some tricks
+// f = massM * massC * g / (l * l) (so force will become angle)
+// a += f ;
+
+
+// ************************ Orbit Angular Force ************************
+//
+// f = massM * massC * g / (l * l)
+
+float massM = f@mass ;
+vector axis = set(0, 1, 0) ;
+
+vector posC = point(1, "P", 0) ;
+float massC = point(1, "mass", 0) ;
+float g = point(1, 'gravitation', 0) ;
+float l = distance(@P, posC) ;
+    
+float f = massM * massC * g / (l * l) ;
+f = min(f, chf('max_force')) ;
+    
+f@ang = f ;
+f@ang = min(f@ang, chf('max_ang')) ;
+
+
+matrix mat = ident() ;
+rotate(mat, f@ang, axis) ;
+
+@P -= posC ;
+@P *= mat ;
+@P += posC ;
 
 
 
