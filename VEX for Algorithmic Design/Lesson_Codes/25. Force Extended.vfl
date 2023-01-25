@@ -67,7 +67,48 @@ f@mass = fit01(rand(@P), 0.1, 10) ;
 
 
 // ************************ Multiple Attractor Objects ************************
-//
+// Objects can be attracted to multiple objects
+// Create big sphere with uniform scale like 40, use isOffset ans scatter few points like 5 or any
+// Create mass using random function
+f@mass = fit01(rand(@P), 30, 40) ;
+
+@pscale = f@mass * 0.05 ;
+
+// Modify point force using for each loop
+float massM = f@mass ;
+
+vector totalforce = {0, 0, 0} ;
+
+for(int i =0; i < npoints(1); i++)
+{
+    float massA = point(1, "mass", i) ;
+    
+    vector attractorPos = point(1, "P", i) ;
+    
+    float l = distance(attractorPos , @P ) ;
+    
+    float g = point(1, "gravitation", i) ;
+    
+    vector v = normalize(attractorPos - @P) ;
+    
+    float s = massM * massA * g / (l * l) ;
+    s = clamp(s, chf('min_force'), chf('max_force')) ;
+    
+    vector force = v * s ;
+    totalforce += force ;
+}
+
+v@vel += totalforce ;
+v@vel = normalize(v@vel) * min(length(v@vel), chf('max_speed')) ;
+
+@P += v@vel ;
+// Change maxSpeed to 2 or any and min force to 0.01 & max force to 1, play the animation to see the results
+// Change maxSpeed to 1000 or any and min force to 0.01 & max force to 0.1 or 0.5, play the animation to see the results
+// Change scattered points on attractor to 3 and global seed to 3.35
+// Change maxSpeed to 10000  and min force to 0.001 & max force to 0.3 or, play the animation to see the results
+
+// ************************ Attracted Objects with Heading ************************
+// 
 
 
 
