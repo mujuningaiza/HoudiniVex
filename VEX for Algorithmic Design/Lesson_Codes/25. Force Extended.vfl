@@ -56,7 +56,18 @@ v@vel = normalize(v@vel) * min(length(v@vel), chf('max_speed')) ; // Let limit v
 
 
 // ************************ Multiple Attracted Objects ************************
-//
+// Multiple Objects can be attracted to single object
+// Scatter points on vulume sphere using isoOffset on polygon sphere
+// These points will be mover objects, so change mass using wrangle so that we've random mass
+// Try to change gravitation force on attractor object to 0.1
+// To get the difference you can try to bump up max speed to something like 5
+f@mass = fit01(rand(@P), 0.1, 10) ;
+
+@pscale = f@mass * 0.05 ;
+
+
+// ************************ Multiple Attractor Objects ************************
+// 
 
 
 
