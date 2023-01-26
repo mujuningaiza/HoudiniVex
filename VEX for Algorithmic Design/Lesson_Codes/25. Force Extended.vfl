@@ -355,7 +355,9 @@ dir *= mat ;
 
 
 // ************************ Simple Spring ************************
-// 
+// When you introduce gravity on spring force, sometimes you might not get target length you've set
+// So you need to rise stiffness and increase damping value such that the spring force can slow down
+// In this instance make stifness 1 and dmaping value 0.9
 vector pivotpos = point(0, "P", 0) ;
 vector v = normalize(pivotpos - @P) ;
 
