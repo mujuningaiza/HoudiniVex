@@ -235,8 +235,127 @@ rotate(mat, f@angM, set(0,1,0)) ;
 // Larger mass large movement, small mass small movement
 // Distance will matter to, very far the object will move slowly hence the near will move faster
 // Therefore distance will be used to estimate force speed/strenght of an object
-// force = (g * sin(ang) * length * mass) / l
+// force = (g * sin(ang) * mass) / l
 // ang += force
+// If no dumping the angle will be same from side to side to the infinity loop
+// Dumping is something like friction or air resistance which will be dragging down force.
+
+
+// ************************ Single Pendulum ************************
+// Create point group on 2nd point and measure perimeter on line
+// And set initial values using point wrangle
+f@ang = radians(chf('ang')) ;
+
+vector axis = set(0, 0, 1) ;
+
+matrix mat = ident() ;
+rotate(mat, f@ang, axis) ;
+
+@P *= mat ;
+f@mass = chf('mass') ;
+@pscale = f@mass * chf('scale') ;
+f@vel = 0.0 ;
+// In here start with 45 ang, mass of 1 & scale of 0.2
+
+// Then use the following on point wrangle inside the solver
+float l = prim(0, "perimeter", 0) ;
+float g = chf('gravity') ;
+float mass = f@mass ;
+
+
+float force = -g * sin(f@ang) * mass / l ;
+f@vel += force ;
+f@vel *= chf('damping') ;
+
+f@ang += f@vel ;
+
+vector axis = set(0, 0, 1) ;
+vector dir = {0, -1, 0} ;
+matrix mat = ident() ;
+rotate(mat, f@ang, axis) ;
+
+dir *= mat ;
+
+@P = dir * l ;
+// Damping will be speed reduction, set value small closer to 1 like 0.99 ans watch speed decreasing as time goes by
+// Above code will have to run on ball grp you've set
+// Change gravitation, mass & length of line to see how the speed change
+
+
+// ************************ Multiple Pendulums ************************
+// Copy previous setup
+// Place line ang group above and insert for each number loop
+// Place point wrangle btn block begin & block end then use below code to set initial for iteration numbers
+int ite = detail(1, 'iteration') ;
+int numite = detail(1, 'numiterations') ;
+
+@P.z = ite ;
+
+float minlen = chf('minlen') ;
+float maxlen = chf('maxlen') ;
+
+float y = -fit(ite, 0, numite - 1, minlen, maxlen) ;
+y = -fit11(sin(y), minlen, maxlen) ;
+
+if(inpointgroup(0, "ball", @ptnum) == 1)
+{
+    @P.y = y ;
+}
+
+// Now we want to access length for each primitive
+// We can use point number arrays, now in here I don't understand how we access point array like by first index [0]
+// Take a look at this int prim = pointprims(0, @ptnum) [0] ; & int pivotpt = primpoints(0, prim) [0] ; 😒😒🤷‍♂️ 
+// Because point position have changed, using directio (0, -1, 0) is not ok, intead we need to get each point direction
+// There4 we need to add position we get from each point to the direction vector
+// There4 use code inside solver as follows
+int prim = pointprims(0, @ptnum) [0] ;
+int pivotpt = primpoints(0, prim) [0] ;
+
+vector pivotpos = point(0, "P", pivotpt) ;
+
+float l = prim(0, "perimeter", prim) ;
+float g = chf('gravity') ;
+float mass = f@mass ;
+
+
+float force = -g * sin(f@ang) * mass /l ;
+f@vel += force ;
+f@vel *= chf('damping') ;
+
+f@ang += f@vel ;
+
+vector axis = set(0, 0, 1) ;
+vector dir = {0, -1, 0} ;
+matrix mat = ident() ;
+rotate(mat, f@ang, axis) ;
+
+dir *= mat ;
+
+@P = pivotpos + dir * l ;
+
+
+// ************************ Spring Force Algorithm ************************
+// Spring force will move two objects inward or outward
+// Objects are being connected by a line
+// So each object has mass, vector value (v), and probably stifness
+// so we can assume as object1 will act as spring and object1 will act as gravity
+// so we'll have two forces here
+// F1 = spring
+// F2 = gravity
+// F = F1 + F2
+// F1 = vector * S1 (strength)
+// S1 = mass1 * (l - tl) * n (l = length, tl = target length = pulling length which can be inward or outward and n = stiffness)
+// If tl is pulling outward then will be +ve, while pulling inward will be -ve (remember that) (l + tl) or l - tl
+// On tl 
+// Therefore complete equation will be
+// In here stiffnes is used as gravitation force
+// F1 = V1 * mass1 * (l - tl)2 * n * mass2
+// F2 = V2 * mass2 * (l - tl)2 * n * mass1
+// We multiply mass of the object with another object to have balanced force
+
+
+// ************************ Simple Spring ************************
+// 
 
 
 
