@@ -356,6 +356,24 @@ dir *= mat ;
 
 // ************************ Simple Spring ************************
 // 
+vector pivotpos = point(0, "P", 0) ;
+vector v = normalize(pivotpos - @P) ;
+
+float l = distance(pivotpos, @P) ;
+float tl = f@targetlength ;
+float diffl = (l - tl) ;
+float n = chf('stiffness') ;
+
+vector f1 = v * f@mass * diffl * diffl * diffl / abs(diffl) * n * 0.5 ;
+
+vector f2 = set(0, -1, 0) * chf('gravity') * f@mass ;
+
+v@vel += f1 ;
+v@vel += f2 ;
+
+v@vel *= chf('damping') ;
+
+@P += v@vel ;
 
 
 
