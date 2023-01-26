@@ -180,20 +180,18 @@ v@vel = normalize(v@vel) * min(length(v@vel), chf('max_vel')) ;
 
 // ************************ Orbit Angular Force ************************
 //
-// f = massM * massC * g / (l * l)
-
-float massM = f@mass ;
-vector axis = set(0, 1, 0) ;
-
 vector posC = point(1, "P", 0) ;
 float massC = point(1, "mass", 0) ;
+float massM = f@mass ;
 float g = point(1, 'gravitation', 0) ;
 float l = distance(@P, posC) ;
-    
+
+vector axis = set(0, 1, 0) ;
+  
 float f = massM * massC * g / (l * l) ;
 f = min(f, chf('max_force')) ;
     
-f@ang = f ;
+f@ang += f ;
 f@ang = min(f@ang, chf('max_ang')) ;
 
 
