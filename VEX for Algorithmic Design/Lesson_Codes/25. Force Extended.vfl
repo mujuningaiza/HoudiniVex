@@ -204,7 +204,16 @@ rotate(mat, f@ang, axis) ;
 
 
 // ************************ Angular Motion Algorithm ************************
-//
+// This is rotating object by itself using it pivot, thefore we rotate it position
+// What we do in Houdini we rotate it's Normal as vector value
+// Since this will be by itselft we don't care about other's object mass or gravitation
+// The object will have it's mass and co-efficient value (gravitation)
+// f = mass*g
+// ang += f ;
+
+
+// ************************ Self Rotation with Angular Motion ************************
+// 
 
 
 
