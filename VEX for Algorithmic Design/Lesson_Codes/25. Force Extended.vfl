@@ -203,5 +203,9 @@ rotate(mat, f@ang, axis) ;
 @P += posC ;
 
 
+// ************************ Angular Motion Algorithm ************************
+//
+
+
 
 
