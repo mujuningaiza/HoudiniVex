@@ -213,6 +213,23 @@ rotate(mat, f@ang, axis) ;
 
 
 // ************************ Self Rotation with Angular Motion ************************
+float mass = f@mass ;
+float g = f@gravitation ;
+
+float force = mass * g ;
+force = min(force, chf('max_force')) ;
+
+f@angM += force ;
+f@angM = min(f@angM, chf('max_ang')) ;
+
+matrix mat = ident() ;
+rotate(mat, f@angM, set(0,1,0)) ;
+
+@N *= mat ;
+// Do the exercise, so that self rotation is affected by center object.
+
+
+// ************************ Pendulum Algorithm ************************
 // 
 
 
