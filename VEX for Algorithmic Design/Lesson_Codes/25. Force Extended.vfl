@@ -230,7 +230,13 @@ rotate(mat, f@angM, set(0,1,0)) ;
 
 
 // ************************ Pendulum Algorithm ************************
-// 
+// This is a arc movement based on angle
+// The object is pinned on fixed position, therefore the object will roatating on angle based on its mass
+// Larger mass large movement, small mass small movement
+// Distance will matter to, very far the object will move slowly hence the near will move faster
+// Therefore distance will be used to estimate force speed/strenght of an object
+// force = (g * sin(ang) * length * mass) / l
+// ang += force
 
 
 
