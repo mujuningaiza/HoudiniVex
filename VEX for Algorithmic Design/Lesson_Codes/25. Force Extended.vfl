@@ -367,6 +367,7 @@ float diffl = (l - tl) ;
 float n = chf('stiffness') ;
 
 vector f1 = v * f@mass * diffl * diffl * diffl / abs(diffl) * n * 0.5 ;
+f1 = normalize(f1) * min(length(f1), chf('max_force1')) ;
 
 vector f2 = set(0, -1, 0) * chf('gravity') * f@mass ;
 
@@ -376,6 +377,60 @@ v@vel += f2 ;
 v@vel *= chf('damping') ;
 
 @P += v@vel ;
+
+
+// ************************ Chained Spring (ROpe) ************************
+//Point values
+if(@ptnum == 0 || @ptnum == npoints(0) - 1)
+{
+    setpointgroup(0, "pin", @ptnum, 1) ;
+}
+
+f@mass = chf("mass") ;
+v@vel = set(0, 0, 0) ;
+
+// Prim values
+f@targetlength = f@perimeter ;
+
+//Inside Solver using Prim Wrangle
+int pts[] = primpoints(0, @elemnum) ;
+
+for(int i =0; i < len(pts); i++)
+{
+    int pt1 = pts[i] ;
+    int pt2 = pts[(i + 1) % len(pts)] ;
+    
+    vector pos1 = point(0, "P", pt1) ;
+    vector pos2 = point(0, "P", pt2) ;
+    float mass1 = point(0, "mass", pt1) ;
+    float mass2 = point(0, "mass", pt2) ;
+    
+    vector v = normalize(pos2 - pos1) ;
+    float l = distance(pos1, pos2) ;
+    float tl = f@targetlength ;
+    float diffl = l - tl ;
+    
+    float n = chf('stiffness') ;
+    
+    
+    vector force = v * mass1 * mass2 * (diffl * diffl) * (diffl / abs(diffl)) * n ;
+    force = normalize(force) * min(length(force), chf('max_force')) ;
+    
+    setpointattrib(0, "vel", pt1, force, "add") ;
+}
+
+//Inside Solver using Point Wrangle (set gravity)
+vector force = set(0, -1, 0) * chf('gravity') ;
+
+v@vel += force * f@mass;
+
+//Inside Solver using Point Wrangle (Update point position)
+if(inpointgroup(0, 'pin', @ptnum) == 0)
+{
+    v@vel *= chf('ddamping') ;
+    @P += v@vel ;
+}
+//
 
 
 
