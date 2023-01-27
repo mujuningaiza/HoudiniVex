@@ -53,5 +53,34 @@ to see the differences for both methods
 // Insert 3 different transform node as follows, Translate X  = 1, rotate Y = 30 and Translate y = 0.5
 
 
+// ************************ Recursion with ForEach Loop + VEX ************************
+// Wire Point Wrangle from begin1 and it's output to end1
+// We want to create all transformations as we did previous and delete group and create new points
+// Addnew points to the group, and remove original point from the group
+float steplenx = chf('step_len_x') ;
+float stepleny = chf('step_len_y') ;
+float stepang = chf('step_ang') ;
+
+vector pos = @P ;
+pos = pos + v@dir * steplenx ;
+
+matrix mat = ident() ;
+rotate(mat, radians(stepang), set(0, 1, 0)) ;
+pos *= mat ;
+
+pos += set(0, 1, 0) * stepleny ;
+
+int npt = addpoint(0, pos) ;
+
+setpointattrib(0, 'dir', npt, v@dir) ;
+
+
+setpointgroup (0, 'last', npt, 1) ;
+setpointgroup (0, 'last', @ptnum, 0) ;
+
+
+//
+
+
 
 
