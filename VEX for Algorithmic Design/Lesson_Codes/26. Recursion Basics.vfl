@@ -77,9 +77,47 @@ setpointattrib(0, 'dir', npt, v@dir) ;
 
 setpointgroup (0, 'last', npt, 1) ;
 setpointgroup (0, 'last', @ptnum, 0) ;
+// Compared to the first method of using bunch of nodes, it's economical using wrangle since it's multi-threded
+// On simple scene might be seen easier, but when things get complicated you might get slow performance
+// So good idea is to pack all process into single wrangle
 
 
-//
+// ************************ Recursion with Solver ************************
+// We can copy wrangle node used with all same setups and the result will be same
+// Copy the point wrangle and paste inside solver to get similar results
+
+
+// ************************ Recursion VEX only ************************
+// We can use same codes we used above, the only thing that is different is using for loop with iteration number
+// Generally speaking this is hard to do, but when you make it muscle memory then as time goes on will become eaiser at some time
+vector pos = @P ;
+
+for(int i =0; i < chi('num'); i++)
+{
+    float steplenx = chf('step_len_x') ;
+    float stepleny = chf('step_len_y') ;
+    float stepang = chf('step_ang') ;
+    
+    pos = pos + v@dir * steplenx ;
+    
+    matrix mat = ident() ;
+    rotate(mat, radians(stepang), set(0, 1, 0)) ;
+    pos *= mat ;
+    
+    pos += set(0, 1, 0) * stepleny ;
+    
+    int npt = addpoint(0, pos) ;
+    
+    setpointattrib(0, 'dir', npt, v@dir) ;
+    
+    
+    setpointgroup (0, 'last', npt, 1) ;
+    setpointgroup (0, 'last', @ptnum, 0) ;
+}
+
+
+// ************************ Sierpinski Triangle with ForEach Loop ************************
+// 
 
 
 
