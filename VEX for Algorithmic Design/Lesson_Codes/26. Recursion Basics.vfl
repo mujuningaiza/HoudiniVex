@@ -21,7 +21,36 @@
 // The most common application of Recursion is in mathematics and computer science,
 // where a function being defined is apllied with its own definition.
 // We're going to use this as mathematics & computer science inside Houdini
-//
+// For this (when a thing is defined in terms of itself or of its type) in mathematics we have a formula like this
+// f(x) = 1 + f(x + 1)
+// and here you can see that function f is using on another side with different value  (x + 1)
+// So we can have value from right side which contain f information
+// where we can break it down like
+// = 1 + (1 + f(x + 2))
+// = 1 + (1 + f(x + 3))
+// recursion has many usage, one popular of it's usage is creating fractal pattern
+
+
+// ************************ Recursion in Houdini ************************
+// Three main ways to implement Recursion inside Houdini
+/*
+    1. For each feedback loop (simplest)
+    2. Solver (useful when you want to create recursive animation)
+    3. VEX only (most difficult way to implement)
+
+Most of the time you might prefer using for each or solver and avoid wrangle (VEX)
+but b'se this is a lecture we're going to learn how to implement using wrangles as well
+to see the differences for both methods
+
+*/
+
+
+// ************************ Recursion with ForEach Loop ************************
+// Use for each number and set foreach_begin to fetch feedback andforeach_end to feedback each iteration
+// Create single point and group it as last
+// Insert for each number and wire single node for group delete and delete last group (point)
+// Wire delete node from begin and select to delete last as non selected (ponit)
+// Insert 3 different transform node as follows, Translate X  = 1, rotate Y = 30 and Translate y = 0.5
 
 
 
