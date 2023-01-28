@@ -251,6 +251,29 @@ for(int s = 0; s < numtri; s++)
 
 // ************************ 2D L-System Tree ************************
 // 
+float branchang = radians(chf('branchang')) ;
+//f@len *= chf('len') ;
+
+for(int i = 0; i < 3; i++)
+{
+    float a = -branchang + i * branchang + f@ang ;
+    vector dir = set(1, 0, 0) ;
+    
+    matrix mat = ident() ;
+    rotate(mat, a, set(0, 1, 0)) ;
+    dir *= mat ;
+    
+    vector newpos = @P + dir * f@len ;
+    
+    int newpt = addpoint(0, newpos) ;
+    int line = addprim(0, "polyline", @ptnum, newpt) ;
+    setpointgroup(0, "end", newpt, 1) ;
+    //setpointattrib(0, "len", newpt, f@len * chf("decrease")) ;
+    setpointattrib(0, "len", newpt, f@len * 0.5) ;
+    setpointattrib(0, "ang", newpt, a) ;
+}
+
+setpointgroup(0, "end", @ptnum, 0) ;
 
 
 
