@@ -117,7 +117,25 @@ for(int i =0; i < chi('num'); i++)
 
 
 // ************************ Sierpinski Triangle with ForEach Loop ************************
-//
+// We need to create triangle using circle SOP
+// Then on each side of triangle we want to create triangle pointing to half of the side
+// So doing so we get equal 3 triangles leaving use with empty space in the middle
+// We need to scale each primitive using one point as pivot point
+// We need to place forEach Primitive and ForEachPoint
+// For eachPoint will be used as PIVOT for scaling
+// When creating sometning with recursive by using for each start with normal houdini nodes instead of using wrangles
+// In case there's no option consider wrangles
+// Insert For Each Number
+// Set for EachBegin Number to Fetch FeedBack and EachEnd Number to Feedback Each Iteration
+// Insert For Each Primitive in btn for each number
+// Insert For each Point
+// Create null from for each point begin and name it PIVOT
+// Use transform to scale each primitive begin but set pivot using expression
+// point("../PIVOT", 0, "P", 0) == this will access point position first atribute which is x (xyz) = (012)
+// Access other attributes for y & z by 1 & 2
+// Connect scale to For Each Point End, you will get results. Try to change number iteration on for each number end
+
+// Now the downside of using the above method is that it makes confusion to look at it, but it's working
 
 
 
