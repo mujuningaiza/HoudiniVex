@@ -149,6 +149,8 @@ float ang = $PI * 2.0 ;
 float angratio = chf("angratio") ;
 float height = chf("heightratio") ;
 
+int line = addprim(0, 'polyline') ;
+
 for (int i = 0; i < num; i++)
 {
     float x = sin(ang * i * angratio) ;
