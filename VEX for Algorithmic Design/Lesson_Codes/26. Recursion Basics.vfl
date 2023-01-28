@@ -171,5 +171,87 @@ for(int i = 0; i < len(pts); i++)
 removeprim(0, @elemnum, 1) ;
 
 
+// ************************ Sierpinski Triangle with Solver ************************
+// Because we used primitive wrangle above we need to copy the wrangle & paste inside solver on prev frame
+// Because solver will iterate on each frame we'll run out of memory and crush the program
+// We can use switch here and use expression when to calculate the previous frame
+// $FF % number will select at which frame to calculate prev frame
+// Meaning if frame reminder = 0 then calculate prev frame
+$FF % 20 == 0
+
+
+// ************************ Sierpinski Triangle with Only VEX ************************
+// When comes to using only VEX will become hard
+// when you want to implement recursion you're advised to use for each loop SOP or SOLVER
+// As it becomes hard to know what is going on, yet we'll implement b'se we'learning
+// 
+int num = chi('num') ;
+int pts[] = primpoints(0, @elemnum) ;
+vector positions[] = array() ;
+for(int i = 0; i < len(pts); i++)
+{
+    vector pos = point(0, "P", pts[i]) ;
+    append(positions, pos) ;
+}
+
+for(int t = 0; t < num; t++)
+{
+    vector newpositions[] ; 
+    
+    int numtri = len(positions) / 3 ;
+    for(int s = 0; s < numtri; s++)
+    {
+        
+        for(int i = 0; i < 3; i++)
+        {
+            //vector pos = point(0, "P", pt) ;
+            vector pos = positions[s * 3 + i] ;
+            
+            //int t = addprim(0, "poly") ;
+            for(int n = 0; n < 3; n++)
+            {
+                //vector npos = point(0, "P", npt) ;
+                vector npos = positions[s * 3 + n] ;
+                
+                npos -= pos ;
+                
+                npos *= chf('scale') ;
+                
+                npos += pos ;
+                append(newpositions, npos) ;
+                
+                //int newpoint = addpoint(0, npos);
+                //addvertex(0, t, newpoint) ;
+            }
+        }
+    }
+    
+    positions = newpositions ;
+}
+
+removeprim(0, @elemnum, 1) ;
+
+int numtri = len(positions) / 3 ;
+for(int s = 0; s < numtri; s++)
+{
+    int tri = addprim(0, 'poly') ;
+    for(int i = 0; i < 3; i++)
+    {
+        vector pos = positions[s * 3 + i] ;
+        int npt = addpoint(0, pos) ;
+        addvertex(0, tri, npt) ;
+    }
+}
+//
+
+// ************************ Recursion Performance Test ************************
+// When you test all for methods, you'll find that using ForEach Loop SOP with VEX is faster 
+// than the rest followed by solver and third is VEX only, fourth will be that where you used transform node
+// So basic idea is to use ForEach Loop SOP to get what you need, then recreate what you want using ForEach with VEX
+
+// ************************ 2D L-System Tree ************************
+// 
+
+
 
 
