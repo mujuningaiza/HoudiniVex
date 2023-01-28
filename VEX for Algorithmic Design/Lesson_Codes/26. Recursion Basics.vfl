@@ -138,5 +138,38 @@ for(int i =0; i < chi('num'); i++)
 // Now the downside of using the above method is that it makes confusion to look at it, but it's working
 
 
+// ************************ Sierpinski Triangle with ForEach Loop + VEX ************************
+// Now using wrangle will save us with performance
+// Place Primitive wrangle between for each begin & end
+// Remember to set begin to fetch feedback and ent to fetch iteration
+int pts[] = primpoints(0, @elemnum) ;
+
+setdetailattrib(0, 'pts', pts) ;
+
+for(int i = 0; i < len(pts); i++)
+{
+    int pt = pts[i] ;
+    vector pos = point(0, "P", pt) ;
+    
+    int t = addprim(0, "poly") ;
+    for(int n = 0; n < len(pts); n++)
+    {
+        int npt = pts[n] ;
+        vector npos = point(0, "P", npt) ;
+        
+        npos -= pos ;
+        
+        npos *= chf('scale') ;
+        
+        npos += pos ;
+        
+        int newpoint = addpoint(0, npos);
+        addvertex(0, t, newpoint) ;
+    }
+}
+
+removeprim(0, @elemnum, 1) ;
+
+
 
 
