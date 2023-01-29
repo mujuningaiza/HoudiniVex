@@ -535,6 +535,77 @@ setprimgroup(0, 'last', @primnum, 0) ;
 // At the time when the new branch are being generated
 // So we need to limit carve node to operate only on last group
 // We'll use U value bu using expression $F % 20 / 20
+// And b'se the carve will continue working on last group, we need to remove group on primitve before breaking the process
+// So we can place setprimgroup(0, 'last', @primnum, 0) ; before if statement which stop when minLength is reached
+float branchang = radians(f@ang) ;
+float lenratio = chf('lenratio') ;
+float angratio = chf('angratio') ;
+
+float minlen = chf('minlen') ;
+
+int div = chi('div') ;
+
+float seed = chf('seed') ;
+
+int pts[] = primpoints(0, @primnum) ;
+int pt1 = pts[0] ;
+int pt2 = pts[1] ;
+
+vector pos1 = point(0, "P", pt1) ;
+vector pos2 = point(0, "P", pt2) ;
+vector vaxis = normalize(pos2 - pos1) ;
+vector haxis = v@haxis ;
+float len = distance(pos1, pos2) ;
+float thickness = point(0, "thickness", pt2) ;
+
+setprimgroup(0, 'last', @primnum, 0) ;
+
+if( len < minlen)
+{
+    return ;
+}
+
+float range = radians(chf('random_h_ang')) ;
+float randang = rand(seed * @primnum + 33.4) ;
+randang = fit01(randang, -range, range) ;
+
+matrix mat = ident() ;
+rotate(mat, branchang + randang, haxis) ;
+
+vector npos = pos2;
+npos -= pos1 ;
+npos *= mat ;
+npos *= lenratio ;
+
+for(int i =0; i < div; i++)
+{
+    vector npos2 = npos ;
+    float vang = $PI * 2.0 / div * i ;
+    
+    float range2 = radians(chf('random_v_ang')) ;
+    float randang2 = rand(seed * @primnum + 62.56 + i * 23.2) ;
+    randang2 = fit01(randang2, -range2, range2) ;
+    
+    matrix mat2 = ident() ;
+    rotate(mat2, vang +randang2, vaxis) ;
+    npos2 *= mat2 ;
+    npos2 += pos2 ;
+    
+    vector newhaxis = haxis ;
+    newhaxis *= mat2 ;
+
+    int newpt = addpoint(0, npos2) ;
+    setpointattrib(0, 'thickness', newpt, thickness * lenratio) ;
+    
+    int newline = addprim(0, 'polyline', pt2, newpt) ;
+    
+    setprimgroup(0, 'last', newline, 1) ;
+    setprimattrib(0, 'haxis', newline, newhaxis) ;
+    setprimattrib(0, 'ang', newline, degrees(branchang * angratio)) ;
+    
+}
+
+// 
 
 
 
