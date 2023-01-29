@@ -605,7 +605,157 @@ for(int i =0; i < div; i++)
     
 }
 
+
+// ************************ Rectangle Subdivision ************************
 // 
+int ite = detail(1, 'iteration') ;
+int pts[] = primpoints(0, @primnum) ;
+
+int sw = 1 - i@sw ;
+
+float seed = chf('seed') + ite * 43.2 + @primnum * 5.4 ;
+float randval = rand(seed) ;
+float minscale = chf('minscale') ;
+randval = fit01(randval, minscale, 1 -minscale) ;
+
+for(int i = 0; i < 2; i++)
+{
+    int newprim = addprim(0, 'poly') ;
+    setprimattrib(0, 'sw', newprim, sw) ;
+    
+    for(int n = 0; n < len(pts); n++)
+    {
+        int pt = pts[n] ;
+        vector pos = point(0, "P", pt) ;
+        
+        vector opos = point(0, "P", pts[0]) ;
+        vector mpos = point(0, "P", pts[2]) ;
+        
+        vector odir = pos - opos ;
+        vector mdir = pos - mpos ;
+        
+        vector dir = set(0, 0, 0) ;
+        vector cpos = set(0, 0, 0) ;
+        
+        if(sw == 0)
+        {
+            if(i == 0)
+            {
+                odir.x = odir.x * randval ;
+                dir = odir;
+                cpos = opos ;
+            }
+            else
+            {
+                mdir.x = mdir.x * (1.0 - randval) ;
+                dir = mdir;
+                cpos = mpos ;
+            }
+        }
+        else
+        {
+            if( i == 0)
+            {
+                odir.z = odir.z * randval ;
+                dir = odir;
+                cpos = opos ;
+            }
+            else
+            {
+                mdir.z = mdir.z * (1.0 - randval) ;
+                dir = mdir;
+                cpos = mpos ;
+            }
+            //
+        }
+        
+        vector newpos = cpos + dir ;
+        
+        int newpt = addpoint(0, newpos) ;
+        addvertex(0, newprim, newpt) ;
+    }
+}
+
+removeprim(0, @primnum, 1) ;
+// Let's introduce some animation using noise function
+int ite = detail(1, 'iteration') ;
+int pts[] = primpoints(0, @primnum) ;
+
+int sw = 1 - i@sw ;
+
+float seed = chf('seed') + ite * 43.2 + @primnum * 5.4 ;
+float randval = rand(seed) ;
+float minscale = chf('minscale') ;
+randval = fit01(randval, minscale, 1 -minscale) ;
+randval += fit01(noise(seed + @Frame * chf('speed')), -minscale, minscale) ;
+
+for(int i = 0; i < 2; i++)
+{
+    int newprim = addprim(0, 'poly') ;
+    setprimattrib(0, 'sw', newprim, sw) ;
+    
+    for(int n = 0; n < len(pts); n++)
+    {
+        int pt = pts[n] ;
+        vector pos = point(0, "P", pt) ;
+        
+        vector opos = point(0, "P", pts[0]) ;
+        vector mpos = point(0, "P", pts[2]) ;
+        
+        vector odir = pos - opos ;
+        vector mdir = pos - mpos ;
+        
+        vector dir = set(0, 0, 0) ;
+        vector cpos = set(0, 0, 0) ;
+        
+        if(sw == 0)
+        {
+            if(i == 0)
+            {
+                odir.x = odir.x * randval ;
+                dir = odir;
+                cpos = opos ;
+            }
+            else
+            {
+                mdir.x = mdir.x * (1.0 - randval) ;
+                dir = mdir;
+                cpos = mpos ;
+            }
+        }
+        else
+        {
+            if( i == 0)
+            {
+                odir.z = odir.z * randval ;
+                dir = odir;
+                cpos = opos ;
+            }
+            else
+            {
+                mdir.z = mdir.z * (1.0 - randval) ;
+                dir = mdir;
+                cpos = mpos ;
+            }
+            //
+        }
+        
+        vector newpos = cpos + dir ;
+        
+        int newpt = addpoint(0, newpos) ;
+        addvertex(0, newprim, newpt) ;
+    }
+}
+
+removeprim(0, @primnum, 1) ;
+// Using the above method you can perform subdivision, although you might need more geometry
+// You need to use half edge to peform that kind of operation but it's still doable
+
+// ******************************************************************************************************************************************😎👻🙌
+
+// Session have ended we're going to be upgrading what we've studied by going to Matrix 2 Basics
+
+// ******************************************************************************************************************************************😎👻🙌
 
 
 
