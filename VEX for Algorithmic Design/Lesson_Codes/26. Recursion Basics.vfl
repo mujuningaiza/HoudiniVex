@@ -527,7 +527,14 @@ setprimgroup(0, 'last', @primnum, 0) ;
 
 
 // ************************ 3D L-System Tree with Solver ************************
-// 
+// Because what we've set on ForEach Loop works well, we need to copy the node and place it inside solver
+// B'se Solver will create new branch every frame we can use switch node to activate when new branch should be
+// Switched to 0 & 1
+// We want to switch to 1 input on switch node, so we'll use $FF % 20 == 0 expression
+// We want the tree to grow from the begining so we can use carve node to trim eand of each branch and be complete
+// At the time when the new branch are being generated
+// So we need to limit carve node to operate only on last group
+// We'll use U value bu using expression $F % 20 / 20
 
 
 
