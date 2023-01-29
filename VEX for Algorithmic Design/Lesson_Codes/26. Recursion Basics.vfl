@@ -276,5 +276,181 @@ for(int i = 0; i < 3; i++)
 setpointgroup(0, "end", @ptnum, 0) ;
 
 
+// ************************ 3D L-System Tree with ForEach Loop ************************
+// 
+float branchang = radians(chf('branchang')) ;
+float lenratio = chf('lenratio') ;
+float angratio = chf('angratio') ;
+
+float minlen = chf('minlen') ;
+
+int div = chi('div') ;
+
+float seed = chf('seed') ;
+
+int pts[] = primpoints(0, @primnum) ;
+int pt1 = pts[0] ;
+int pt2 = pts[1] ;
+
+vector pos1 = point(0, "P", pt1) ;
+vector pos2 = point(0, "P", pt2) ;
+vector vaxis = normalize(pos2 - pos1) ;
+vector haxis = v@haxis ;
+float len = distance(pos1, pos2) ;
+
+matrix mat = ident() ;
+rotate(mat, branchang, haxis) ;
+
+vector npos = pos2;
+npos -= pos1 ;
+npos *= mat ;
+npos *= lenratio ;
+
+for(int i =0; i < div; i++)
+{
+    vector npos2 = npos ;
+    float vang = $PI * 2.0 / div * i ;
+    
+    matrix mat2 = ident() ;
+    rotate(mat2, vang, vaxis) ;
+    npos2 *= mat2 ;
+    npos2 += pos2 ;
+    
+    vector newhaxis = haxis ;
+    newhaxis *= mat2 ;
+
+    int newpt = addpoint(0, npos2) ;
+    int newline = addprim(0, 'polyline', pt2, newpt) ;
+    
+    setprimgroup(0, 'last', newline, 1) ;
+    setprimattrib(0, 'haxis', newline, newhaxis) ;
+}
+
+setprimgroup(0, 'last', @primnum, 0) ;
+
+// Let's introduce other features like limiting len, when it should operation below minimum length
+// We want codes to stop running when branch len is small than minimum len
+// So we'll use return ; command to ignore the rest of the following codes
+// SO we need to place this code after we gat length of the line where we used distance to calculate length of the line 😎✅ 
+float branchang = radians(chf('branchang')) ;
+float lenratio = chf('lenratio') ;
+float angratio = chf('angratio') ;
+
+float minlen = chf('minlen') ;
+
+int div = chi('div') ;
+
+float seed = chf('seed') ;
+
+int pts[] = primpoints(0, @primnum) ;
+int pt1 = pts[0] ;
+int pt2 = pts[1] ;
+
+vector pos1 = point(0, "P", pt1) ;
+vector pos2 = point(0, "P", pt2) ;
+vector vaxis = normalize(pos2 - pos1) ;
+vector haxis = v@haxis ;
+float len = distance(pos1, pos2) ;
+
+if( len < minlen)
+{
+    return ;
+}
+
+matrix mat = ident() ;
+rotate(mat, branchang, haxis) ;
+
+vector npos = pos2;
+npos -= pos1 ;
+npos *= mat ;
+npos *= lenratio ;
+
+for(int i =0; i < div; i++)
+{
+    vector npos2 = npos ;
+    float vang = $PI * 2.0 / div * i ;
+    
+    matrix mat2 = ident() ;
+    rotate(mat2, vang, vaxis) ;
+    npos2 *= mat2 ;
+    npos2 += pos2 ;
+    
+    vector newhaxis = haxis ;
+    newhaxis *= mat2 ;
+
+    int newpt = addpoint(0, npos2) ;
+    int newline = addprim(0, 'polyline', pt2, newpt) ;
+    
+    setprimgroup(0, 'last', newline, 1) ;
+    setprimattrib(0, 'haxis', newline, newhaxis) ;
+}
+
+setprimgroup(0, 'last', @primnum, 0) ;
+// Its not over, the modification continues
+// Now we need to do angle reduction/increase at each loop
+// therefore we need to set angle as an attribute at primitive leve
+// So we don't want to use branchang attribute on wrangle
+// instead write that attribute on primitive wrangle using attribute create we used to create haxis
+// after that we want to write angle at newly created primitive by using f@ang * angration or f@ang + angratio
+// Or use branchang variable we created, but remember to convert branchang back to degrees as we converted to radians
+float branchang = radians(f@ang) ;
+float lenratio = chf('lenratio') ;
+float angratio = chf('angratio') ;
+
+float minlen = chf('minlen') ;
+
+int div = chi('div') ;
+
+float seed = chf('seed') ;
+
+int pts[] = primpoints(0, @primnum) ;
+int pt1 = pts[0] ;
+int pt2 = pts[1] ;
+
+vector pos1 = point(0, "P", pt1) ;
+vector pos2 = point(0, "P", pt2) ;
+vector vaxis = normalize(pos2 - pos1) ;
+vector haxis = v@haxis ;
+float len = distance(pos1, pos2) ;
+
+if( len < minlen)
+{
+    return ;
+}
+
+matrix mat = ident() ;
+rotate(mat, branchang, haxis) ;
+
+vector npos = pos2;
+npos -= pos1 ;
+npos *= mat ;
+npos *= lenratio ;
+
+for(int i =0; i < div; i++)
+{
+    vector npos2 = npos ;
+    float vang = $PI * 2.0 / div * i ;
+    
+    matrix mat2 = ident() ;
+    rotate(mat2, vang, vaxis) ;
+    npos2 *= mat2 ;
+    npos2 += pos2 ;
+    
+    vector newhaxis = haxis ;
+    newhaxis *= mat2 ;
+
+    int newpt = addpoint(0, npos2) ;
+    int newline = addprim(0, 'polyline', pt2, newpt) ;
+    
+    setprimgroup(0, 'last', newline, 1) ;
+    setprimattrib(0, 'haxis', newline, newhaxis) ;
+    setprimattrib(0, 'ang', newline, degrees(branchang * angratio)) ;
+    
+}
+
+setprimgroup(0, 'last', @primnum, 0) ;
+// We're not done yet, we've seed value which we can use to do some random rotation with angle
+
+
 
 
