@@ -748,7 +748,7 @@ for(int i = 0; i < 2; i++)
 }
 
 removeprim(0, @primnum, 1) ;
-// Using the above method you can perform subdivision, although you might need more geometry
+// Using the above method you can perform subdivision (Catmull SubD), although you might need more geometry
 // You need to use half edge to peform that kind of operation but it's still doable
 
 // ******************************************************************************************************************************************😎👻🙌
