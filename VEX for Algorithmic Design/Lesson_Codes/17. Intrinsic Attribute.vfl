@@ -1,5 +1,5 @@
 // *********************************************************************
-// ************************ WHAT IS INTRINSIC ATTRIBUTE ************************
+// ************************ INTRINSIC ATTRIBUTE ************************
 // What will be discussed here will be
 /*
     1. What is intrinsic attributes?
@@ -12,6 +12,89 @@
     8.Transform attribute
 
 */
+
+
+// ************************ WHAT IS INTRINSIC ATTRIBUTE ************************
+// Intrinsic attributes are computed values drivered from the geometry that you can access if they were attributes
+// Intrinsic attributes are available for primitives and detail class
+// Detail is the the global area to access most of the intrinsic attributes
+
+
+// ************************ Types of Intrinsic Attributes ************************
+// Intrinsic attributes will differ depending on geometry/primitive type
+/*
+    1. Polygon
+    2. Mesh
+    3. NURBS
+    4. Volume
+    5. VDB
+    6. Primitive
+    7. Packed Geometry
+*/
+// You will see intrinsic attributes differ according to kind of the mesh you've selected
+// Some attributes are not writeable which will be grayed while writable attributes are in white
+// Writable means you can override attributes using vex
+// For instance polygon type when you show closed type you will see that it's white
+// You will find that mesh type has more intrinsic than polygon
+// NURBS will have more also compared to mesh
+// Volume will have some of it's kinds of attributes as well
+// VDB will have more that volume
+// And Packed will have another type of it's attribute like packed***
+
+
+// ************************ Primitive Intrinsic Attribute (measuredarea) ************************
+// When doing algorithmic design using VEX most of the type use polygon type because it's easy to modify using VEX
+// Create polygon sphere and under primitive spreadsheed check measuredarea and measuredvolume
+// You find values there that are automatically calculated after you've created a geometry
+// You will see taht these values are read only meaning you can't override them
+// To access these value we use primintrinsic(geometry, intrinsic_name, prim_num); VEX function
+float area = primintrinsic(0, "measuredarea", @elemnum) ;
+
+
+f@area = area ;
+
+// You might wonder why using measure node
+// Advantange of it is that you can change measure type and you can calculate total area you're  calculating
+// If you aim for measured area only then using precalculated is much faster comapred to using measure as each time have to calculate
+// You can test this using for each number loop and set end to fetch each iteration and begin to fetch feedback then do higher itertaion like 100k
+// Use performance monitor to view how much time it takes for wrangle and measure node (measure node is placed between begin & end)
+
+
+// ************************ Primitive Intrinsic Attribute (measuredvolume) ************************
+float vol = primintrinsic(0, "measuredvolume", @elemnum) ;
+f@vol = vol ;
+// When you use measure node and choose to measure volume you will see different values from intrinsic attributes for measuredvolume
+// But when you add them together using totalvolume you will get same result as
+// when you store attributes from intrinsic and sum using attribute promote
+// When you need volume value you might opt for measure node because using wrangle you've to use attribute promote again to sum-up
+
+
+// ************************ Primitive Intrinsic Attribute (bound) ************************ 
+// Create polygon sphere and leave only single face
+// You will see that there that 6 total of float numbers in squares which means they're arrays
+// These values means boundary box of the primitive
+// Use vex to create boundary box of the primitive
+// Some polygon type won't have correct bounding value for instance primitive type
+float bounds[] = primintrinsic(0, 'bounds', @elemnum) ;
+
+float minx = bounds[0] ;
+float maxx = bounds[1] ;
+float miny = bounds[2] ;
+float maxy = bounds[3] ;
+float minz = bounds[4] ;
+float maxz = bounds[5] ;
+
+vector minpos = set(minx, miny, minz) ;
+vector maxpos = set(maxx, maxy, maxz) ;
+
+vector size = maxpos - minpos ;
+vector centpos = (maxpos + minpos) * 0.5 ;
+
+int pt = addpoint(0, centpos) ;
+setpointattrib(0, "scale", pt, size) ;
+setpointgroup(0, "bound", pt, 1) ;
+// Create a box and use copy to point to the target group and see the bounding box
+// 
 
 
 
