@@ -69,12 +69,13 @@ f@vol = vol ;
 // When you need volume value you might opt for measure node because using wrangle you've to use attribute promote again to sum-up
 
 
-// ************************ Primitive Intrinsic Attribute (bound) ************************ 
+// ************************ Primitive Intrinsic Attribute (bounds) ************************ 
 // Create polygon sphere and leave only single face
 // You will see that there that 6 total of float numbers in squares which means they're arrays
 // These values means boundary box of the primitive
 // Use vex to create boundary box of the primitive
-// Some polygon type won't have correct bounding value for instance primitive type
+// Some polygon type won't have correct intrinsic value even though values checkbox seems to be available
+// For instance bounds is not correct on primitive type
 float bounds[] = primintrinsic(0, 'bounds', @elemnum) ;
 
 float minx = bounds[0] ;
@@ -94,7 +95,29 @@ int pt = addpoint(0, centpos) ;
 setpointattrib(0, "scale", pt, size) ;
 setpointgroup(0, "bound", pt, 1) ;
 // Create a box and use copy to point to the target group and see the bounding box
-// 
+
+
+// ************************ Detail Intrinsic Attribute (bounds) ************************ 
+// You will get same attribute float array but this will be for the whole geometry
+// Use attribute wrangle set to run over detail and create same values as above to se the bounding box
+float bounds[] = detailintrinsic(0, 'bounds') ;
+
+float minx = bounds[0] ;
+float maxx = bounds[1] ;
+float miny = bounds[2] ;
+float maxy = bounds[3] ;
+float minz = bounds[4] ;
+float maxz = bounds[5] ;
+
+vector minpos = set(minx, miny, minz) ;
+vector maxpos = set(maxx, maxy, maxz) ;
+
+vector size = maxpos - minpos ;
+vector centpos = (maxpos + minpos) * 0.5 ;
+
+int pt = addpoint(0, centpos) ;
+setpointattrib(0, 'scale', pt, size) ;
+setpointgroup(0, 'bound', pt, 1) ;
 
 
 
