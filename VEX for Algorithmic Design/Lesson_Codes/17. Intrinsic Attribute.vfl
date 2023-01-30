@@ -97,7 +97,7 @@ setpointgroup(0, "bound", pt, 1) ;
 // Create a box and use copy to point to the target group and see the bounding box
 
 
-// ************************ Detail Intrinsic Attribute (bounds) ************************ 
+// ************************ Detail Intrinsic Attribute (bounds) ************************
 // You will get same attribute float array but this will be for the whole geometry
 // Use attribute wrangle set to run over detail and create same values as above to se the bounding box
 float bounds[] = detailintrinsic(0, 'bounds') ;
@@ -118,6 +118,118 @@ vector centpos = (maxpos + minpos) * 0.5 ;
 int pt = addpoint(0, centpos) ;
 setpointattrib(0, 'scale', pt, size) ;
 setpointgroup(0, 'bound', pt, 1) ;
+
+
+// ************************ Set Primitive Intrinsic Attribute (closed) ************************
+// Create random value for primitive and create a group for prim with value > 0.5
+// Then use primitive SOP and limiti to the group and set prim as open
+float rand = rand(@P) ;
+
+if(rand > 0.5)
+{
+    setprimgroup(0, 'open', @elemnum, 1) ;
+}
+// Then we can this back to closed by setting attribute back to 1 and or open others
+int closed = primintrinsic(0, 'closed', @elemnum) ;
+
+if(closed == 0)
+{
+    setprimintrinsic(0, 'closed', @elemnum, 1) ;
+}
+else
+{
+    setprimintrinsic(0, 'closed', @elemnum, 0) ;
+}
+
+
+// ************************ Primitive Intrinsic Attribute (typeid/typename) ************************
+// Each polygon type has it own name and id type
+// This is useful at specific time when you have combined polygon type and you want to limit some operation
+// Houdini have multiple polygon when you check at numbers (typeid) for instance packed geometry is 25
+// Create grid with size of 2/2 and col & row of 2
+// Move the 2nd 3 units in x & 3rd 6 units
+// Set polygon type to 1st to Polygon, 2nd to mesh & 3rd to NURB
+int prim = pointprims(0, @ptnum) [0] ;
+int typeid = primintrinsic(0, 'typeid', prim) ;
+
+if(typeid == 1)
+{
+    @P.y += chf('val') ;
+    @Cd = {1,0,0};
+}
+else if(typeid == 4)
+{
+    @P.y += -chf('val') ;
+    @Cd = {0,1,0} ;
+}
+else
+{
+    @P.y += chf('val') * 0.5 ;
+    @Cd = {0,0,1} ;
+}
+
+
+// ************************ Intrinsic Attribute for Packed Geometry ************************
+// From Houdini Documntation page
+/*
+Packed Primitives express a procedure to generate geometry at render time.
+The purpose is to decrease the amount of memory used when interacting with Houdini,
+by reducing duplication and only loading information when necessary.
+
+Packed Primitives have information about geometry embedded inside of them.
+The information could be an actual piece of geometry stored in memory,
+a reference to a part of another piece of geometry, or a file path to geometry stored on disk.
+
+Mantra, the Houdini viewport, the solvers, and so on, know how to interpret the packed information,
+and can render/display/work with the geometry efficiently.
+
+Packed primitives cannot be edited – they are lightweight references.
+If you want to edit packed geometry, you have to use the Unpack node
+to extract the part of the geometry you want to edit, modify it, and then optionally repack the geometry using the Pack node.
+
+Packed primitives are useful for rendering and simulating heavy geometry,
+or large numbers of copies/instances.
+Any time the geometry will not change (for example, non-deforming RBD objects) you can benefit from packing the geometry.
+*/
+
+// When you packe you don't have access to editing values for any class
+// But instead you can use trnasformation for whole packed geometry to transform.
+// Pack the geometry and you'll have single primitive, point and vertex, and will be 1 Packed Geo
+// When you want to trnasform you use transform intrinsic & pivot
+// Transform is 3 by 3 matrix which you can overwrite
+// So if we want to do any transformation on the packed object we can access pivot point to be used for transformation matrix
+// Access transform matrix for object's self rotation, it's 3 by 3 because the packed object contain rotation and scale
+// The reason it doesn't contain translation it's because translation is handed by point
+// 
+vector dir = set(chf('x'), 0.0, 0.0) ;
+vector pivot = primintrinsic(0, 'pivot', @elemnum) ;
+
+vector axis = set(0, 1, 0) ;
+float ang = chf('ang') * $PI * 2.0 ;
+float s = chf('s') ;
+
+matrix mat = ident() ;
+translate(mat, -pivot) ;
+scale(mat, set(s,s,s)) ;
+translate(mat, dir) ;
+rotate(mat, ang, axis) ;
+translate(mat, pivot) ;
+
+
+int primpoint = primpoint(0, @elemnum, 0) ;
+vector pos = point(0, "P", primpoint) ;
+
+pos *= mat ;
+
+setpointattrib(0, "P", primpoint, pos) ;
+
+matrix3 curmat = primintrinsic(0, 'transform', @elemnum) ;
+curmat *= (matrix3)mat ;
+setprimintrinsic(0, 'transform', @elemnum, curmat) ;
+// 
+
+
+// ************************ packedtransform function ************************
 
 
 
