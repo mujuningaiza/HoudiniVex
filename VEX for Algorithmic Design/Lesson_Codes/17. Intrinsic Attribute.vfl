@@ -278,7 +278,26 @@ packedtransform(0, @elemnum, mat) ;
 // then use another wrangle to retrieve transformation values
 // by using getpackedtransform(input, primnum); VEX function then comapare with transformation attributes
 // You've store using 4@mat = mat;
+
+
+// ************************ Exercise - Packed Geometry Transformation ************************
 // 
+float f = (@Frame - 1.0) / $FEND ;
+
+vector pivot = primintrinsic(0, 'pivot', @primnum) ;
+
+float ang = f * chi('ang') * $PI ;
+
+matrix mat = ident() ;
+translate(mat, -pivot) ;
+rotate(mat, ang, normalize(sample_sphere_uniform(@P))) ;
+translate(mat, pivot) ;
+
+float mult  = fit(rand(@P + 3.432), 0.0, 1.0, 0.2, 1.0) ;
+vector dir = normalize(pivot) * chi('dist') * f  * mult ;
+translate(mat, dir) ;
+
+packedtransform(0, @elemnum, mat) ;
 
 
 
