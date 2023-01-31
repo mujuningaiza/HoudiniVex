@@ -230,6 +230,56 @@ setprimintrinsic(0, 'transform', @elemnum, curmat) ;
 
 
 // ************************ packedtransform function ************************
+// Instead of overriding primintrinsic attributes to transform packed geometry you can use
+// packedtransform(input, primnum, transform); VEX function which will do all the job
+// in this can transform attribute will be 4 by 4 matrix
+vector dir = set(chf('x'), 0.0, 0.0) ;
+vector pivot = primintrinsic(0, 'pivot', @elemnum) ;
+
+vector axis = set(0, 1, 0) ;
+float ang = chf('ang') * $PI * 2.0 ;
+float s = chf('s') ;
+
+matrix mat = ident() ;
+translate(mat, -pivot) ;
+scale(mat, set(s,s,s)) ;
+translate(mat, dir) ;
+rotate(mat, ang, axis) ;
+translate(mat, pivot) ;
+
+packedtransform(0, @elemnum, mat) ;
+// You will see that this is much simple way to transform the object intead of doing it in complex way
+
+
+// ************************ setpackedtransform function ************************
+// You don't need to move the packed geometry to (0,0,0) World co-ordinate
+// The object is already place at the orogin
+// You need to trnaslate the object back to the orogin using packed object's pivot at last line
+vector dir = set(chf('x'), 0.0, 0.0) ;
+vector pivot = primintrinsic(0, 'pivot', @elemnum) ;
+
+vector axis = set(0, 1, 0) ;
+float ang = chf('ang') * $PI * 2.0 ;
+float s = chf('s') ;
+
+matrix mat = ident() ;
+translate(mat, -pivot) ;
+scale(mat, set(s,s,s)) ;
+translate(mat, dir) ;
+rotate(mat, ang, axis) ;
+translate(mat, pivot) ;
+
+packedtransform(0, @elemnum, mat) ;
+
+
+// ************************ getpackedtransform function ************************
+// For the packed transform, there's function to retrieve transformations (4 by 4 matrix) for the packed geometry
+// store transformation attribute for the packed after transforming by using 4@mat = mat;
+// then use another wrangle to retrieve transformation values
+// by using getpackedtransform(input, primnum); VEX function then comapare with transformation attributes
+// You've store using 4@mat = mat;
+// 
+
 
 
 
