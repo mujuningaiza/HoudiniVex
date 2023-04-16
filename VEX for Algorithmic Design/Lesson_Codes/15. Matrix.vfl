@@ -312,7 +312,7 @@ v@v2 = v2 ;
 
 // ************************ TRANSLATION MATRIX ************************
 // When you've complex transformation, in btn you've translations
-// Tou might want to use matrix instead of using simple vector addition
+// You might want to use matrix instead of using simple vector addition
 // to translate the point to another co-ordinate
 // Image showing this is available at
 // https://www.evernote.com/shard/s673/sh/9002b36c-1412-73e0-d683-44c0354ec266/d7e3918eab74b6485559c58c568a4fc7
@@ -328,6 +328,8 @@ translate(mat, move) ;
 @P = @P * mat ;
 // Above we're using much lines of code, we could even do
 @P = @P = move;
+
+@P *= mat;
 // translate start to make a sense when you're having a lot of other transform that are being combined
 // When you're having multiple transformation matrix, using matrix multiplication with vector start to make sense
 
