@@ -1,0 +1,19 @@
+vector pos = @N;
+pos = normalize(pos) ;
+
+int pt = addpoint(0, @P + pos * chf('size')) ;
+
+int pts[] = primpoints(0, @elemnum);
+
+int num = len(pts);
+
+for(int i = 0; i < num; i++)
+{
+    int pt1 = pts[i] ;
+    int pt2 = pts[(i + 1) % num] ;
+    int pt3 = pt ;
+    
+    int poly = addprim(0, 'poly', pt1, pt2, pt3) ;
+}
+
+removeprim(0, @elemnum, 1) ;
