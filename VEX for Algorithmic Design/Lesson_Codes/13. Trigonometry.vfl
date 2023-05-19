@@ -342,7 +342,7 @@ f@ang = degrees(ang) ;
 
 
 // ************************ EXERCISE 7 - DRAW ARC BTN VECTORS ************************
-// We need 3 Axix because this is 3D arc (xyz)
+// We need 3 Axis because this is 3D arc (xyz)
 // We have x axis only, which is dir1
 // dir1 should be normalized to avoid weird result
 // So we need another virtual Z which we can calculate using cross product
