@@ -15,7 +15,7 @@
 
 
 // ************************ VECTOR ADDITION ************************
-// Add single point and use wrangle to create vetor
+// Add single point and use wrangle to create vector
 vector v1 = set(1.0, 0.5, 0.0) ;
 vector v2 = set(0.0, 1.0, 0.5) ;
 
