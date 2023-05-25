@@ -222,6 +222,7 @@ if(chi(use_normalize) == 1)
 @P += v * chf("multplier") ;
 
 // ************************ DOT PRODUCT ************************
+// This is being described staring on 1:13:47 approximately
 // Dot product is calculation of two vector
 // In mathematical do product btn Vector A & B is written as A.B
 // The result of dot product is always float value
@@ -232,7 +233,7 @@ if(chi(use_normalize) == 1)
 
 // When the projected length B is in negative  direction then the dot product will be negative value
 // when the length B is longer than A then dot product will be equal to A
-// When vector is pointing in +ve value and B in -ve value then dot product will be -length
+// When vector is pointing in +ve value and B in -ve value then dot product will be -length (by projecting A or B in negative direction)
 // When point A & B is perpendicular (i.e 90 degrees), then dot product is always 0
 // You can use dot product to check if angle is 90/perpendicular, same direction, negative/positive
 
