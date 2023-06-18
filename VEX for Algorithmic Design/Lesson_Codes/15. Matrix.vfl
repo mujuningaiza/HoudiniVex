@@ -223,7 +223,7 @@ matrix mat4 = mat2 * mat1 ;
 
 4@mat3 = mat3 ;
 4@mat4 = mat4 ;
-// The above result will be the same for foth mat3 & mat4 
+// The above result will be the same for both mat3 & mat4 
 
 // ******************** MULTIPLICATION WITH TRANSPOSE MATRIX ********************
 // AT * BT = (B*A)T
