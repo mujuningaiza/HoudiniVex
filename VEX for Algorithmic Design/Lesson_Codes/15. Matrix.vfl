@@ -223,7 +223,7 @@ matrix mat4 = mat2 * mat1 ;
 
 4@mat3 = mat3 ;
 4@mat4 = mat4 ;
-// The above result will be the same for foth mat3 & mat4 
+// The above result will be the same for both mat3 & mat4 
 
 // ******************** MULTIPLICATION WITH TRANSPOSE MATRIX ********************
 // AT * BT = (B*A)T
@@ -246,7 +246,7 @@ matrix mat4 = transpose(mat2 * mat1) ;
 
 // ************************ MULTIPLICATION WITH VECTOR ************************
 // This is really important when it comes to geometrical operations in 3D graphics
-// Vector is 3D graphics is often used to declare direction/position
+// Vector in 3D graphics is often used to declare direction/position
 // And by using matrix multiplication with vector, you can use matrix as transform matrix
 // to change co-ordinate of the vector
 // When you do multiplication btn vector & matrix,
