@@ -409,7 +409,7 @@ s@text = outtext ;
 // As you know condional can be used to change operation based on expression or to stop the process.
 // *End the process using retun syntax
 
-// When you want to performoperation based on first code and ignore other codes
+// When you want to perform operation based on first code and ignore other codes
 // That's when you want to use retun
 // Take a look at the following example
 
