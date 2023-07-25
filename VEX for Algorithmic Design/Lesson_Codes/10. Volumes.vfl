@@ -11,7 +11,7 @@
 
 // We'll deal with FOG type first and
 // SDF in later chapters as it's more advanced
-// FOG are can be used for things like fluid simulations
+// FOG can be used for things like fluid simulations
 // While SDF can be used for modeling operations with details
 
 
