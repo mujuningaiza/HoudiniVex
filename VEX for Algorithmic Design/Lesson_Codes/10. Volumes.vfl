@@ -154,7 +154,7 @@ else
 v@velocity = noise(@P * chf("scale")) ;
 
 // Because the direction of the volume will be in 0 to 1 in x/y/z
-// you can substract 0.5 in eache direction so that the trail be in every direction
+// you can substract 0.5 in each direction so that the trail be in every direction
 
 v@velocity = noise(@P * chf("scale")) - set(0.5, 0.5, 0.5) ;
 
