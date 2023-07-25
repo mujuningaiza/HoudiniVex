@@ -88,7 +88,7 @@ f@density = @P.x ;
 f@density = @P.x + 0.5 ;
 
 // 2.  Index of each voxel in xyz using i@ix, i@iy, i@iz
-// The index will always be integer and is to related resolution values you set on volume/isoffset node
+// The index will always be integer and is related to resolution values you set on volume/isoffset node
 // So you can change density values using math oeration like
 
 f@density = i@ix * 0.02 ;
