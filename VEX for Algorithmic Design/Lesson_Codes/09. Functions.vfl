@@ -52,7 +52,7 @@ setpointattrib(0, "Cd", id, set(1,0,0)) ; // Set color to visualize
 vector pos = point(1, "P", 0) ; // Get vectors positions from Geometry 1 (2nd) input
 int id = nearpoint(0, "halfx", pos, chf("max_dist")) ;
 // halfx is point group created by using @P.x>0.0 expression
-// Without predefined group youu can als enter "@P.x>0.0" on point field
+// Without predefined group you can also enter "@P.x>0.0" on point field
 //  i.e
 //      int id = nearpoint(0, "@P.x>0.0", pos, chf("max_dist")) ;
 
