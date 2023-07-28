@@ -5,7 +5,7 @@
 // Instead of using index as number
 // dictionary uses string as index and the index is known as "key"
 // The key data can be different variable
-// you're not committed single data type, it can be float/int/vector/string/matrix
+// you're not committed to single data type, it can be float/int/vector/string/matrix
 // When you're dealing with complex data structure Dictionary becomes useful
 // Dictionary can be used in modeling, animation etc
 
