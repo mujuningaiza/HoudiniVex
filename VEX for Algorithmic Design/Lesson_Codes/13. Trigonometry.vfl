@@ -152,7 +152,7 @@ vector pos = set(x,y,0) ;
 
 @P = pos ;
 
-// All animation we will use expression
+// All animation will use expression
 // $FF/$FEND * 360 * n (n = multiplier) - when converting degrees to radians
 // $FF/$FEND * n (n = multiplier) - when using $PI
 
