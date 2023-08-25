@@ -63,7 +63,7 @@ vector vval = set(2, 5, 7) ;
 string sVals = sprintf("%.2f %f %.1f %s", fval, ival, vval, sval) ;
 s@sVals = sVals ;
 
-// To tisualize the above printed value into font texts
+// To visualize the above printed value into font texts
 
 `details("../nodeName", sVals)`
 // as %type is separated by space, space will be considered
