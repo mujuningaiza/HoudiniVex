@@ -67,7 +67,7 @@ s@sVals = sVals ;
 
 `details("../nodeName", sVals)`
 // as %type is separated by space, space will be considered
-// You don't need space or comma, intead when you insert , this will be visualized inside text
+// You don't need space or comma, instead when you insert , this will be visualized inside text
 // You can add even __ or ? 0r /
 // You can add even escape key to create new line
 // i.e
@@ -146,5 +146,4 @@ int sLen = len(joinval) ;
 i@sLen = sLen ;
 
 i@val = len(val) ;
-
 
