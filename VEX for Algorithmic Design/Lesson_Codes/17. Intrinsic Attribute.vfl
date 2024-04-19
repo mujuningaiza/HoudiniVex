@@ -277,7 +277,7 @@ packedtransform(0, @elemnum, mat) ;
 // store transformation attribute for the packed after transforming by using 4@mat = mat;
 // then use another wrangle to retrieve transformation values
 // by using getpackedtransform(input, primnum); VEX function then comapare with transformation attributes
-// You've store using 4@mat = mat;
+// You've stored using 4@mat = mat;
 
 
 // ************************ Exercise - Packed Geometry Transformation ************************

@@ -217,7 +217,7 @@ f@ff = ff ;
 
 @P = lerp(npos1, npos2, ff) ;
 
-// ************************* Below is detailed description for the above codes to interpolate verctors ************************
+// ************************* Below is detailed description for the above codes to interpolate vectors ************************
 int count = npoints(2) ; // Access point count from scttered points
 
 float f = fit(@Frame, 1, $FEND + 1, 0.0, 1.0) ; // Create float variable from 1st to last frame and fit them 0-1
