@@ -220,8 +220,8 @@ if(@Frame % chi('frame') == 0)
 // ************************ ************************ ************************
 // Create box and add normal to prims using normal node
 // Create point using add node and use attributes below to create random normal
-// Because rand value will be 0-1, subtract 0.t on each direction so that you have neg #s
-// Normalize vel to avoid weirs result and multiply it with some low number
+// Because rand value will be 0-1, subtract 0.5 on each direction so that you have neg #s
+// Normalize vel to avoid weird result and multiply it with some low number
 vector vel = rand(chf('seed')) ;
 vel -= set(0.5, 0.5, 0.5) ;
 
@@ -273,7 +273,7 @@ vel -= {0.5, 0.5, 0.5} ;
 @N = normalize(vel) * chf('speed') ;
 @pscale = chf('rad') ;
 
-// Create solver and use wrangle to calculate reflection between poins using pscale value between point
+// Create solver and use wrangle to calculate reflection between points using pscale value between point
 // Use nearpoint(geometry, pt, maxdist); function but limit searching point to 2, b'se will be self and another point
 // Because input geometry is self i.e geohandle is 0
 @P += @N ;
